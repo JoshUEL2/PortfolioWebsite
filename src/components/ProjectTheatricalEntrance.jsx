@@ -1385,7 +1385,162 @@ function StateMachineEntrance() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* 16. FETCH DECODE EXECUTE: PCB trace boot + CRT scanline packet tear */
+/* ------------------------------------------------------------------ */
+const PCB_TRACES = [
+  'M0 20 H22 L28 32 H48 L54 20 H76 L82 36 H100',
+  'M0 50 H16 L24 42 H44 L50 58 H72 L80 50 H100',
+  'M0 80 H26 L32 68 H56 L62 80 H84 L90 72 H100',
+  'M20 0 V18 L28 24 V52 L20 60 V100',
+  'M52 0 V28 L46 36 V64 L54 72 V100',
+  'M80 0 V22 L88 30 V70 L78 78 V100'
+];
+
+function FdeMotherboardBoot() {
+  return (
+    <motion.div
+      className="absolute inset-0 overflow-hidden select-none"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: [1, 1, 0] }}
+      transition={{ duration: 2.35, times: [0, 0.86, 1], ease: 'easeIn' }}
+    >
+      {/* Silicon Base */}
+      <motion.div
+        className="absolute inset-0 bg-[#040914]"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: [1, 1, 0] }}
+        transition={{ duration: 1.9, delay: 0.4, times: [0, 0.65, 1] }}
+      />
+
+      {/* Illuminated Orthogonal 31x31 PCB Circuit Traces */}
+      <motion.svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 w-full h-full fill-none"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: [1, 1, 0] }}
+        transition={{ duration: 1.5, delay: 0.5 }}
+      >
+        {PCB_TRACES.map((d, idx) => (
+          <motion.path
+            key={idx}
+            d={d}
+            stroke={idx % 2 === 0 ? '#22d3ee' : '#f59e0b'}
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            style={{ filter: `drop-shadow(0 0 4px ${idx % 2 === 0 ? '#22d3ee' : '#f59e0b'})` }}
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.65, delay: idx * 0.08, ease: 'easeOut' }}
+          />
+        ))}
+      </motion.svg>
+
+      {/* Brief Retro BSOD / CRT Blue Flash Pulse */}
+      <motion.div
+        className="absolute inset-0 bg-[#0238a8]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0.55, 0, 0.3, 0] }}
+        transition={{ duration: 0.45, delay: 0.72, times: [0, 0.2, 0.45, 0.7, 1] }}
+      />
+
+      {/* Horizontal CRT Scanline Data Packets Slicing Outward */}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const goRight = i % 2 === 0;
+        return (
+          <motion.div
+            key={i}
+            initial={{ x: '0%', opacity: 0.95 }}
+            animate={{ x: goRight ? '115%' : '-115%', opacity: [0.95, 0.95, 0] }}
+            transition={{
+              delay: 0.92 + (i % 4) * 0.09 + Math.floor(i / 4) * 0.07,
+              duration: 0.72,
+              ease: [0.55, 0, 0.9, 0.45]
+            }}
+            className="absolute inset-x-0 transform-gpu will-change-transform border-b border-cyan-400/50"
+            style={{
+              top: `${(i * 100) / 12}%`,
+              height: `${100 / 12 + 0.5}%`,
+              background:
+                i % 3 === 0
+                  ? 'linear-gradient(90deg, #061326 0%, #0e7490 50%, #061326 100%)'
+                  : 'linear-gradient(90deg, #050a14 0%, #1e293b 50%, #050a14 100%)'
+            }}
+          />
+        );
+      })}
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 17. BLENDED: Curved Day/Night Globe Horizon & Binary Snap-Back      */
+/* ------------------------------------------------------------------ */
+function GlobeHorizonBlend() {
+  return (
+    <motion.div
+      className="absolute inset-0 overflow-hidden select-none"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: [1, 1, 0] }}
+      transition={{ duration: 2.35, times: [0, 0.78, 1], ease: 'easeIn' }}
+    >
+      {/* Split Day/Night Background That Softens Into Seamless Twilight */}
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: [1, 1, 0] }}
+        transition={{ duration: 1.9, delay: 0.4, times: [0, 0.55, 1] }}
+        style={{
+          background: 'linear-gradient(90deg, #78350f 0%, #d97706 49%, #0f172a 51%, #090d16 100%)'
+        }}
+      />
+
+      {/* Blending Copper Twilight Veil Sweeping Across the Seam */}
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0.9, 0] }}
+        transition={{ duration: 1.5, delay: 0.7, times: [0, 0.45, 1], ease: 'easeInOut' }}
+        style={{
+          background: 'radial-gradient(ellipse at 50% 60%, #f59e0b 0%, #451a03 45%, #0e172a 100%)'
+        }}
+      />
+
+      {/* Binary Slider Bar Echoing the Locked Character Creator (Snaps Back, Then Dissolves) */}
+      <motion.div
+        className="absolute top-[38%] left-1/2 -translate-x-1/2 w-[min(62%,320px)] h-3 rounded-full bg-black/55 border border-amber-300/60"
+        initial={{ opacity: 0.95, scaleX: 1 }}
+        animate={{ opacity: [0.95, 0.95, 0], scaleX: [1, 1.08, 0.6] }}
+        transition={{ duration: 1.55, delay: 0.15, times: [0, 0.7, 1] }}
+      >
+        <motion.div
+          className="absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-amber-100 border-2 border-amber-500 shadow-[0_0_16px_rgba(245,158,11,0.9)]"
+          initial={{ left: '4%' }}
+          animate={{ left: ['4%', '46%', '4%', '46%', '86%', '46%'] }}
+          transition={{ duration: 1.25, ease: 'easeInOut' }}
+          style={{ marginLeft: '-12px' }}
+        />
+      </motion.div>
+
+      {/* Low-Poly Curved Planet Dome Rolling Downward to Uncover the Modal */}
+      <motion.div
+        initial={{ y: '0%' }}
+        animate={{ y: '115%' }}
+        transition={{ delay: 1.05, duration: 1.1, ease: [0.55, 0, 0.85, 0.45] }}
+        className="absolute inset-x-[-20%] bottom-[-45%] h-[110%] rounded-[100%] border-t-4 border-amber-300/80 shadow-[0_-18px_60px_rgba(245,158,11,0.35)] transform-gpu will-change-transform"
+        style={{
+          background: 'linear-gradient(90deg, #92400e 0%, #b45309 38%, #1e293b 62%, #0f172a 100%)'
+        }}
+      />
+    </motion.div>
+  );
+}
+
 const EFFECTS = {
+  'fetch-decode-execute': FdeMotherboardBoot,
+  blended: GlobeHorizonBlend,
   rastacats: IceShatter,
   rem: InkDrench,
   'planet-protectors': LeafFall,

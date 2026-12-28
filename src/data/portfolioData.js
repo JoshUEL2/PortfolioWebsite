@@ -9,23 +9,55 @@ export const PERSONAL_INFO = {
   itch: "https://joshej.itch.io/",
   cv: "/docs/Joshua_Johnson_CV.pdf",
   institution: "University of East London (UEL)",
-  role: "BSc (Hons) Computer Games Design • Media School Representative",
+  role: "BA (Hons) Game Design • Media School Representative",
   motto: "If I don't know it, I learn it; if I need it, I make it.",
   bio: "When commercial tools or stock engine setups do not fit the design, I engineer custom alternatives: fusing an Xbox Kinect v2 and PSVR Move gyros over Python OSC into UE5 MetaHuman LiveLink, rebuilding an entire school campus across 2,377 RenderDoc textures in Blender, and overriding Unreal Engine 5 planar gravity for 360-degree pipe racing at 200 km/h. As elected School Representative for the Media School at UEL, I bridge design and mathematics across both code and cohort leadership.",
   stats: [
     { label: "Gameplay Prototyping", value: "92%", sub: "1st Class Honours Top Mark" },
     { label: "CPU Tick Reduction", value: "-65%", sub: "ISM Actor Pooling & Shaders" },
     { label: "Student Leadership", value: "School Rep", sub: "Elected • Media & Computing" },
-    { label: "Verified Builds & Specs", value: "16", sub: "UE5, Unity C++, Twine & Python" }
+    { label: "Verified Builds & Specs", value: "18", sub: "UE5, Unity C++, Twine & Python" }
   ]
 };
 
 export const HERO_REELS = [
   {
+    id: "fetch-decode-execute",
+    projectId: "fetch-decode-execute",
+    phaseIndex: 0,
+    code: "REEL 01 // UE 5.8 FPS",
+    title: "FETCH DECODE EXECUTE",
+    subtitle: "Gaze-Reactive 31×31 Maze & World-Bend Shaders",
+    video: "/media/fde_preview.mp4",
+    poster: "/images/fde_01.jpg",
+    itch: "https://joshej.itch.io/fetch-decode-execute",
+    telemetry: [
+      { label: "LEVEL 2 TECH", value: "31×31 Non-Euclidean Maze" },
+      { label: "SHADERS & UI", value: "CRT + 5 World-Bend / WinXP HUD" },
+      { label: "ENEMY READABILITY", value: "8 / 12 / 24 fps vs 60 fps" }
+    ]
+  },
+  {
+    id: "blended",
+    projectId: "blended",
+    phaseIndex: 0,
+    code: "REEL 02 // UE 5.9",
+    title: "Blended",
+    subtitle: "Curved Globe WPO Shader & Procedural Rhetoric",
+    video: "/media/blended_preview.mp4",
+    poster: "/images/blended_hero.jpg",
+    itch: "https://joshej.itch.io/blended",
+    telemetry: [
+      { label: "WORLD SHADER", value: "MPC_GlobeWorld Day/Night Seam" },
+      { label: "PERSPECTIVES", value: "Protagonist / Proxy / Witness" },
+      { label: "PURPOSE", value: "MS6004 Serious-Game Anthology" }
+    ]
+  },
+  {
     id: "rastacats-remaster",
     projectId: "rastacats",
     phaseIndex: 0,
-    code: "REEL 01 // UE 5.7",
+    code: "REEL 03 // UE 5.7",
     title: "Rastacats Remastered",
     subtitle: "Curved-World WPO Shader & Decal Tangent Maths",
     video: "/media/rastacats_cw2_preview.mp4",
@@ -38,26 +70,10 @@ export const HERO_REELS = [
     ]
   },
   {
-    id: "rastacats-original",
-    projectId: "rastacats",
-    phaseIndex: 1,
-    code: "REEL 02 // UE 5.7",
-    title: "Rastacats (Original)",
-    subtitle: "360° Cylindrical Pipe Adhesion & Polar Gravity",
-    video: "/media/rastacats_preview.mp4",
-    poster: "/images/rasta_cw1_00_01_15.jpg",
-    itch: "https://joshej.itch.io/rastacats",
-    telemetry: [
-      { label: "GRAVITY VECTOR", value: "Spline Cross-Section Polar Normals" },
-      { label: "MECHANIC", value: "200+ km/h Overspeed Multiplier" },
-      { label: "RECOGNITION", value: "92% (1st) • Exhibited in Final Year Hall" }
-    ]
-  },
-  {
     id: "delirium-vr",
     projectId: "delirium",
     phaseIndex: 0,
-    code: "REEL 03 // UE 5.6 OPENXR",
+    code: "REEL 04 // UE 5.6 OPENXR",
     title: "Delirium VR",
     subtitle: "Seated Wheelchair Tank Physics & Frustum-Locked AI",
     video: "/media/delirium_preview.mp4",
@@ -67,22 +83,6 @@ export const HERO_REELS = [
       { label: "LOCOMOTION", value: "3-Mode Seated Wheelchair Inertia" },
       { label: "THREAT AI", value: "Camera-Frustum Quantum Freeze" },
       { label: "LEVEL TECH", value: "Behind-Back Geometry Shifts" }
-    ]
-  },
-  {
-    id: "rem-shader",
-    projectId: "rem",
-    phaseIndex: 0,
-    code: "REEL 04 // UE 5 SHADERS",
-    title: "REM",
-    subtitle: "Multi-Directional Kuwahara Watercolour Filter & WPO Rig",
-    video: "/media/rem_preview.mp4",
-    poster: "/images/rem_game_cover.jpg",
-    itch: null,
-    telemetry: [
-      { label: "POST-PROCESS", value: "Anisotropic Kuwahara Kernel" },
-      { label: "CHARACTER", value: "Real-Time WPO Vertex Morphing" },
-      { label: "PIPELINE", value: "Blender + Substance Painter + UE5" }
     ]
   }
 ];
@@ -99,6 +99,63 @@ export const PROJECTS = [
   // ==========================================
   // 1. GAMEPLAY & SYSTEMS
   // ==========================================
+  {
+    id: "fetch-decode-execute",
+    category: "gameplay",
+    title: "FETCH DECODE EXECUTE",
+    tagline: "Hybrid 1st/3rd-Person Hardware-Infiltration Shooter (MS6000)",
+    discipline: "UI, Shaders, VFX & Non-Euclidean Level Design",
+    engine: "Unreal Engine 5.8 (Blueprints, HLSL & Niagara)",
+    dates: "Oct 2026 - Dec 2026",
+    studio: "Consonant Studios (5-Person Team)",
+    image: "/images/fde_01.jpg",
+    gallery: [
+      "/images/fde_01.jpg",
+      "/images/fde_02.jpg",
+      "/images/fde_03.jpg",
+      "/images/fde_05.jpg",
+      "/images/fde_06.jpg",
+      "/images/fde_07.jpg",
+      "/images/fde_hero.jpg"
+    ],
+    videoPreview: "/media/fde_preview.mp4",
+    links: {
+      github: "https://github.com/JoshUEL2/Fetch-Decode-Execute",
+      itch: "https://joshej.itch.io/fetch-decode-execute",
+      demo: null,
+      gdd: "/docs/FDE_Design_Statement.docx",
+      linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
+    },
+    shortDesc: "Fast-paced hybrid 1st/3rd-person shooter built in UE 5.8 where pure data infiltrates a physical PC: descending through the TCP/IP stack, a 31×31 gaze-reactive motherboard maze, and a world-bending CPU die arena.",
+    summary: "Developed by Consonant Studios for MS6000 Game Studio 3 (CW1 Concept Pitch + CW2 Playable Vertical Slice). I served as UI Artist, Shader Creator, VFX Artist, Level 2 Maze Technical Designer, Documentation Lead, and Audio Curator. Shrinking health (3 HP → 2 HP → 1 HP) reinforces descending into microscopic silicon, while stepped enemy animation framerates (8 / 12 / 24 fps) provide instant tactical readability against 60 fps player motion. Backed by an 18-slide business pitch (£12.99 pricing, 1,109-unit break-even, SteamDB benchmarks).",
+    highlights: [
+      "Engineered Level 2's 31×31 gaze-reactive non-Euclidean motherboard maze (BP_NonEuclideanMaze) using continuous Yaw accumulation and GetCameraRotation().Vector() checks so out-of-view corridors shift directly ahead of the player.",
+      "Rebuilt the entire HUD across 40+ iterations into retro Windows XP-inspired system windows after peer playtesting flagged the early sci-fi HUD as unreadable.",
+      "Created the curved CRT post-process shader, BSOD/Niagara VFX, and five CPU Die vertex world-bend shaders (CylinderWorld, InceptionFold, InsideSphere, TwistedCorridor, MPC_LVL3_WorldBend).",
+      "Authored the Design Statement, Sprint 1–8 production roadmap, SteamDB market benchmarks (ULTRAKILL, Neon White, MULLET MADJACK), and audio curation."
+    ],
+    technicalDeepDive: "Playtesting on 3 November 2026 exposed two critical flaws: Level 2 felt static because hallway mutations occurred too far behind the player, and the translucent sci-fi HUD got lost during fast combat. Migrating maze swaps into Blueprints driven by GetCameraRotation().Vector() and a continuous Yaw accumulator moved perceptible corridor rewrites directly into the player's forward rhythm while preserving strict orthogonal Manhattan topology.",
+    codeSnippet: `// Level 2 Non-Euclidean Motherboard Maze - Gaze-Reactive Corridor Check
+bool ABP_NonEuclideanMaze::ShouldSwapCorridor(const FVector& CellWorldPos, int32 CellX) const
+{
+    const FVector CamLoc = PlayerCamera->GetComponentLocation();
+    const FVector CamFwd = PlayerCamera->GetCameraRotation().Vector().GetSafeNormal();
+    const FVector ToCell = (CellWorldPos - CamLoc).GetSafeNormal();
+
+    // Only mutate corridors strictly outside the player's forward view frustum
+    const float ViewDot = FVector::DotProduct(CamFwd, ToCell);
+    const bool bBehindProgress = CellX < CurrentPlayerCell.X;
+
+    return (ViewDot < -0.25f) && (!bBehindProgress || FMath::FRand() < 0.75f);
+}`,
+    architectureNodes: [
+      { label: "L1: TCP/IP Stack", sub: "4 Layers • 3 HP • CRT" },
+      { label: "L2: Motherboard", sub: "31×31 Gaze-Shift Maze" },
+      { label: "L3: CPU Die Arena", sub: "5 Vertex-Bend Shaders" },
+      { label: "Stepped Enemy FPS", sub: "8 / 12 / 24 vs 60 fps" }
+    ],
+    tools: ["Unreal Engine 5.8", "Blueprints", "HLSL Shaders", "Niagara VFX", "WinXP UI Chrome", "MS Planner", "Git Branches"]
+  },
   {
     id: "rastacats",
     category: "gameplay",
@@ -905,6 +962,61 @@ void ABaldiPursuerAI::OnNotebookCollected(int32 TotalCollected, int32 MaxNoteboo
   // 5. NARRATIVE & SCRIPTS
   // ==========================================
   {
+    id: "blended",
+    category: "narrative",
+    title: "Blended",
+    tagline: "Curved-World Multiracial Anthology & Procedural Rhetoric (MS6004)",
+    discipline: "Serious Games, Narrative & WPO Shaders",
+    engine: "Unreal Engine 5.9 (Blueprints & WPO Globe Shader)",
+    dates: "Oct 2026 - Dec 2026",
+    studio: "Solo Developer (MS6004 Games Beyond Entertainment)",
+    image: "/images/blended_hero.jpg",
+    gallery: [
+      "/images/blended_hero.jpg",
+      "/images/blended_01.jpg",
+      "/images/blended_02.jpg",
+      "/images/blended_03.jpg",
+      "/images/blended_04.jpg",
+      "/images/blended_05.jpg",
+      "/images/blended_06.jpg",
+      "/images/blended_07.jpg"
+    ],
+    videoPreview: "/media/blended_preview.mp4",
+    links: {
+      github: "https://github.com/JoshUEL2/MS6004",
+      itch: "https://joshej.itch.io/blended",
+      demo: null,
+      gdd: "/docs/Blended_Design_Rationale.docx",
+      linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
+    },
+    shortDesc: "Solo Unreal Engine 5.9 anthology examining how mixed-race people in Britain navigate everyday racial microaggressions through procedural rhetoric, a curved Day/Night globe hub, and zero-fail-state dialogue vignettes.",
+    summary: "Built for MS6004 Games Beyond Entertainment, translating cumulative everyday slights into interactive constraints rather than lectures. Opens with a binary Character Creator that rejects midpoint skin tones (Bogost, 2007; Dietrich, 2013), then guides players across a curved-world Globe Hub (MPC_GlobeWorld) into four vignettes (The Wetherspoons, The House Party, Sunday Family Lunch, and The Island) spanning Henderson (2020)'s Protagonist, Protagonist-Proxy, and Witness perspectives. Supported by a 12-source Harvard Design Rationale and CC0 asset credits.",
+    highlights: [
+      "Engineered the binary Character Creator to refuse midpoint skin tones and limit hair to straight or afro shapes, expressing racial-box critique directly through interface rules.",
+      "Built the curved-world Globe Hub via shared MPC_GlobeWorld World Position Offset shaders with a Day/Night seam that softens progressively as memories complete, plus cobblestone paths, compass HUD, and an optional Courtyard reflection space.",
+      "Authored four microaggression vignettes grounded in Nadal et al. (2011) (The Wetherspoons, The House Party, Sunday Family Lunch, and The Island's $1 local vs $5 tourist rate), each opening with warm small talk before turning.",
+      "Implemented emotion-tagged dialogue panels ([Defensive], [Polite], [Boundary]) recording stances (StoodGround, PlayedAlong) inside the [M] Memories Journal, zero fail states or timers, Ending Reflection, and a 3-question survey."
+    ],
+    technicalDeepDive: "Traditional entertainment loops reward optimisation and approval scores, flattening the real-world tension of everyday microaggressions. By pairing non-punitive rules with compact bottom-anchored dialogue panels (rebuilt after self-playtesting showed full-screen boxes obscured character body language), players observe tension directly through posture, lighting shifts, and the Memories Journal before deciding what the experience meant (Barthes, 1977; Gallagher, 2022).",
+    codeSnippet: `// Shared Curved-World Globe Horizon Displacement (MPC_GlobeWorld WPO Function)
+float3 CurvedWorldOffset(float3 WorldPos, float3 CameraPos, float PlanetRadius, float BlendAlpha)
+{
+    float2 DeltaXY = WorldPos.xy - CameraPos.xy;
+    float DistSq = dot(DeltaXY, DeltaXY);
+
+    // Bend distant geometry smoothly downward to mimic a miniature planet hub
+    float DropZ = -(DistSq / max(PlanetRadius, 1.0f));
+    return float3(0.0f, 0.0f, DropZ * BlendAlpha);
+}`,
+    architectureNodes: [
+      { label: "Binary Creator", sub: "Locked Midpoint Rhetoric" },
+      { label: "Globe Hub WPO", sub: "Day/Night Seam Blend" },
+      { label: "4 Vignettes", sub: "3 Narrative Perspectives" },
+      { label: "[M] Journal", sub: "Stance Log & Survey" }
+    ],
+    tools: ["Unreal Engine 5.9", "Blueprints", "MPC_GlobeWorld WPO", "CC0 Asset Pipeline", "Harvard Research Rationale"]
+  },
+  {
     id: "the-quarry",
     category: "narrative",
     title: "The Quarry: Interactive Branching Narrative",
@@ -1115,85 +1227,149 @@ void ACutsceneRainDirector::UpdateUmbrellaShelterState(float SeedToRachelDist)
 ];
 
 export const DISSERTATION_RESEARCH = {
-  badge: "02 // Academic Research & BSc Dissertation",
+  badge: "02 // Academic Research & BA (Hons) Game Design Dissertation",
   title: "Representing the Spectrum: An Empirical Audit and Design Framework for Mixed-Race Characters in Commercial Video Games",
-  subtitle: "An Empirical Audit and Design Framework for Mixed-Race Characters in Commercial Video Games",
-  status: "MS6033 Final Project: Development (Level 6) • University of East London",
-  abstract: "Recent demographic analysis indicates that biracial video game characters rose from 1.39% in 2005 to 3.15% in 2017, nominally exceeding earlier US population baselines of 2.13% (Jones et al., 2025). However, headcount parity masks a persistent representational gap: in commercial titles, mixed-race characters are frequently coded only through visual ambiguity, leading players to default to assuming whiteness or racial neutrality rather than recognising authentic multiracial heritage (Dietrich, 2013). Furthermore, national census benchmarks of declared mixed-race people (2.9% in the UK; 10.2% in the US) obscure generational realities: multiracial populations are heavily concentrated in younger demographics, where mixed youth exceed 5–10% in the UK and 15% in the US—the core video game audience. Crucially, commercial gaming lacks games-native multiracial leads (even Miles Morales was inherited from Marvel comics rather than originating in game development pipelines). This project investigates whether mixed-race characters are truly represented when scrutinised through explicit narrative canon, lead playability, and youth gamer demographics.",
-  downloadProposal: "/docs/Representing_the_Spectrum_Research_Proposal.docx",
-  downloadSlides: "/docs/Representing_the_Spectrum_Slides.pptx",
-  researchQuestion: "Across top-selling commercial video games, does mixed-race representation reflect contemporary demographics when evaluated by explicit canonical status, playability, and player perception?",
-  slides: [
-    {
-      src: "/images/dissertation_slide_1.png",
-      caption: "Slide 1: Research Title & Problem Space (Representing the Spectrum)"
-    },
-    {
-      src: "/images/dissertation_slide_2.png",
-      caption: "Slide 2: Core Element 1: The Three Hypotheses (The Illusion of Parity)"
-    },
-    {
-      src: "/images/dissertation_slide_3.png",
-      caption: "Slide 3: Core Element 2: Closed-Loop 3-Phase Methodology"
-    },
-    {
-      src: "/images/dissertation_slide_4.png",
-      caption: "Slide 4: Core Element 3: Studio Pipelines & Societal Impact"
-    },
-    {
-      src: "/images/dissertation_slide_5.png",
-      caption: "Slide 5: Demographic Benchmarks (Virtual Census vs UK/US Youth Census)"
-    },
-    {
-      src: "/images/dissertation_slide_6.png",
-      caption: "Slide 6: Peer-Reviewed Academic Literature Foundation"
-    }
+  subtitle: "A Practice-as-Research Audit, UE5 MetaHuman Protagonist Dossier, and Controlled Player Identification Study",
+  status: "MS6033 Final Major Project (Route B) • Term 1 Completed • Term 2 Data Collection Next",
+  abstract: "Published game audits report that biracial characters rose from 1.39% in 2005 to 3.15% in 2017 (Williams et al., 2009; Jones et al., 2025), nominally matching the 2.9% UK all-age mixed-race population (ONS, 2022). However, three structural deficits hide beneath that headline: (1) existing audits judge characters visually from the opening fifteen minutes rather than requiring explicit canon confirmation, inflating counts with ambiguous figures that players tend to read as normative whiteness (Dietrich, 2013); (2) all-age averages obscure younger gaming demographics, where mixed-race populations reach 6.0% of UK under-25s (ONS, 2023) and 15.1% of US under-18s (US Census Bureau, 2021); and (3) games-native playable leads remain almost nonexistent, with flagship examples like Miles Morales adapted from comics rather than authored in game pipelines. Completed in Term 1, this Route B Practice-as-Research project delivers a 20-game empirical audit (n = 100 characters, 91 human), a production-ready UE5 MetaHuman protagonist dossier (Leo Bennett), and a pilot-verified 32-item anonymous A/B survey ready for Term 2 ethics approval and recruitment.",
+  researchQuestion: "Across top-selling commercial video games, does the number of mixed-race characters in playable lead roles reflect contemporary UK and US demographics, and when given a visually authentic mixed-race protagonist, does explicitly naming the character's dual heritage in the backstory enhance relatability amongst mixed-race players beyond what the visuals alone provide?",
+  downloads: [
+    { label: "Research Framework (.docx)", href: "/docs/Representing_the_Spectrum_Research_Framework.docx", kind: "docx", primary: true },
+    { label: "Framework Slides (.pptx)", href: "/docs/Representing_the_Spectrum_Framework_Slides.pptx", kind: "slides" },
+    { label: "Audit Database (.xlsx)", href: "/docs/Representing_the_Spectrum_Audit_Database.xlsx", kind: "xlsx" },
+    { label: "Character Dossier (.docx)", href: "/docs/Representing_the_Spectrum_Character_Dossier.docx", kind: "docx" },
+    { label: "Proof of Concept (.zip)", href: "/docs/Representing_the_Spectrum_Proof_of_Concept.zip", kind: "zip" },
+    { label: "Initial Proposal (.docx)", href: "/docs/Representing_the_Spectrum_Research_Proposal.docx", kind: "docx" }
+  ],
+  frameworkSlides: [
+    { src: "/images/dissertation_framework_slide_1.png", caption: "Slide 1/7: Central Research Question & Four Testable Hypotheses (H1–H4)" },
+    { src: "/images/dissertation_framework_slide_2.png", caption: "Slide 2/7: Literature Review — Four Core Themes & The Research Gap" },
+    { src: "/images/dissertation_framework_slide_3.png", caption: "Slide 3/7: Three-Phase Practice-as-Research Methodology" },
+    { src: "/images/dissertation_framework_slide_4.png", caption: "Slide 4/7: Phase 1 Audit Results — 2.20% Canonically Mixed, 0/42 Games-Native Leads" },
+    { src: "/images/dissertation_framework_slide_5.png", caption: "Slide 5/7: Phase 2 Deliverable — UE5 MetaHuman Studio Pipeline & Narrative Design" },
+    { src: "/images/dissertation_framework_slide_6.png", caption: "Slide 6/7: Phase 3 Player Survey — Visual Baseline vs. Split Backstory A/B Test" },
+    { src: "/images/dissertation_framework_slide_7.png", caption: "Slide 7/7: Term 2 Production Plan, UK GDPR Safeguards & Limitations" }
+  ],
+  proposalSlides: [
+    { src: "/images/dissertation_slide_1.png", caption: "Proposal Slide 1/6: Research Title & Problem Space" },
+    { src: "/images/dissertation_slide_2.png", caption: "Proposal Slide 2/6: Core Element 1 — Three Initial Hypotheses" },
+    { src: "/images/dissertation_slide_3.png", caption: "Proposal Slide 3/6: Core Element 2 — Closed-Loop 3-Phase Methodology" },
+    { src: "/images/dissertation_slide_4.png", caption: "Proposal Slide 4/6: Core Element 3 — Studio Pipelines & Societal Impact" },
+    { src: "/images/dissertation_slide_5.png", caption: "Proposal Slide 5/6: Demographic Benchmarks (Virtual vs. UK/US Youth Census)" },
+    { src: "/images/dissertation_slide_6.png", caption: "Proposal Slide 6/6: Peer-Reviewed Literature Foundation" }
   ],
   hypotheses: [
     {
-      number: "01",
-      title: "Explicit Canon vs. Visual Ambiguity",
-      stat: "3.15% Headcount vs. <0.5% Canon",
-      summary: "Published audits code characters based on surface visual cues and marketing paratext. Without explicitly confirmed dual-heritage narrative canon, sociological research (Dietrich, 2013) proves players default to assuming whiteness or raceless neutrality. Explicit mixed characters appear at far lower rates than ambiguously coded characters."
+      number: "H1",
+      status: "Confirmed",
+      title: "Canon vs. Visual Ambiguity",
+      stat: "2.20% Mixed vs. 14.29% Ambiguous",
+      summary: "Across 91 human characters in 20 bestsellers, visually ambiguous figures (13/91) outnumber canonically confirmed mixed-race characters (2/91) by 6.5 to 1. Visual-only coding inflates diversity counts with guesswork."
     },
     {
-      number: "02",
-      title: "Playable Agency & The Box-Art Deficit",
-      stat: "<1% Games-Native Leads",
-      summary: "Mixed characters face an acute agency deficit. Outside of licensed comic acquisitions like Miles Morales, games-native multiracial protagonists are virtually absent from commercial box art and relegated to secondary roles rather than deep, independent leads (Phillips, 2022)."
+      number: "H2",
+      status: "Supported",
+      title: "Playable Agency Deficit",
+      stat: "0 / 42 Games-Native Leads",
+      summary: "Zero games-native playable characters and zero primary sole leads are canonically mixed-race. The only confirmed cases are supporting NPC Charles Smith (RDR2) and comic-adapted Miles Morales (Spider-Man 2)."
     },
     {
-      number: "03",
-      title: "The Youth Gamer Demographic Gap",
-      stat: "5–10% UK / 15% US Youth",
-      summary: "National census benchmarks of declared mixed-race individuals (2.9% UK; 10.2% US) obscure generational realities. Among under-18s and core gaming demographics, multiracial populations exceed 5% to 10% in the UK and 15% in the US."
+      number: "H3",
+      status: "Supported",
+      title: "Youth Demographic Lag",
+      stat: "2.20% vs. 6.0% UK / 15.1% US",
+      summary: "Confirmed mixed representation matches only the UK all-age rate (2.9%) while trailing UK under-25s (6.0%; ONS, 2023), US all-age (10.2%), and US under-18s (15.1%; US Census Bureau, 2021)."
+    },
+    {
+      number: "H4",
+      status: "Testing Term 2",
+      title: "Dual-Heritage Identification Gain",
+      stat: "Group A vs. Control (n = 30–40)",
+      summary: "Tests whether explicitly naming Black-British and White-British dual heritage lifts mixed-race player relatability and identification on 1–7 scales beyond what authentic UE5 MetaHuman visuals alone provide."
     }
   ],
-  methodology: [
+  auditBenchmarks: [
+    { label: "Canonically Mixed-Race (Audit)", value: 2.20, decimals: 2, note: "(2 / 91 humans)", color: "#e11d48" },
+    { label: "UK All-Age Mixed (ONS 2022)", value: 2.9, decimals: 1, note: "(England & Wales)", color: "#78716c" },
+    { label: "UK Under-25 Mixed (ONS 2023)", value: 6.0, decimals: 1, note: "(Youth benchmark)", color: "#c89d66" },
+    { label: "US All-Age Multiracial (Census 2021)", value: 10.2, decimals: 1, note: "(National baseline)", color: "#64748b" },
+    { label: "Visually Ambiguous Unspecified (Audit)", value: 14.29, decimals: 2, note: "(13 / 91 — 6.5× C1)", color: "#f59e0b" },
+    { label: "US Under-18 Multiracial (Census 2021)", value: 15.1, decimals: 1, note: "(Youth benchmark)", color: "#38bdf8" }
+  ],
+  auditStats: [
+    { value: "0 / 42", label: "Games-Native Playable Leads", detail: "Zero original games-native playable characters canonically confirmed as mixed-race across 20 UKIE/GfK & Circana bestsellers (2018–2024)." },
+    { value: "85.0%", label: "Blind Second-Coder Agreement", detail: "Stratified 20% sample (20 characters) independently verified: 17/20 exact matches (Cohen's κ = 0.754), 100% agreement on mixed-race & non-human cases." },
+    { value: "76 / 91", label: "Single-Heritage Majority (83.5%)", detail: "50 White (54.95%) plus 26 other monoracial characters; 9 non-humans excluded from the 100-character audited cast." }
+  ],
+  protagonist: {
+    name: "Leo Bennett",
+    headline: "Leo Bennett, 24 — Freelance Sound Technician (Portsmouth, UK)",
+    renders: [
+      { src: "/images/dissertation_leo_front.png", label: "Front Neutral Portrait", spec: "85mm f/4 • 5600K • #505050" },
+      { src: "/images/dissertation_leo_threequarter.png", label: "Three-Quarter Profile", spec: "Structural Blend Check" },
+      { src: "/images/dissertation_leo_detail.png", label: "Hair & Skin Close-Up", spec: "Strand 3C/4A Curl Detail" }
+    ],
+    rules: [
+      { tag: "Rule 01", title: "Blended Facial Structure", detail: "Combined Afro-Caribbean and Northern European MetaHuman presets rather than darkening a Eurocentric base mesh (Dietrich, 2013)." },
+      { tag: "Rule 02", title: "Neutral 5600K Lighting", detail: "Even ~5600K studio illumination against a neutral #505050 grey backdrop prevents colour casts from skewing baseline authenticity ratings." },
+      { tag: "Rule 03", title: "Strand-Based 3C/4A Hair", detail: "Native MetaHuman curly/coily hair strands provide authentic texture without needing written cues during visual-only Step 1 ratings." }
+    ],
+    groupABackstory: "Leo Bennett, 24, works as a freelance sound technician in Portsmouth, trying to keep his late uncle's small community music venue open after a property developer submits false noise complaints ahead of Friday's council vote. His mum, Tanya, is Black-British from a Jamaican family in South London, while his dad, Graham, is White-British from a working-class Portsmouth family. Growing up mixed-race across two households meant Leo got used to strangers trying to guess where he was \"really from\", or assuming he only belonged in one crowd. It showed up in everyday ways, from his auntie teaching him how to look after his hair when his dad had no clue, to noticing how differently shopkeepers and neighbours reacted depending on which parent was beside him. Instead of tearing him in two, living across both cultures made Leo sharp at reading a room and moving naturally between very different spaces without faking who he is. As a sound engineer, he uses those same people skills alongside his tech gear, cross-checking the developer's tampered logs against street recordings and local witness accounts across the city. Protecting the venue is about defending the local bands, youth events, and neighbours who still rely on an affordable fun space in town. Leo knows exactly where he comes from, carries both his Black and White heritage with pride, and refuses to let an outside company push his community out.",
+    groupBBackstory: "Leo Bennett, 24, works as a freelance sound technician in Portsmouth, trying to keep his late uncle's small community music venue open after a property developer submits false noise complaints ahead of Friday's council vote. His mum, Tanya, grew up in a loud, busy flat in South London, while his dad, Graham, came from a quiet working-class Portsmouth family. Growing up split between two very different households meant Leo got used to people assuming he did not quite fit into his mum or dad's crowd. It showed up in everyday ways, from learning street smarts from his auntie that his dad didn't know, to his friends noticing how differently he acted depending on which family member was standing beside him. Instead of making him feel out of place, living across both households made Leo sharp at reading a room and adapting naturally between different crowds without intentionally faking who he is. As a sound engineer, he uses those same people skills alongside his tech gear, cross-checking the developer's tampered logs against street recordings and local witness accounts across the city. Protecting the venue is about defending the local bands, youth events, and neighbours who still rely on an affordable fun space in town. Leo knows exactly where he comes from, values both family worlds that shaped his upbringing, and refuses to let an outside company push his community out."
+  },
+  phase3Cards: [
     {
-      phase: "Phase 1: Stratified Purposive 100-Character Commercial Audit",
-      badge: "Empirical Content Analysis (UKIE & Circana)",
-      details: "Conducts a stratified purposive audit of 20 bestselling commercial games from official UKIE/GfK and Circana charts (2018–2024), excluding annualised sports rosters. Scores 100 characters (primary lead plus top four supporting cast per title) with second-researcher inter-rater reliability via Cohen's Kappa (κ ≥ 0.80)."
+      badge: "Survey Architecture",
+      title: "32-Item Before/After A/B Study",
+      points: [
+        "Anonymous Microsoft Forms flow under 8 minutes targeting 30–40 adult (18+) mixed-race players.",
+        "Step 1 rates all 3 MetaHuman stills with zero backstory across 9 Likert (1–7) items covering visual authenticity (Root, 1996; Passmore et al., 2018), similarity & wishful identification (Van Looy et al., 2012), and perspective-taking (Cohen, 2001).",
+        "Odd/even birth-month branching routes roughly 50/50 between Group A (dual-heritage) and Group B (control) without collecting birth dates.",
+        "Optional open-text responses analysed via Braun & Clarke (2006) thematic analysis."
+      ]
     },
     {
-      phase: "Phase 2: Practice-Informed Flagship Protagonist Design Dossier",
-      badge: "Unreal Engine MetaHuman & Narrative Bible",
-      details: "Produces a production-ready protagonist dossier using Unreal Engine MetaHuman Creator with carefully blended dual-heritage facial structures, balanced skin undertones, and accurate 3C/4A hair curl geometry alongside a Root (1996)-grounded character bible."
+      badge: "UK GDPR & Pilot",
+      title: "Ethics Safeguards & Verification",
+      points: [
+        "Separate default-unticked UK GDPR Article 6(1)(a) and Special Category Article 9(2)(a) opt-in checkboxes (ICO, 2024).",
+        "Opening 18+ and mixed-race eligibility gates exit ineligible visitors immediately with zero data recorded.",
+        "High-contrast layout, static non-flashing stills, content warning, easy exit, and UEL Student Wellbeing / NHS 111 signposting.",
+        "4/4 live pilot checks passed across exit gate, Group A, Group B, and mobile layout (17 Dec 2026)."
+      ]
     },
     {
-      phase: "Phase 3: Empirical A/B Player Validation Survey",
-      badge: "A/B Intervention & Paired t-Tests",
-      details: "Evaluated via anonymous online survey of 25–35 self-identified mixed-race players comparing a baseline ambiguous character against the flagship dossier visually and narratively across semantic differential scales with paired-samples t-tests under strict GDPR/ethical protocols."
+      badge: "Term 2 Roadmap",
+      title: "12-Week Execution Timeline",
+      points: [
+        "Weeks 1–2: Submit UEL ethics application and complete final launch checks.",
+        "Weeks 3–6: Recruit 30–40 adult mixed-race players via university societies, gaming groups, and wider networks (buffer into Week 7 if needed).",
+        "Weeks 7–9: Compare before-to-after Group A vs. Group B score shifts and code thematic feedback.",
+        "Weeks 10–12: Synthesise Phases 1–3 into the final dissertation evaluation, reporting neutral or negative outcomes transparently."
+      ]
     }
   ],
   references: [
-    "Dietrich, D.R. (2013) 'Avatars of whiteness: racial expression in video game characters', Sociological Inquiry, 83(1), pp. 82-105. Available at: https://doi.org/10.1111/soin.12001.",
-    "Jones, S.S.Y., Harrisson, A., Pedraça, S., Marchessault-Brown, J., Williams, D. and Consalvo, M. (2025) 'The virtual census 2.0: a continued investigation on the representations of gender, race, and age in videogames', New Media & Society. Available at: https://doi.org/10.1177/14614448251336427.",
+    "Bendis, B.M. and Pichelli, S. (2011) Ultimate Fallout #4. New York: Marvel Comics.",
+    "Braun, V. and Clarke, V. (2006) 'Using thematic analysis in psychology', Qualitative Research in Psychology, 3(2), pp. 77-101.",
+    "Cohen, J. (2001) 'Defining identification: a theoretical look at the identification of audiences with media characters', Mass Communication and Society, 4(3), pp. 245-264.",
+    "Dietrich, D.R. (2013) 'Avatars of whiteness: racial expression in video game characters', Sociological Inquiry, 83(1), pp. 82-105.",
+    "Fu, A.S. (2015) 'Fear of a black Spider-Man: racebending and the colour-line in superhero (re)casting', Journal of Graphic Novels and Comics, 6(3), pp. 269-283.",
+    "Gray, K.L. (2020) Intersectional tech: Black users in digital gaming. Baton Rouge, LA: Louisiana State University Press.",
+    "Higgin, T. (2009) 'Blackless fantasy: the disappearance of race in massively multiplayer online role-playing games', Games and Culture, 4(1), pp. 3-26.",
+    "Information Commissioner's Office (2024) Special category data. UK GDPR Guidance.",
+    "Jones, S.S.Y., Harrisson, A., Pedraça, S., Marchessault-Brown, J., Williams, D. and Consalvo, M. (2025) 'The virtual census 2.0: a continued investigation on the representations of gender, race, and age in videogames', New Media & Society.",
+    "Malkowski, J. and Russworm, T.M. (eds.) (2017) Gaming representation: race, gender, and sexuality in video games. Bloomington, IN: Indiana University Press.",
+    "McHugh, M.L. (2012) 'Interrater reliability: the kappa statistic', Biochemia Medica, 22(3), pp. 276-282.",
     "Office for National Statistics (2022) Ethnic group, England and Wales: Census 2021.",
-    "Passmore, C.J., Birk, M.V. and Mandryk, R.L. (2018) 'The privilege of immersion: racial and ethnic experiences, perceptions, and beliefs in digital gaming', in Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (CHI '18). Montreal, QC, Canada: ACM, pp. 1-12. Available at: https://doi.org/10.1145/3173574.3173957.",
-    "Phillips, A. (2022) 'Fixing the past: memory tourism, multiraciality, and white innocence in video games', ROMchip: A Journal of Game Histories, 4(1). Available at: https://romchip.org/index.php/romchip-journal/article/view/156.",
+    "Office for National Statistics (2023) Ethnic group by age and sex, England and Wales: Census 2021.",
+    "Passmore, C.J., Birk, M.V. and Mandryk, R.L. (2018) 'The privilege of immersion: racial and ethnic experiences, perceptions, and beliefs in digital gaming', Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (CHI '18). Montreal, QC, Canada: ACM, pp. 1-12.",
+    "Phillips, A. (2022) 'Fixing the past: memory tourism, multiraciality, and white innocence in video games', ROMchip: A Journal of Game Histories, 4(1).",
     "Root, M.P.P. (ed.) (1996) The multiracial experience: racial borders as the new frontier. Thousand Oaks, CA: SAGE Publications.",
-    "Williams, D., Martins, N., Consalvo, M. and Ivory, J.D. (2009) 'The virtual census: representations of gender, race and age in video games', New Media & Society, 11(5), pp. 815-834. Available at: https://doi.org/10.1177/1461444809105354."
+    "Shaw, A. (2014) Gaming at the edge: sexuality and gender at the margins of gamer culture. Minneapolis, MN: University of Minnesota Press.",
+    "US Census Bureau (2021) 2020 Census reveals more diverse and multiracial population. Washington, DC: US Department of Commerce.",
+    "Van Looy, J., Courtois, C., De Vocht, M. and De Marez, L. (2012) 'Player identification in online games: validation of a scale for measuring identification in MMOGs', Media Psychology, 15(2), pp. 197-221.",
+    "Williams, D., Martins, N., Consalvo, M. and Ivory, J.D. (2009) 'The virtual census: representations of gender, race and age in video games', New Media & Society, 11(5), pp. 815-834."
   ]
 };
 
@@ -1322,7 +1498,7 @@ export const DOSSIER_CREDENTIALS = [
     governancePillars: [
       {
         title: "Elected Representative 2 Years Running",
-        detail: "Unanimously elected Course Representative for BSc Computer Games Design for two consecutive years."
+        detail: "Unanimously elected Course Representative for BA (Hons) Game Design for two consecutive years."
       },
       {
         title: "Course Merger Communication",
@@ -1342,7 +1518,7 @@ export const DOSSIER_CREDENTIALS = [
       }
     ],
     highlights: [
-      "Unanimously elected Course Representative for BSc Computer Games Design two consecutive years.",
+      "Unanimously elected Course Representative for BA (Hons) Game Design two consecutive years.",
       "Stabilised communication across the games cohort during departmental restructuring.",
       "Appointed Student Panellist on UEL's Sextennial School Review with external examiners.",
       "Authored structured hardware and studio feedback registers for faculty board meetings."

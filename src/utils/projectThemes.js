@@ -4,6 +4,44 @@
  */
 export function getProjectTheme(projectId) {
   switch (projectId) {
+    case 'fetch-decode-execute':
+      return {
+        containerClass:
+          'bg-[#060b12] border-cyan-400/45 hover:border-cyan-300/80 shadow-[0_18px_50px_rgba(0,0,0,0.72)]',
+        modalClass:
+          'bg-[#050910] border-cyan-400/50 shadow-[0_24px_80px_rgba(0,0,0,0.92)]',
+        compactContainerClass:
+          'bg-[#060b12] border-cyan-400/40 hover:border-cyan-300/75 shadow-lg',
+        mediaHolderClass:
+          'border-cyan-400/50 ring-1 ring-cyan-400/25',
+        overviewHolderClass:
+          'bg-cyan-950/20 border-cyan-500/30',
+        accentBadge: 'bg-cyan-950/85 border-cyan-400/45 text-cyan-200',
+        buttonClass:
+          'bg-cyan-600/25 hover:bg-cyan-500/40 border-cyan-400/50 text-cyan-100',
+        accentHex: '#22d3ee',
+        hasAtmosphere: true
+      };
+
+    case 'blended':
+      return {
+        containerClass:
+          'bg-[#110d09] border-amber-500/40 hover:border-amber-400/75 shadow-[0_18px_50px_rgba(0,0,0,0.68)]',
+        modalClass:
+          'bg-[#0e0a07] border-amber-500/45 shadow-[0_24px_80px_rgba(0,0,0,0.92)]',
+        compactContainerClass:
+          'bg-[#110d09] border-amber-500/40 hover:border-amber-400/75 shadow-lg',
+        mediaHolderClass:
+          'border-amber-400/45 ring-1 ring-amber-400/20',
+        overviewHolderClass:
+          'bg-amber-950/20 border-amber-500/30',
+        accentBadge: 'bg-amber-950/85 border-amber-400/45 text-amber-200',
+        buttonClass:
+          'bg-amber-600/25 hover:bg-amber-500/40 border-amber-400/50 text-amber-100',
+        accentHex: '#f59e0b',
+        hasAtmosphere: true
+      };
+
     case 'rastacats':
       return {
         containerClass:

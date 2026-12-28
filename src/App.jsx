@@ -171,7 +171,7 @@ export default function App() {
                 onViewAllProjects={() => handleViewChange('all-projects')}
               />
 
-              {/* LAYER 02 // Monograph Section: Provisional BSc Dissertation */}
+              {/* LAYER 02 // Monograph Section: BA (Hons) Game Design Dissertation */}
               <ResearchSection />
 
               {/* LAYER 03 // Systems & Hardware Workbench: Engines, Shaders & Hardware Lab */}

@@ -76,3 +76,11 @@ One unified Unreal Engine / technical studio chassis across every scroll section
 - All Framer Motion choreography respects `<MotionConfig reducedMotion="user">`.
 - Infinite showcase marquees, pulsing indicators, and intro sequences pause/skip automatically under `prefers-reduced-motion: reduce`.
 - Every modal enforces `role="dialog"`, `aria-modal="true"`, Escape dismissal, and focus scoping. Semantic `<button>` and `<a>` controls replace clickable `<div>`/`<h3>` handlers, with all interactive elements maintaining visible focus rings and compliant contrast (`>= 4.5:1`).
+
+## 5. Term 1 Level 6 Additions & Motion Justifications (v3.1)
+- **FETCH DECODE EXECUTE (`fetch-decode-execute`, Obsidian Silicon `#060B12` + CRT Cyan `#22D3EE` / Copper `#F59E0B`)**:
+  - *Entrance (`FdeMotherboardBoot`, ~2.35s)*: Illuminates orthogonal 31×31 PCB traces, triggers a brief BSOD flash pulse, and slices outward into horizontal CRT scanline packets. Communicates the game's core metaphor (infiltrating computer hardware from inside) and echoes Level 2's gaze-reactive motherboard maze; skipped under `prefers-reduced-motion`.
+- **Blended (`blended`, Warm Twilight `#110D09` + Copper-Amber `#F59E0B`)**:
+  - *Entrance (`GlobeHorizonBlend`, ~2.35s)*: Shows the split Day/Night horizon seam and a binary toggle slider that nudges toward center and snaps back before softening into twilight as the curved planet rolls downward. Communicates the locked binary Character Creator and progressive Day/Night seam blending of `MPC_GlobeWorld`; skipped under `prefers-reduced-motion`.
+- **MS6033 Dissertation Monograph v2 (`ResearchSection.jsx`)**:
+  - Expands the Newsreader/obsidian-paper editorial section into five structured parts: Dual Slide Deck Viewer (7 Term 1 Framework slides / 6 Proposal slides), Hypotheses (H1–H4) & Phase 1 Audit Benchmark Bars (`2.20%` canonically mixed vs `14.29%` ambiguous vs `6.0%` UK under-25 / `15.1%` US under-18), Phase 2 UE5 MetaHuman Studio Showcase (*Leo Bennett*, 3× 5600K renders with fullscreen lightbox + Group A/B backstory toggle), Phase 3 Survey/UK GDPR Art. 9/Term 2 Timeline, and collapsible 20-source Harvard Bibliography. All downloadable editions are sanitised (zero student IDs, emails, private links, or share tokens).

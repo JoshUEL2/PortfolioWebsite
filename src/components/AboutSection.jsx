@@ -541,7 +541,7 @@ export default function AboutSection() {
             <div className="p-6 rounded-xl bg-[#0b0e14] border border-white/10 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
                 <span className="text-xs font-mono uppercase tracking-wider text-sky-300 font-bold">
-                  Verified Academic Transcript Ledger (UEL BSc Computer Games Design)
+                  Verified Academic Transcript Ledger (UEL BA (Hons) Game Design)
                 </span>
                 <span className="px-2.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/30 text-[11px] font-mono text-emerald-300 font-semibold">
                   {ACADEMIC_MODULES.length}x 1st Class Honours Modules

@@ -492,8 +492,111 @@ export function StateMachineAtmosphere({ isCompact = false }) {
   );
 }
 
+// 14. FETCH DECODE EXECUTE: Silicon PCB traces, CRT scanline rim & stepped-FPS telemetry
+export function FdeAtmosphere({ isCompact = false }) {
+  return (
+    <>
+      <div
+        className="absolute inset-0 pointer-events-none rounded-2xl opacity-35"
+        style={{
+          background:
+            'radial-gradient(ellipse at top, rgba(6,182,212,0.2), transparent 62%), linear-gradient(rgba(34,211,238,0.08) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(245,158,11,0.06) 1px, transparent 1px) 0 0 / 32px 32px'
+        }}
+      />
+      {/* Top PCB Copper-to-Cyan Circuit Trace */}
+      <div className="absolute top-0 inset-x-0 pointer-events-none z-0 overflow-hidden h-3">
+        <svg viewBox="0 0 600 18" preserveAspectRatio="none" className="w-full h-full fill-none">
+          <defs>
+            <linearGradient id="fdeTraceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.9" />
+              <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.85" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 4 H120 L132 12 H240 L252 4 H360 L372 12 H480 L492 4 H600"
+            stroke="url(#fdeTraceGrad)"
+            strokeWidth="2"
+          />
+          {[120, 240, 360, 480].map((cx) => (
+            <circle key={cx} cx={cx} cy={cx === 240 || cx === 480 ? 12 : 4} r="2.2" fill="#22d3ee" />
+          ))}
+        </svg>
+      </div>
+      {/* Corner CRT Reticles */}
+      <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-cyan-400/50 rounded-tl-2xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-amber-400/45 rounded-br-2xl pointer-events-none" />
+      {!isCompact && (
+        <div className="absolute left-4 bottom-2.5 flex items-center gap-2 pointer-events-none select-none opacity-45 font-mono text-[9px]">
+          <span className="px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-400/40 text-cyan-200 font-bold">
+            CPU // 31×31
+          </span>
+          <span className="text-amber-300/80">60FPS · 24 / 12 / 8</span>
+        </div>
+      )}
+    </>
+  );
+}
+
+// 15. Blended: Curved Day/Night Globe Horizon Seam & Twilight Motes
+export function BlendedAtmosphere({ isCompact = false }) {
+  return (
+    <>
+      <div
+        className="absolute inset-0 pointer-events-none rounded-2xl"
+        style={{
+          background:
+            'radial-gradient(ellipse at top left, rgba(245,158,11,0.16), transparent 58%), radial-gradient(ellipse at top right, rgba(56,189,248,0.14), transparent 58%)'
+        }}
+      />
+      {/* Top Curved Day/Night Horizon Seam Bar */}
+      <div className="absolute top-0 inset-x-0 pointer-events-none z-0 overflow-hidden h-3">
+        <svg viewBox="0 0 600 20" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <linearGradient id="blendedSeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.85" />
+              <stop offset="48%" stopColor="#d97706" stopOpacity="0.9" />
+              <stop offset="52%" stopColor="#4f46e5" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#1e3a5f" stopOpacity="0.8" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0 H600 V5 Q300 18 0 5 Z" fill="url(#blendedSeamGrad)" opacity="0.55" />
+        </svg>
+      </div>
+      {/* Gentle Twilight Motes Confined to Upper Corners */}
+      {Array.from({ length: isCompact ? 4 : 6 }).map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{
+            opacity: [0, 0.55, 0],
+            y: [8, -12, -26]
+          }}
+          transition={{
+            duration: 6 + (i % 3) * 2,
+            repeat: Infinity,
+            delay: i * 1.1,
+            ease: 'easeInOut'
+          }}
+          style={{
+            left: `${i % 2 === 0 ? 6 + i * 3 : 82 + (i % 3) * 5}%`,
+            top: `${16 + (i % 3) * 18}%`
+          }}
+          className={`absolute w-1.5 h-1.5 rounded-full pointer-events-none z-0 ${
+            i % 2 === 0 ? 'bg-amber-300/70' : 'bg-sky-300/60'
+          }`}
+        />
+      ))}
+    </>
+  );
+}
+
 export function ProjectAtmosphere({ projectId, isModal = false, isCompact = false }) {
   switch (projectId) {
+    case 'fetch-decode-execute':
+      return <FdeAtmosphere isModal={isModal} isCompact={isCompact} />;
+    case 'blended':
+      return <BlendedAtmosphere isModal={isModal} isCompact={isCompact} />;
     case 'rastacats':
       return <FreezeAtmosphere isModal={isModal} isCompact={isCompact} />;
     case 'rem':
@@ -532,6 +635,16 @@ export function ProjectAtmosphere({ projectId, isModal = false, isCompact = fals
  */
 export function OverviewAtmosphere({ projectId }) {
   switch (projectId) {
+    case 'fetch-decode-execute':
+      return (
+        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400/80 via-sky-500/60 to-amber-400/80 pointer-events-none" />
+      );
+
+    case 'blended':
+      return (
+        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500/80 via-amber-700/60 to-sky-700/70 pointer-events-none" />
+      );
+
     case 'rastacats':
       return (
         <>

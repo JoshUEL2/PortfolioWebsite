@@ -34,6 +34,7 @@ export default function CaseStudyModal({ project, onClose }) {
   const [activeVersionIndex, setActiveVersionIndex] = useState(
     project?.initialVersionIndex ?? project?.initialPhaseIndex ?? 0
   );
+  const [videoView, setVideoView] = useState('gameplay'); // 'gameplay' | 'intro'
   const [rightTab, setRightTab] = useState('overview'); // 'overview' | 'code' | 'marketing'
   const [lightboxIndex, setLightboxIndex] = useState(
     project?.initialLightboxIndex !== undefined ? project.initialLightboxIndex : null
@@ -167,6 +168,13 @@ export default function CaseStudyModal({ project, onClose }) {
       : currentVersion?.video !== undefined
       ? currentVersion.video
       : project.videoPreview || project.video;
+  const activeIntroVideo =
+    currentVersion?.introVideo !== undefined
+      ? currentVersion.introVideo
+      : project.introVideo || null;
+  const activeItch = currentVersion?.itch || project.links?.itch;
+  const showingIntro = Boolean(activeIntroVideo && (videoView === 'intro' || !activeVideo));
+  const stageVideoSrc = showingIntro ? activeIntroVideo : activeVideo;
   const activeEngine = currentVersion?.engine || project.engine;
   const activeDates = currentVersion?.dates || project.dates;
   const hasSystemsContent = Boolean(
@@ -267,6 +275,15 @@ export default function CaseStudyModal({ project, onClose }) {
                     LABR@Z
                   </span>
                 )}
+                {project.id === 'rastacats' && (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-400/40 text-sky-200 font-bold">
+                    <img
+                      src={getAssetUrl('/images/logos/rastacats-logo.png')}
+                      alt="Rastacats"
+                      className="h-4 object-contain"
+                    />
+                  </span>
+                )}
               </div>
 
               <h2
@@ -303,6 +320,7 @@ export default function CaseStudyModal({ project, onClose }) {
                         onClick={() => {
                           audioEngine.playTick(650 + idx * 80, 200);
                           setActiveVersionIndex(idx);
+                          setVideoView('gameplay');
                           setLightboxIndex(null);
                         }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
@@ -346,6 +364,7 @@ export default function CaseStudyModal({ project, onClose }) {
                     onClick={() => {
                       audioEngine.playTick(650 + idx * 80, 200);
                       setActiveVersionIndex(idx);
+                      setVideoView('gameplay');
                       setLightboxIndex(null);
                     }}
                     className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer truncate ${
@@ -367,14 +386,60 @@ export default function CaseStudyModal({ project, onClose }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* LEFT COLUMN (7 Cols): Media Stage, Captures Strip & Unified Opaque Action Dock */}
             <div className="lg:col-span-7 flex flex-col gap-4">
+              {/* Compact Video Mode Toggle when Intro Cinematic is available */}
+              {activeVideo && activeIntroVideo && (
+                <div
+                  role="group"
+                  aria-label="Select video feed"
+                  className="inline-flex items-center self-start bg-[#0b0e14] p-1 rounded-xl border border-white/15 gap-1"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={!showingIntro}
+                    onClick={() => {
+                      audioEngine.playTick(680, 140);
+                      setVideoView('gameplay');
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                      !showingIntro
+                        ? 'bg-sky-600 text-white shadow-sm'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Gamepad2 className="w-3.5 h-3.5" />
+                    <span>Gameplay Preview</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={showingIntro}
+                    onClick={() => {
+                      audioEngine.playTick(760, 140);
+                      setVideoView('intro');
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                      showingIntro
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Clapperboard className="w-3.5 h-3.5" />
+                    <span>Intro Cinematic</span>
+                  </button>
+                </div>
+              )}
+
               {/* Hero Media Stage (Full-width non-shrinking aspect-video) */}
               <div className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-black border flex items-center justify-center ${theme.mediaHolderClass}`}>
-                {activeVideo ? (
+                {stageVideoSrc ? (
                   <SafeVideoPlayer
-                    src={activeVideo}
+                    key={stageVideoSrc}
+                    src={stageVideoSrc}
                     poster={activeImage}
-                    title={activeTitle}
+                    title={showingIntro ? `${activeTitle} Intro Cinematic` : activeTitle}
                     controls={true}
+                    autoPlay={true}
+                    loop={!showingIntro}
+                    muted={!showingIntro}
                     className="w-full h-full object-contain"
                   />
                 ) : (
@@ -432,9 +497,9 @@ export default function CaseStudyModal({ project, onClose }) {
 
               {/* ONE Unified Opaque Action Dock (Eliminates Duplicate HUD + Footer Buttons) */}
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
-                {project.links?.itch && (
+                {activeItch && (
                   <a
-                    href={project.links.itch}
+                    href={activeItch}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => audioEngine.playPop()}

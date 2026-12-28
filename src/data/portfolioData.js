@@ -60,8 +60,8 @@ export const HERO_REELS = [
     code: "REEL 03 // UE 5.7",
     title: "Rastacats Remastered",
     subtitle: "Curved-World WPO Shader & Decal Tangent Maths",
-    video: "/media/rastacats_cw2_preview.mp4",
-    poster: "/images/rasta_cw2_00_01_15.jpg",
+    video: "/media/rastacats_remaster_preview.mp4",
+    poster: "/images/rasta_remaster_01.jpg",
     itch: "https://joshej.itch.io/rastacats",
     telemetry: [
       { label: "VERTEX SHADER", value: "P' = P - Up × (dist / R)²" },
@@ -119,6 +119,7 @@ export const PROJECTS = [
       "/images/fde_hero.jpg"
     ],
     videoPreview: "/media/fde_preview.mp4",
+    introVideo: "/media/fde_intro.mp4",
     links: {
       github: "https://github.com/JoshUEL2/Fetch-Decode-Execute",
       itch: "https://joshej.itch.io/fetch-decode-execute",
@@ -163,19 +164,19 @@ bool ABP_NonEuclideanMaze::ShouldSwapCorridor(const FVector& CellWorldPos, int32
     tagline: "360-Degree Gravity Arcade Runner & Remaster",
     discipline: "Gameplay Programming",
     engine: "Unreal Engine 5",
-    dates: "Oct 2024 - Dec 2025",
+    dates: "Oct 2025 - May 2026",
     studio: "Solo Developer",
-    image: "/images/rasta_cw2_00_01_15.jpg",
+    image: "/images/rasta_remaster_01.jpg",
     gallery: [
-      "/images/rasta_cw2_00_01_15.jpg",
-      "/images/rasta_cw2_00_01_30.jpg",
-      "/images/rasta_cw1_00_01_15.jpg",
-      "/images/rasta_cw1_00_01_30.jpg",
-      "/images/test_rasta_40s.jpg",
-      "/images/test_rasta_138s.jpg",
-      "/images/rastacats_cover.jpg"
+      "/images/rasta_remaster_01.jpg",
+      "/images/rasta_remaster_02.jpg",
+      "/images/rasta_remaster_03.jpg",
+      "/images/rasta_remaster_04.jpg",
+      "/images/rasta_remaster_05.jpg",
+      "/images/rasta_remaster_06.jpg"
     ],
-    videoPreview: "/media/rastacats_cw2_preview.mp4",
+    videoPreview: "/media/rastacats_remaster_preview.mp4",
+    introVideo: "/media/rastacats_remaster_intro.mp4",
     links: {
       github: "https://github.com/JoshUEL2",
       itch: "https://joshej.itch.io/rastacats",
@@ -218,17 +219,21 @@ void ARastacatsTrackManager::SpawnObstacleOnPipe(float AxialX, float AngleDegree
     versions: [
       {
         id: "phase-2",
-        label: "Phase 2: Revisited Remaster",
+        label: "Phase 2: Term 2 Remaster (MS5022)",
         badge: "v2.0 Remaster",
-        dates: "Oct 2025 - Dec 2025",
+        dates: "Jan 2026 - May 2026",
         engine: "Unreal Engine 5.7 (WPO Horizon Shader & Pooling)",
-        image: "/images/rasta_cw2_00_01_15.jpg",
-        videoPreview: "/media/rastacats_cw2_preview.mp4",
+        itch: "https://joshej.itch.io/rastacats",
+        image: "/images/rasta_remaster_01.jpg",
+        videoPreview: "/media/rastacats_remaster_preview.mp4",
+        introVideo: "/media/rastacats_remaster_intro.mp4",
         gallery: [
-          "/images/rasta_cw2_00_01_15.jpg",
-          "/images/rasta_cw2_00_01_30.jpg",
-          "/images/rasta_cw1_00_01_15.jpg",
-          "/images/rasta_cw1_00_01_30.jpg"
+          "/images/rasta_remaster_01.jpg",
+          "/images/rasta_remaster_02.jpg",
+          "/images/rasta_remaster_03.jpg",
+          "/images/rasta_remaster_04.jpg",
+          "/images/rasta_remaster_05.jpg",
+          "/images/rasta_remaster_06.jpg"
         ],
         summary: "The Phase 2 remaster overhauled visual clarity and frame pacing: introducing a curved-world WPO vertex shader paired with Blueprint decal projection math, zero-tick pooled pickups, native Initial Life Span cleanup, and procedural Transform (Modify) Bone head swaying.",
         highlights: [
@@ -241,17 +246,21 @@ void ARastacatsTrackManager::SpawnObstacleOnPipe(float AxialX, float AngleDegree
       },
       {
         id: "phase-1",
-        label: "Phase 1: Original Prototype",
-        badge: "v1.0 Prototype (92%)",
-        dates: "Oct 2024 - Dec 2024",
+        label: "Phase 1: Original Prototype & Curveballs (MS5027)",
+        badge: "v1.0 Original (92%)",
+        dates: "Oct 2025 - Dec 2025",
         engine: "Unreal Engine 5 (Core 360° Pipe Physics)",
-        image: "/images/rasta_cw1_00_01_15.jpg",
+        itch: "https://joshej.itch.io/rastacats-original",
+        image: "/images/rasta_orig_01.jpg",
         videoPreview: "/media/rastacats_preview.mp4",
+        introVideo: "/media/rastacats_original_intro.mp4",
         gallery: [
-          "/images/rasta_cw1_00_01_15.jpg",
-          "/images/rasta_cw1_00_01_30.jpg",
-          "/images/rasta_cw1_00_01_05.jpg",
-          "/images/test_rasta_138s.jpg"
+          "/images/rasta_orig_01.jpg",
+          "/images/rasta_orig_02.jpg",
+          "/images/rasta_orig_03.jpg",
+          "/images/rasta_orig_04.jpg",
+          "/images/rasta_orig_05.jpg",
+          "/images/rasta_orig_06.jpg"
         ],
         summary: "The initial prototype built to solve 360-degree cylindrical surface locomotion and polar coordinate obstacle placement in Unreal Engine 5, earning a 92% First-Class grade and selection for the UEL Final-Year Showcase Hall.",
         highlights: [
@@ -471,6 +480,7 @@ public List<Vector2Int> GenerateIslandMap(int steps, float turnBias)
       "/images/delirium_title_card.png"
     ],
     videoPreview: "/media/delirium_preview.mp4",
+    introVideo: "/media/delirium_intro.mp4",
     links: {
       github: "https://github.com/JoshUEL2",
       itch: "https://joshej.itch.io/delirium",
@@ -588,6 +598,7 @@ def resolve_circle_aabb(ball, box, viewport_bounds):
       "/images/rem_game_shader.jpg"
     ],
     videoPreview: "/media/rem_preview.mp4",
+    introVideo: "/media/rem_intro.mp4",
     links: {
       github: "https://github.com/JoshUEL2/REM",
       itch: null,
@@ -982,6 +993,7 @@ void ABaldiPursuerAI::OnNotebookCollected(int32 TotalCollected, int32 MaxNoteboo
       "/images/blended_07.jpg"
     ],
     videoPreview: "/media/blended_preview.mp4",
+    introVideo: "/media/blended_intro.mp4",
     links: {
       github: "https://github.com/JoshUEL2/MS6004",
       itch: "https://joshej.itch.io/blended",
@@ -1137,7 +1149,7 @@ evasiveBtn.addEventListener('mouseenter', () => {
     gallery: [
       "/images/dear_hiring_manager_hero.jpg"
     ],
-    videoPreview: null,
+    videoPreview: "/media/dear_hiring_manager_preview.mp4",
     links: {
       github: "https://github.com/JoshUEL2/DearHiringManager",
       itch: "https://joshej.itch.io/dear-hiring-manager",

@@ -27,14 +27,14 @@ export const HERO_REELS = [
     phaseIndex: 0,
     code: "REEL 01 // UE 5.8 FPS",
     title: "FETCH DECODE EXECUTE",
-    subtitle: "Gaze-Reactive 31×31 Maze & World-Bend Shaders",
+    subtitle: "C++ HISM Non-Euclidean Maze, Shaders, VFX & Boss Rig",
     video: "/media/fde_preview.mp4",
     poster: "/images/fde_01.jpg",
     itch: "https://joshej.itch.io/fetch-decode-execute",
     telemetry: [
-      { label: "LEVEL 2 TECH", value: "31×31 Non-Euclidean Maze" },
-      { label: "SHADERS & UI", value: "CRT + 5 World-Bend / WinXP HUD" },
-      { label: "ENEMY READABILITY", value: "8 / 12 / 24 fps vs 60 fps" }
+      { label: "GIT IMPACT", value: "57 / 148 Commits • 1,078 Files" },
+      { label: "C++ & LEVELS", value: "ANonEuclideanMaze + L1–L3" },
+      { label: "SHADERS / UI", value: "Pixel-Sort, 4 WPO & 27 HUD Clips" }
     ]
   },
   {
@@ -104,8 +104,8 @@ export const PROJECTS = [
     category: "gameplay",
     title: "FETCH DECODE EXECUTE",
     tagline: "Hybrid 1st/3rd-Person Hardware-Infiltration Shooter (MS6000)",
-    discipline: "UI, Shaders, VFX & Non-Euclidean Level Design",
-    engine: "Unreal Engine 5.8 (Blueprints, HLSL & Niagara)",
+    discipline: "C++ Procedural Systems, Level Design, Shaders, VFX, Rigging, UI & Audio",
+    engine: "Unreal Engine 5.8 (C++, Blueprints, HLSL, Niagara & Python)",
     dates: "Oct 2026 - Dec 2026",
     studio: "Consonant Studios (5-Person Team)",
     image: "/images/fde_01.jpg",
@@ -127,35 +127,56 @@ export const PROJECTS = [
       gdd: "/docs/FDE_Design_Statement.docx",
       linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
     },
-    shortDesc: "Fast-paced hybrid 1st/3rd-person shooter built in UE 5.8 where pure data infiltrates a physical PC: descending through the TCP/IP stack, a 31×31 gaze-reactive motherboard maze, and a world-bending CPU die arena.",
-    summary: "Developed by Consonant Studios for MS6000 Game Studio 3 (CW1 Concept Pitch + CW2 Playable Vertical Slice). I served as UI Artist, Shader Creator, VFX Artist, Level 2 Maze Technical Designer, Documentation Lead, and Audio Curator. Shrinking health (3 HP → 2 HP → 1 HP) reinforces descending into microscopic silicon, while stepped enemy animation framerates (8 / 12 / 24 fps) provide instant tactical readability against 60 fps player motion. Backed by an 18-slide business pitch (£12.99 pricing, 1,109-unit break-even, SteamDB benchmarks).",
+    shortDesc: "Fast-paced hybrid 1st/3rd-person shooter built in UE 5.8 where pure data infiltrates a physical PC — featuring my C++ HISM non-Euclidean maze, pixel-sort transitions, WPO world-bend shaders, Blender boss rigging, and animated WinXP HUD.",
+    summary: "Developed by Consonant Studios for MS6000 Game Studio 3 (CW1 Concept Pitch + CW2 Playable Vertical Slice). Across 57 of 148 team commits (1,078 unique project files, #2 contributor alongside Dhrumil Hirapara's core C++/GAS movement & enemy bases), I served as Technical Designer, Lead Level & Procedural Systems Architect, Shader/VFX Artist, Enemy Animator, UI/HUD & Audio Integrator. Shrinking health (3 HP → 2 HP → 1 HP) reinforces descending into microscopic silicon, backed by an 18-slide business pitch (£12.99 pricing, 1,109-unit break-even, SteamDB benchmarks).",
     highlights: [
-      "Engineered Level 2's 31×31 gaze-reactive non-Euclidean motherboard maze (BP_NonEuclideanMaze) using continuous Yaw accumulation and GetCameraRotation().Vector() checks so out-of-view corridors shift directly ahead of the player.",
-      "Rebuilt the entire HUD across 40+ iterations into retro Windows XP-inspired system windows after peer playtesting flagged the early sci-fi HUD as unreadable.",
-      "Created the curved CRT post-process shader, BSOD/Niagara VFX, and five CPU Die vertex world-bend shaders (CylinderWorld, InceptionFold, InsideSphere, TwistedCorridor, MPC_LVL3_WorldBend).",
-      "Authored the Design Statement, Sprint 1–8 production roadmap, SteamDB market benchmarks (ULTRAKILL, Neon White, MULLET MADJACK), and audio curation."
+      "Authored ANonEuclideanMaze (NonEuclideanMaze.cpp, 622 lines) in C++ using UHierarchicalInstancedStaticMeshComponent, turn-biased recursive backtracking, loop bridging, protected Entry/Exit sanctuaries, and frustum-safe corridor shifting (IsCellInView), plus BP_NonEuclideanMaze and MazeGenerator plugin integration.",
+      "Built and iterated every playable level (LVL_MainMenu, LVL_1 4-layer TCP/IP stack & Maglev/Chute warps, LVL_2 moving walkways & suction zones, LVL_3 CPU Die arena prototyped via 4 Python Unreal Editor scripts: greybox, vertical, intricate & grand finale).",
+      "Created 315+ material assets & 40+ VFX assets: Pixel-Sort level transitions, 4 Level 3 WPO world-bend shaders (CylinderWorld, InceptionFold, InsideSphere, TwistedCorridor + BP_LVL3_ShaderController), BSOD enemy death dissolve & voxel burst, Matrix code-rain post-process, Frutiger Aero skies, and Niagara Laser/Fire Beam VFX.",
+      "Rigged the Transistor Tripod boss in Blender (TransistorTripod_Rigged.blend) with ABP_TransistorTripod/BS_Locomotion & stomp/laser combat, and authored AnimBPs & attack montages across 7 enemy classes (Firewall, Packet, Binary 0/1, ClockTick, MemoryLeak, Thread Large/Small).",
+      "Engineered the full UI/HUD & audio suite: WBP_MainMenu (VHS intro/hold video players), WBP_PlayerHUD, WBP_Level1_HUD (27 animated state-transition MP4 widgets), WBP_LevelIntro, Settings/Pause/BSOD/Victory menus, plus 35 audio assets (adaptive BGM, Doppler attenuation & 18+ SFX).",
+      "Resolved multi-branch UE5 Blueprint merge conflicts across team branches (main, Josh, Josh-2, josh-3) with 0 compile errors, wired IMC_WeaponsInput & pickups, and co-authored the CW1 Design Statement, 18-slide Business Pitch, and Sprint 1–8 roadmap."
     ],
-    technicalDeepDive: "Playtesting on 3 November 2026 exposed two critical flaws: Level 2 felt static because hallway mutations occurred too far behind the player, and the translucent sci-fi HUD got lost during fast combat. Migrating maze swaps into Blueprints driven by GetCameraRotation().Vector() and a continuous Yaw accumulator moved perceptible corridor rewrites directly into the player's forward rhythm while preserving strict orthogonal Manhattan topology.",
-    codeSnippet: `// Level 2 Non-Euclidean Motherboard Maze - Gaze-Reactive Corridor Check
-bool ABP_NonEuclideanMaze::ShouldSwapCorridor(const FVector& CellWorldPos, int32 CellX) const
+    technicalDeepDive: "In ANonEuclideanMaze (NonEuclideanMaze.cpp), I replaced heavy per-wall actors with UHierarchicalInstancedStaticMeshComponent batches ticking at 0.05s intervals. A turn-biased recursive backtracker carves orthogonal corridors and bridges 25% of dead ends into loops while protecting permanent 3×3 Entry and 2×3 Exit sanctuaries. Each shift validates candidate cells through IsCellInView() using camera-forward dot-product frustum checks (plus a 5,000-unit visibility cap) so corridors never pop inside the player's view. Later multi-branch integration merged my levels, UI, shaders, and AnimBPs with Dhrumil's GAS/C++ systems at 0 Blueprint compile errors.",
+    codeSnippet: `// Source/Lev6_Project/NonEuclideanMaze.cpp — Actual Shipped Frustum-Safe Shift Check
+bool ANonEuclideanMaze::IsCellInView(int32 X, int32 Y) const
 {
-    const FVector CamLoc = PlayerCamera->GetComponentLocation();
-    const FVector CamFwd = PlayerCamera->GetCameraRotation().Vector().GetSafeNormal();
-    const FVector ToCell = (CellWorldPos - CamLoc).GetSafeNormal();
+\tFVector CamLoc;
+\tFRotator CamRot;
+\tfloat CamFOV = 90.0f;
+\tif (!GetCameraView(CamLoc, CamRot, CamFOV))
+\t{
+\t\treturn false;
+\t}
 
-    // Only mutate corridors strictly outside the player's forward view frustum
-    const float ViewDot = FVector::DotProduct(CamFwd, ToCell);
-    const bool bBehindProgress = CellX < CurrentPlayerCell.X;
+\tif (PlayerPawn && WorldToMazeCoord(PlayerPawn->GetActorLocation()) == FMazeCoord(X, Y))
+\t{
+\t\treturn true;
+\t}
 
-    return (ViewDot < -0.25f) && (!bBehindProgress || FMath::FRand() < 0.75f);
+\tFVector CamForward = CamRot.Vector();
+\tCamForward.Z = 0.0f;
+\tCamForward = CamForward.GetSafeNormal();
+
+\tFVector DirToCell = MazeCoordToWorld(X, Y) - CamLoc;
+\tDirToCell.Z = 0.0f;
+\tconst float Dist = DirToCell.Size();
+\tif (Dist >= 5000.0f)
+\t{
+\t\treturn false;
+\t}
+
+\tconst float HalfFOVDeg = FMath::Clamp((CamFOV * 0.5f) + 15.0f, 45.0f, 85.0f);
+\tconst float FOVDotThreshold = FMath::Cos(FMath::DegreesToRadians(HalfFOVDeg));
+\treturn FVector::DotProduct(CamForward, DirToCell.GetSafeNormal()) >= FOVDotThreshold;
 }`,
     architectureNodes: [
-      { label: "L1: TCP/IP Stack", sub: "4 Layers • 3 HP • CRT" },
-      { label: "L2: Motherboard", sub: "31×31 Gaze-Shift Maze" },
-      { label: "L3: CPU Die Arena", sub: "5 Vertex-Bend Shaders" },
-      { label: "Stepped Enemy FPS", sub: "8 / 12 / 24 vs 60 fps" }
+      { label: "ANonEuclideanMaze", sub: "C++ HISM • 622 Lines" },
+      { label: "LVL 1–3 & Python", sub: "4-Script CPU Die Tooling" },
+      { label: "Shaders & Niagara", sub: "Pixel-Sort • 4 WPO • BSOD" },
+      { label: "Rigging, UI & Audio", sub: "8 AnimBPs • 27 HUD • 35 SFX" }
     ],
-    tools: ["Unreal Engine 5.8", "Blueprints", "HLSL Shaders", "Niagara VFX", "WinXP UI Chrome", "MS Planner", "Git Branches"]
+    tools: ["Unreal Engine 5.8", "C++ (HISM)", "Blueprints", "HLSL & WPO Shaders", "Niagara VFX", "Blender Rigging", "Python UE Editor", "WinXP/VHS UI", "Git Multi-Branch"]
   },
   {
     id: "rastacats",

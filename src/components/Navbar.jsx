@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gamepad2, Menu, X, ArrowUpRight, FileText, Sparkles, Volume2, VolumeX } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ALL_PROJECTS } from '../data/allProjectsData';
 import { getAssetUrl } from '../utils/assetUrl';
@@ -24,9 +23,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
+      if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -42,7 +39,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 40);
+          setScrolled(window.scrollY > 24);
 
           if (currentView === 'featured') {
             const sections = ['home', 'portfolio', 'research', 'toolkit', 'about', 'contact'];
@@ -50,7 +47,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               const el = document.getElementById(section);
               if (el) {
                 const rect = el.getBoundingClientRect();
-                if (rect.top <= 260 && rect.bottom >= 260) {
+                if (rect.top <= 220 && rect.bottom >= 220) {
                   setActiveSection(section);
                   break;
                 }
@@ -68,11 +65,11 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
   }, [currentView]);
 
   const navLinks = [
-    { id: 'portfolio', label: 'FEATURED', shortLabel: 'FEATURED' },
-    { id: 'research', label: 'RESEARCH', shortLabel: 'RESEARCH' },
-    { id: 'toolkit', label: 'HARDWARE LAB', shortLabel: 'LAB' },
-    { id: 'about', label: 'DOSSIER', shortLabel: 'DOSSIER' },
-    { id: 'contact', label: 'CONTACT', shortLabel: 'CONTACT' }
+    { id: 'portfolio', label: 'Work' },
+    { id: 'research', label: 'Research' },
+    { id: 'toolkit', label: 'Hardware' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' }
   ];
 
   const handleBrandClick = () => {
@@ -92,8 +89,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
-          const yOffset = -90;
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
       }, 60);
@@ -102,8 +98,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
 
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -90;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
@@ -119,39 +114,23 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
 
   return (
     <>
-      <header className="fixed top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-3 sm:px-5 lg:px-8 pointer-events-none">
-        <motion.nav
-          initial={{ y: -32, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-auto flex items-center justify-between gap-2 w-full max-w-[1720px] px-3.5 sm:px-5 lg:px-8 xl:px-10 py-2.5 rounded-2xl transition-all duration-300 ${
-            scrolled
-              ? 'bg-[#0b0e14]/95 backdrop-blur-xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.75)]'
-              : 'bg-[#0b0e14]/85 backdrop-blur-md border border-white/10 shadow-lg'
-          }`}
-        >
-          {/* Brand & Instant Home Reset (Squircle Avatar) */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-200 ${
+          scrolled
+            ? 'bg-[#0a0c10]/95 backdrop-blur-md border-white/[0.1]'
+            : 'bg-[#0a0c10]/85 border-white/[0.06]'
+        }`}
+      >
+        <nav className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={handleBrandClick}
-            className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="text-left text-sm sm:text-[15px] font-bold tracking-tight text-white hover:text-sky-300 transition-colors cursor-pointer whitespace-nowrap shrink-0 font-['Space_Grotesk',sans-serif] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-sm"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 border border-white/20 flex items-center justify-center font-bold text-white text-sm shadow-md shadow-black/40 group-hover:border-sky-400/50 group-hover:scale-105 transition-all">
-              JJ
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-white group-hover:text-sky-200 transition-colors whitespace-nowrap">
-                Josh<span className="hidden lg:inline"> Johnson</span>
-              </span>
-              <span className="flex md:hidden xl:flex items-center gap-1.5 text-[10px] text-emerald-400 font-medium whitespace-nowrap">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
-                Technical Game Designer
-              </span>
-            </div>
+            Josh Johnson
           </button>
 
-          {/* Desktop Navigation Links (Squircles, Zero Overflow at 768px+) */}
-          <div className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-white/[0.03] border border-white/[0.08] rounded-xl p-1 shrink min-w-0">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => {
               const isActive = currentView === 'featured' && activeSection === link.id;
               return (
@@ -159,187 +138,132 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
                   key={link.id}
                   type="button"
                   onClick={() => scrollTo(link.id)}
-                  className={`relative px-2 lg:px-3 py-1.5 rounded-lg text-[10px] lg:text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.05]'
+                  className={`text-sm font-medium transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xs ${
+                    isActive
+                      ? 'text-white border-sky-400'
+                      : 'text-[#b4bcc8] hover:text-white border-transparent'
                   }`}
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="navPill"
-                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                      className="absolute inset-0 bg-white/[0.12] border border-white/20 rounded-lg shadow-sm -z-10"
-                    />
-                  )}
-                  <span className="hidden lg:inline">{link.label}</span>
-                  <span className="lg:hidden">{link.shortLabel}</span>
+                  {link.label}
                 </button>
               );
             })}
 
-            {/* Highlighted Game Vault Launcher Squircle Button */}
             <button
               type="button"
               onClick={handleOpenAllProjects}
-              className={`relative ml-0.5 lg:ml-1 px-2 lg:px-3 py-1.5 rounded-lg text-[10px] lg:text-xs font-bold tracking-wider transition-all duration-200 flex items-center gap-1 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`text-sm font-medium transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xs ${
                 currentView === 'all-projects'
-                  ? 'bg-sky-500/20 text-white border border-sky-400/40'
-                  : 'bg-white/[0.07] hover:bg-white/[0.14] text-slate-100 hover:text-white border border-white/15 hover:border-white/30'
+                  ? 'text-white border-sky-400'
+                  : 'text-[#b4bcc8] hover:text-white border-transparent'
               }`}
             >
-              <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="hidden xl:inline">ALL GAMES ({ALL_PROJECTS.length})</span>
-              <span className="xl:hidden">ALL ({ALL_PROJECTS.length})</span>
+              Archive ({ALL_PROJECTS.length})
             </button>
           </div>
 
-          {/* Social Links, CV & Mobile Toggle */}
-          <div className="flex items-center gap-1 lg:gap-2 shrink-0">
+          <div className="flex items-center gap-4 shrink-0">
             {PERSONAL_INFO.cv && (
               <a
                 href={getAssetUrl(PERSONAL_INFO.cv)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 hover:text-white border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                title="View CV (PDF)"
+                className="hidden xl:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
               >
-                <FileText className="w-3.5 h-3.5 text-slate-300" />
-                <span>CV</span>
+                CV
               </a>
             )}
-
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium p-2 xl:px-3 xl:py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 hover:text-white border border-sky-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              <LinkedinIcon className="w-4 h-4 xl:w-3.5 xl:h-3.5 text-sky-400" />
-              <span className="hidden xl:inline">LinkedIn</span>
-            </a>
-
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="hidden sm:inline-flex p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
             >
-              <GithubIcon className="w-4 h-4" />
+              GitHub
             </a>
-
             <a
               href={PERSONAL_INFO.itch}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Itch.io Games"
-              className="hidden sm:inline-flex p-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-white border border-rose-500/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
             >
-              <Gamepad2 className="w-4 h-4 text-rose-400" />
+              Itch.io
+            </a>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
+            >
+              LinkedIn
             </a>
 
-            {/* Audio SFX Toggle Button */}
             <button
               type="button"
               onClick={handleToggleAudio}
-              className={`p-2 rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                isMuted
-                  ? 'bg-white/[0.03] text-slate-400 border-white/10 hover:text-slate-200 hover:border-white/25'
-                  : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
-              }`}
-              title={isMuted ? 'Interface SFX: Muted (Click to Enable)' : 'Interface SFX: Active (Click to Mute)'}
-              aria-label="Toggle Interface Audio"
+              className="p-2 text-[#b4bcc8] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
+              title={isMuted ? 'Enable interface audio' : 'Mute interface audio'}
+              aria-label="Toggle interface audio"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
 
-            {/* Mobile Hamburger Squircle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-white/[0.05] text-slate-200 hover:text-white border border-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="md:hidden p-2 text-slate-200 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </motion.nav>
+        </nav>
       </header>
 
-      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-3 top-20 z-40 bg-[#0b0e14]/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 shadow-2xl md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-x-0 top-16 z-40 bg-[#0a0c10] border-b border-white/[0.1] px-4 py-4 md:hidden"
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => scrollTo(link.id)}
-                  className="w-full text-left py-2.5 px-3.5 rounded-xl text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5 hover:text-white transition-all flex items-center justify-between cursor-pointer"
+                  className="w-full text-left py-2.5 px-2 text-sm font-medium text-slate-200 hover:text-white border-b border-white/[0.06] cursor-pointer"
                 >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-50" />
+                  {link.label}
                 </button>
               ))}
 
               <button
                 type="button"
                 onClick={handleOpenAllProjects}
-                className="w-full text-left py-3 px-3.5 rounded-xl text-xs font-bold tracking-wider bg-white/[0.08] hover:bg-white/[0.14] border border-white/20 text-white transition-all flex items-center justify-between cursor-pointer mt-1"
+                className="w-full text-left py-2.5 px-2 text-sm font-semibold text-white border-b border-white/[0.06] cursor-pointer"
               >
-                <span className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  EXPLORE ALL {ALL_PROJECTS.length} PROJECTS
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-amber-400" />
+                Archive ({ALL_PROJECTS.length})
               </button>
 
-              <div className="pt-3 mt-2 border-t border-white/10 flex flex-wrap items-center justify-around gap-2">
+              <div className="pt-3 flex flex-wrap items-center gap-4 px-2 text-xs font-medium text-[#b4bcc8]">
                 {PERSONAL_INFO.cv && (
-                  <a
-                    href={getAssetUrl(PERSONAL_INFO.cv)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs text-white font-medium py-2 px-3 rounded-lg bg-white/[0.06] border border-white/15"
-                  >
-                    <FileText className="w-4 h-4 text-slate-300" />
+                  <a href={getAssetUrl(PERSONAL_INFO.cv)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                     CV (PDF)
                   </a>
                 )}
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-sky-300 font-medium py-2 px-3 rounded-lg bg-sky-500/10 border border-sky-500/30"
-                >
-                  <LinkedinIcon className="w-4 h-4 text-sky-400" />
-                  LinkedIn
-                </a>
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-slate-300 font-medium py-2 px-3 rounded-lg bg-white/5 border border-white/10"
-                >
-                  <GithubIcon className="w-4 h-4" />
+                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                   GitHub
                 </a>
-                <a
-                  href={PERSONAL_INFO.itch}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-rose-300 font-medium py-2 px-3 rounded-lg bg-rose-500/10 border border-rose-500/30"
-                >
-                  <Gamepad2 className="w-4 h-4 text-rose-400" />
+                <a href={PERSONAL_INFO.itch} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                   Itch.io
+                </a>
+                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  LinkedIn
                 </a>
               </div>
             </div>

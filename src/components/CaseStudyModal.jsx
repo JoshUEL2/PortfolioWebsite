@@ -1,49 +1,27 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import {
-  X,
-  ExternalLink,
-  Gamepad2,
-  Terminal,
-  Clapperboard,
-  Award,
-  Layers,
-  BookOpen,
-  ChevronLeft,
-  ChevronRight,
-  ZoomIn,
-  Code2,
-  Globe,
-  FileCode,
-  Cpu
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ExternalLink, FileCode } from 'lucide-react';
 import { getAssetUrl, isSpecificRepo, isSpecificLinkedIn } from '../utils/assetUrl';
 import EmbeddedBrowserViewport from './EmbeddedBrowserViewport';
-import { getProjectTheme } from '../utils/projectThemes';
-import { ProjectAtmosphere } from './gameAtmospheres';
-import ProjectTheatricalEntrance from './ProjectTheatricalEntrance';
 import { audioEngine } from '../utils/audioEngine';
 import SafeVideoPlayer from './SafeVideoPlayer';
 
 export default function CaseStudyModal({ project, onClose }) {
-  const theme = getProjectTheme(project?.id);
   const versions = project?.versions || project?.splitPhases || null;
   const hasVersions = Boolean(versions && versions.length > 0);
 
   const [activeVersionIndex, setActiveVersionIndex] = useState(
     project?.initialVersionIndex ?? project?.initialPhaseIndex ?? 0
   );
-  const [videoView, setVideoView] = useState('gameplay'); // 'gameplay' | 'intro'
-  const [rightTab, setRightTab] = useState('overview'); // 'overview' | 'code' | 'marketing'
+  const [videoView, setVideoView] = useState('gameplay');
+  const [rightTab, setRightTab] = useState('overview');
   const [lightboxIndex, setLightboxIndex] = useState(
     project?.initialLightboxIndex !== undefined ? project.initialLightboxIndex : null
   );
-  const [marketingSubTab, setMarketingSubTab] = useState('live'); // 'live' | 'source'
+  const [marketingSubTab, setMarketingSubTab] = useState('live');
   const [activeRepoFileIdx, setActiveRepoFileIdx] = useState(0);
   const [marketingRepos, setMarketingRepos] = useState(null);
   const isLoadingRepo = rightTab === 'marketing' && marketingSubTab === 'source' && !marketingRepos;
-  const [theatricalKey] = useState(0);
 
   const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -59,28 +37,21 @@ export default function CaseStudyModal({ project, onClose }) {
       ? [activeImage]
       : [];
 
-  // Lazy-load large repository source bundle only when user requests Companion Repo Source tab
   useEffect(() => {
-    if (rightTab !== 'marketing' || marketingSubTab !== 'source' || marketingRepos) {
-      return;
-    }
+    if (rightTab !== 'marketing' || marketingSubTab !== 'source' || marketingRepos) return;
     let cancelled = false;
     import('../data/marketingReposData')
       .then((mod) => {
-        if (!cancelled) {
-          setMarketingRepos(mod.MARKETING_REPOS || {});
-        }
+        if (!cancelled) setMarketingRepos(mod.MARKETING_REPOS || {});
       })
       .catch(() => {
         if (!cancelled) setMarketingRepos({});
       });
-
     return () => {
       cancelled = true;
     };
   }, [rightTab, marketingSubTab, marketingRepos]);
 
-  // Modal lifecycle: audio feedback, Escape/arrow keyboard navigation, scroll lock & focus restoration
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     audioEngine.playSweep();
@@ -129,7 +100,6 @@ export default function CaseStudyModal({ project, onClose }) {
         return;
       }
 
-      // Focus trap inside modal panel
       if (e.key === 'Tab' && modalRef.current) {
         const focusable = modalRef.current.querySelectorAll(
           'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -190,7 +160,6 @@ export default function CaseStudyModal({ project, onClose }) {
 
   const isLiveDemo =
     Boolean(project.links?.demo) && project.links.demo.startsWith('/games/');
-  const isLabraz = project.id === 'labraz' || project.id === 'labrats';
 
   const handleClose = () => {
     audioEngine.playDismiss();
@@ -204,112 +173,62 @@ export default function CaseStudyModal({ project, onClose }) {
       aria-labelledby="case-study-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 lg:p-6 overflow-y-auto"
     >
-      {/* Backdrop */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        transition={{ duration: 0.15 }}
         onClick={handleClose}
-        className="fixed inset-0 bg-black/85 backdrop-blur-md"
+        className="fixed inset-0 bg-black/85 backdrop-blur-sm"
       />
 
-      {/* Panoramic 7/5 Engine Inspector Shell */}
       <motion.div
         ref={modalRef}
-        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        initial={{ opacity: 0, scale: 0.98, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 16 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative w-full max-w-[1360px] max-h-[92vh] border rounded-2xl overflow-hidden z-10 flex flex-col my-auto ${theme.modalClass}`}
+        exit={{ opacity: 0, scale: 0.98, y: 10 }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-[1320px] max-h-[92vh] bg-[#11141b] border border-white/[0.12] rounded-xl overflow-hidden z-10 flex flex-col my-auto shadow-2xl"
       >
-        {/* Fast Non-Blocking Curtain Reveal & Outer Perimeter Effect */}
-        <ProjectTheatricalEntrance projectId={project?.id} animationKey={theatricalKey} />
-        <ProjectAtmosphere projectId={project?.id} isModal={true} />
-
-        {/* SINGLE UNIFIED HEADER BAND (Opaque Header Floor: Perimeter effects never obscure title/icons) */}
-        <div className="px-4 sm:px-7 pt-5 pb-4 border-b border-white/10 bg-[#0b0e14]/95 relative z-20 shrink-0">
-          <div className="flex items-start justify-between gap-3">
+        {/* Clean single header band */}
+        <div className="px-5 sm:px-7 py-5 border-b border-white/[0.09] bg-[#11141b] shrink-0">
+          <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-300">
-                <span className="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-sky-200 font-semibold">
-                  {project.discipline || project.categoryLabel}
-                </span>
-                <span className="text-slate-500">•</span>
+              <p className="text-xs font-mono text-[#7b8494] leading-relaxed">
+                <span className="text-sky-400/90">{project.discipline || project.categoryLabel}</span>
+                <span className="mx-1.5">·</span>
                 <span>{activeDates}</span>
-                <span className="text-slate-500 hidden sm:inline">•</span>
-                <span className="text-slate-300 truncate max-w-[320px] hidden sm:inline">
-                  {activeEngine}
-                </span>
+                <span className="mx-1.5">·</span>
+                <span>{activeEngine}</span>
                 {project.gradeBadge && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold">
-                    <Award className="w-3 h-3 text-emerald-400" />
-                    {project.gradeBadge}
-                  </span>
+                  <>
+                    <span className="mx-1.5">·</span>
+                    <span className="text-slate-200">{project.gradeBadge}</span>
+                  </>
                 )}
-                {project.id === 'rem' && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-400/40 text-cyan-200 font-bold">
-                    <img
-                      src={getAssetUrl('/images/logos/myndwell-logo-white.png')}
-                      alt="Myndwell"
-                      className="w-3.5 h-3.5 object-contain"
-                    />
-                    MYNDWELL CORP
-                  </span>
-                )}
-                {project.id === 'delirium' && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-950/90 border border-rose-500/40 text-rose-200 font-bold">
-                    <img
-                      src={getAssetUrl('/images/logos/delirium-title-logo.png')}
-                      alt="Delirium"
-                      className="h-3 object-contain"
-                    />
-                  </span>
-                )}
-                {isLabraz && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 font-bold">
-                    <img
-                      src={getAssetUrl('/images/logos/labrats-logo-transparent.png')}
-                      alt="LabR@z"
-                      className="w-3.5 h-3.5 object-contain"
-                    />
-                    LABR@Z
-                  </span>
-                )}
-                {project.id === 'rastacats' && (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-400/40 text-sky-200 font-bold">
-                    <img
-                      src={getAssetUrl('/images/logos/rastacats-logo.png')}
-                      alt="Rastacats"
-                      className="h-4 object-contain"
-                    />
-                  </span>
-                )}
-              </div>
+              </p>
 
               <h2
                 id="case-study-modal-title"
-                className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-['Space_Grotesk',sans-serif] mt-2 leading-tight"
+                className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-['Space_Grotesk',sans-serif] mt-1.5 leading-tight"
               >
                 {activeTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                <span className="text-sky-300 font-medium">{activeSubtitle}</span>
+
+              <p className="text-xs sm:text-sm text-[#b4bcc8] mt-1">
+                <span>{activeSubtitle}</span>
                 {project.studio && (
-                  <>
-                    <span className="text-slate-500 mx-1.5">•</span>
-                    <span className="font-mono text-xs text-slate-400">{project.studio}</span>
-                  </>
+                  <span className="text-[#7b8494]"> · {project.studio}</span>
                 )}
               </p>
             </div>
 
-            {/* Right Corner: Inline Phase Toggle (desktop) + Pinned Accessible Close Button */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {hasVersions && (
                 <div
                   role="group"
                   aria-label="Select project iteration"
-                  className="hidden sm:inline-flex items-center bg-[#07090f] p-1 rounded-xl border border-white/15 gap-1"
+                  className="hidden sm:inline-flex items-center bg-[#0a0c10] p-1 rounded-lg border border-white/[0.1] gap-1"
                 >
                   {versions.map((ver, idx) => {
                     const isSelected = activeVersionIndex === idx;
@@ -323,10 +242,8 @@ export default function CaseStudyModal({ project, onClose }) {
                           setVideoView('gameplay');
                           setLightboxIndex(null);
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-sky-600 text-white shadow-sm'
-                            : 'text-slate-400 hover:text-white'
+                        className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                          isSelected ? 'bg-slate-100 text-slate-950' : 'text-[#b4bcc8] hover:text-white'
                         }`}
                       >
                         {ver.badge || ver.label || `Phase ${idx + 1}`}
@@ -340,7 +257,7 @@ export default function CaseStudyModal({ project, onClose }) {
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
-                className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.15] text-slate-200 hover:text-white border border-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 shrink-0"
+                className="p-2 rounded-lg text-[#b4bcc8] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -348,12 +265,11 @@ export default function CaseStudyModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Mobile Compact Phase Switcher Row (Never pushes Close X off-screen at 375px) */}
           {hasVersions && (
             <div
               role="group"
               aria-label="Select project iteration"
-              className="mt-3 sm:hidden flex items-center bg-[#07090f] p-1 rounded-xl border border-white/15 gap-1 w-full"
+              className="mt-3 sm:hidden flex items-center bg-[#0a0c10] p-1 rounded-lg border border-white/[0.1] gap-1 w-full"
             >
               {versions.map((ver, idx) => {
                 const isSelected = activeVersionIndex === idx;
@@ -367,10 +283,8 @@ export default function CaseStudyModal({ project, onClose }) {
                       setVideoView('gameplay');
                       setLightboxIndex(null);
                     }}
-                    className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer truncate ${
-                      isSelected
-                        ? 'bg-sky-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
+                    className={`flex-1 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                      isSelected ? 'bg-slate-100 text-slate-950' : 'text-[#b4bcc8] hover:text-white'
                     }`}
                   >
                     {ver.badge || ver.label || `Phase ${idx + 1}`}
@@ -381,18 +295,13 @@ export default function CaseStudyModal({ project, onClose }) {
           )}
         </div>
 
-        {/* PANORAMIC 7/5 INSPECTOR BODY */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7 relative z-10 bg-[#07090f]/75">
+        {/* 7/5 Split body */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-7 bg-[#0a0c10]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* LEFT COLUMN (7 Cols): Media Stage, Captures Strip & Unified Opaque Action Dock */}
+            {/* LEFT: Media + action row */}
             <div className="lg:col-span-7 flex flex-col gap-4">
-              {/* Compact Video Mode Toggle when Intro Cinematic is available */}
               {activeVideo && activeIntroVideo && (
-                <div
-                  role="group"
-                  aria-label="Select video feed"
-                  className="inline-flex items-center self-start bg-[#0b0e14] p-1 rounded-xl border border-white/15 gap-1"
-                >
+                <div role="group" aria-label="Select video feed" className="inline-flex items-center gap-4 border-b border-white/[0.08] w-fit">
                   <button
                     type="button"
                     aria-pressed={!showingIntro}
@@ -400,14 +309,11 @@ export default function CaseStudyModal({ project, onClose }) {
                       audioEngine.playTick(680, 140);
                       setVideoView('gameplay');
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
-                      !showingIntro
-                        ? 'bg-sky-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
+                    className={`pb-2 text-xs font-medium border-b-2 -mb-[1px] cursor-pointer ${
+                      !showingIntro ? 'text-white border-sky-400' : 'text-[#7b8494] hover:text-slate-200 border-transparent'
                     }`}
                   >
-                    <Gamepad2 className="w-3.5 h-3.5" />
-                    <span>Gameplay Preview</span>
+                    Gameplay preview
                   </button>
                   <button
                     type="button"
@@ -416,20 +322,16 @@ export default function CaseStudyModal({ project, onClose }) {
                       audioEngine.playTick(760, 140);
                       setVideoView('intro');
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
-                      showingIntro
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
+                    className={`pb-2 text-xs font-medium border-b-2 -mb-[1px] cursor-pointer ${
+                      showingIntro ? 'text-white border-sky-400' : 'text-[#7b8494] hover:text-slate-200 border-transparent'
                     }`}
                   >
-                    <Clapperboard className="w-3.5 h-3.5" />
-                    <span>Intro Cinematic</span>
+                    Intro cinematic
                   </button>
                 </div>
               )}
 
-              {/* Hero Media Stage (Full-width non-shrinking aspect-video) */}
-              <div className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-black border flex items-center justify-center ${theme.mediaHolderClass}`}>
+              <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-black border border-white/[0.09] flex items-center justify-center">
                 {stageVideoSrc ? (
                   <SafeVideoPlayer
                     key={stageVideoSrc}
@@ -452,19 +354,18 @@ export default function CaseStudyModal({ project, onClose }) {
                     <img
                       src={getAssetUrl(activeImage)}
                       alt={activeTitle}
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/80 border border-white/15 text-xs font-mono text-white flex items-center gap-1.5 opacity-85 group-hover:opacity-100">
-                      <ZoomIn className="w-3.5 h-3.5 text-sky-400" />
-                      <span>Expand Fullscreen</span>
-                    </div>
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/80 text-xs text-white opacity-85 group-hover:opacity-100 inline-flex items-center gap-1.5">
+                      <ZoomIn className="w-3.5 h-3.5" />
+                      Expand
+                    </span>
                   </button>
                 )}
               </div>
 
-              {/* Thumbnail Strip */}
               {activeGallery.length > 0 && (
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {activeGallery.slice(0, 5).map((artSrc, aIdx) => (
                     <button
                       key={aIdx}
@@ -474,19 +375,16 @@ export default function CaseStudyModal({ project, onClose }) {
                         setLightboxIndex(aIdx);
                       }}
                       aria-label={`Expand ${activeTitle} image ${aIdx + 1} of ${activeGallery.length}`}
-                      className="relative rounded-xl overflow-hidden border border-white/10 hover:border-sky-400/70 bg-slate-950 aspect-[16/10] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="relative rounded-md overflow-hidden border border-white/[0.09] hover:border-white/30 bg-black aspect-[16/10] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                     >
                       <img
                         src={getAssetUrl(artSrc)}
                         alt={`${activeTitle} capture ${aIdx + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200 opacity-85 group-hover:opacity-100"
+                        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <ZoomIn className="w-4 h-4 text-white" />
-                      </div>
                       {aIdx === 4 && activeGallery.length > 5 && (
-                        <div className="absolute inset-0 bg-black/75 flex items-center justify-center text-[11px] font-mono font-bold text-sky-200">
+                        <div className="absolute inset-0 bg-black/70 flex items-center justify-center text-[11px] font-mono text-white">
                           +{activeGallery.length - 5}
                         </div>
                       )}
@@ -495,18 +393,17 @@ export default function CaseStudyModal({ project, onClose }) {
                 </div>
               )}
 
-              {/* ONE Unified Opaque Action Dock (Eliminates Duplicate HUD + Footer Buttons) */}
-              <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              {/* Unified monochrome button & link dock */}
+              <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 {activeItch && (
                   <a
                     href={activeItch}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs tracking-wider uppercase border border-rose-400/40 shadow-md transition-colors"
+                    className="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-semibold text-xs sm:text-sm transition-colors"
                   >
-                    <Gamepad2 className="w-4 h-4 shrink-0" />
-                    <span>Play on Itch.io</span>
+                    Play on Itch.io
                   </a>
                 )}
 
@@ -516,10 +413,13 @@ export default function CaseStudyModal({ project, onClose }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs tracking-wider uppercase border border-sky-400/40 shadow-md transition-colors"
+                    className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors ${
+                      activeItch
+                        ? 'bg-transparent hover:bg-white/[0.06] text-slate-100 border border-white/15 font-medium'
+                        : 'bg-slate-100 hover:bg-white text-slate-950 font-semibold'
+                    }`}
                   >
-                    <ExternalLink className="w-4 h-4 shrink-0" />
-                    <span>Play in Browser</span>
+                    Play in browser
                   </a>
                 )}
 
@@ -528,10 +428,21 @@ export default function CaseStudyModal({ project, onClose }) {
                     href={getAssetUrl(project.links.gdd)}
                     download
                     onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#78350f] hover:bg-[#92400e] text-amber-100 font-bold text-xs tracking-wider uppercase border border-amber-500/45 shadow-md transition-colors"
+                    className="px-4 py-2.5 rounded-lg bg-transparent hover:bg-white/[0.06] text-slate-200 border border-white/15 hover:border-white/30 text-xs sm:text-sm font-medium transition-colors"
                   >
-                    <BookOpen className="w-4 h-4 text-amber-300 shrink-0" />
-                    <span>Download GDD</span>
+                    Design doc
+                  </a>
+                )}
+
+                {isSpecificRepo(project.links?.github) && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => audioEngine.playPop()}
+                    className="px-4 py-2.5 rounded-lg bg-transparent hover:bg-white/[0.06] text-slate-200 border border-white/15 hover:border-white/30 text-xs sm:text-sm font-medium transition-colors"
+                  >
+                    Source code
                   </a>
                 )}
 
@@ -543,10 +454,9 @@ export default function CaseStudyModal({ project, onClose }) {
                       setRightTab('marketing');
                       setMarketingSubTab('live');
                     }}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#065f46] hover:bg-[#047857] text-emerald-100 font-bold text-xs tracking-wider uppercase border border-emerald-400/45 shadow-md transition-colors cursor-pointer"
+                    className="px-2 py-2 text-xs sm:text-sm font-medium text-[#b4bcc8] hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white cursor-pointer"
                   >
-                    <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
-                    <span>Companion Site</span>
+                    Companion site
                   </button>
                 )}
 
@@ -556,23 +466,9 @@ export default function CaseStudyModal({ project, onClose }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-xs tracking-wider uppercase border border-red-400/45 shadow-md transition-colors"
+                    className="px-2 py-2 text-xs sm:text-sm font-medium text-[#b4bcc8] hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white"
                   >
-                    <Clapperboard className="w-4 h-4 text-red-200 shrink-0" />
-                    <span>YouTube Walkthrough</span>
-                  </a>
-                )}
-
-                {isSpecificRepo(project.links?.github) && (
-                  <a
-                    href={project.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1e293b] hover:bg-[#334155] text-slate-100 font-bold text-xs tracking-wider uppercase border border-slate-600/50 shadow-md transition-colors"
-                  >
-                    <GithubIcon className="w-4 h-4 shrink-0" />
-                    <span>Source Code</span>
+                    YouTube walkthrough
                   </a>
                 )}
 
@@ -582,33 +478,28 @@ export default function CaseStudyModal({ project, onClose }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => audioEngine.playPop()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0077b5] hover:bg-[#006097] text-white font-bold text-xs tracking-wider uppercase border border-sky-400/45 shadow-md transition-colors"
+                    className="px-2 py-2 text-xs sm:text-sm font-medium text-[#b4bcc8] hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white"
                   >
-                    <LinkedinIcon className="w-4 h-4 shrink-0" />
-                    <span>View on LinkedIn</span>
+                    LinkedIn
                   </a>
                 )}
               </div>
             </div>
 
-            {/* RIGHT COLUMN (5 Cols): Flat Tabbed Technical Breakdown */}
+            {/* RIGHT: Tabbed breakdown */}
             <div className="lg:col-span-5 flex flex-col min-w-0">
-              {/* Tab Strip */}
-              <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#0b0e14] border border-white/10 mb-5">
+              <div className="flex flex-wrap items-center gap-5 border-b border-white/[0.09] mb-5">
                 <button
                   type="button"
                   onClick={() => {
                     audioEngine.playTick();
                     setRightTab('overview');
                   }}
-                  className={`flex-1 min-w-[96px] px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    rightTab === 'overview'
-                      ? 'bg-sky-600/25 text-white border border-sky-400/50'
-                      : 'text-slate-400 hover:text-white border border-transparent'
+                  className={`pb-2.5 text-xs sm:text-sm font-medium border-b-2 -mb-[1px] cursor-pointer transition-colors ${
+                    rightTab === 'overview' ? 'text-white border-sky-400' : 'text-[#7b8494] hover:text-slate-200 border-transparent'
                   }`}
                 >
-                  <Layers className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Overview</span>
+                  Overview
                 </button>
 
                 {hasSystemsContent && (
@@ -618,14 +509,11 @@ export default function CaseStudyModal({ project, onClose }) {
                       audioEngine.playTick();
                       setRightTab('code');
                     }}
-                    className={`flex-1 min-w-[116px] px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      rightTab === 'code'
-                        ? 'bg-sky-600/25 text-white border border-sky-400/50'
-                        : 'text-slate-400 hover:text-white border border-transparent'
+                    className={`pb-2.5 text-xs sm:text-sm font-medium border-b-2 -mb-[1px] cursor-pointer transition-colors ${
+                      rightTab === 'code' ? 'text-white border-sky-400' : 'text-[#7b8494] hover:text-slate-200 border-transparent'
                     }`}
                   >
-                    <Code2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Systems &amp; Code</span>
+                    Systems &amp; code
                   </button>
                 )}
 
@@ -636,39 +524,31 @@ export default function CaseStudyModal({ project, onClose }) {
                       audioEngine.playTick();
                       setRightTab('marketing');
                     }}
-                    className={`flex-1 min-w-[126px] px-3 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      rightTab === 'marketing'
-                        ? 'bg-emerald-600/25 text-emerald-100 border border-emerald-400/50'
-                        : 'text-slate-400 hover:text-emerald-200 border border-transparent'
+                    className={`pb-2.5 text-xs sm:text-sm font-medium border-b-2 -mb-[1px] cursor-pointer transition-colors ${
+                      rightTab === 'marketing' ? 'text-white border-sky-400' : 'text-[#7b8494] hover:text-slate-200 border-transparent'
                     }`}
                   >
-                    <Globe className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Companion &amp; Repo</span>
+                    Companion &amp; repo
                   </button>
                 )}
               </div>
 
-              {/* TAB 1: Flat Editorial Overview (divide-y instead of box-in-box nesting) */}
               {rightTab === 'overview' && (
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-white/[0.08]">
                   <div className="pb-4">
-                    <h3 className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold mb-2">
-                      Project Summary
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed whitespace-pre-line">
+                    <h3 className="text-xs font-mono text-[#7b8494] mb-2">Summary</h3>
+                    <p className="text-sm text-[#d2d7e0] leading-relaxed whitespace-pre-line">
                       {activeSummary}
                     </p>
                   </div>
 
-                  {activeHighlights && activeHighlights.length > 0 && (
+                  {activeHighlights.length > 0 && (
                     <div className="py-4">
-                      <h3 className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold mb-2.5">
-                        What I Built
-                      </h3>
+                      <h3 className="text-xs font-mono text-[#7b8494] mb-2.5">What I built</h3>
                       <ul className="space-y-2.5">
                         {activeHighlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
+                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#b4bcc8] leading-relaxed">
+                            <span className="w-1 h-1 rounded-full bg-sky-400 mt-2 shrink-0" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -678,81 +558,50 @@ export default function CaseStudyModal({ project, onClose }) {
 
                   {project.funFact && (
                     <div className="py-4">
-                      <blockquote className="pl-3.5 border-l-2 border-amber-400/70 text-xs text-slate-300 leading-relaxed">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-amber-300 block mb-0.5">
-                          Exhibition &amp; Notes
-                        </span>
+                      <p className="pl-3.5 border-l-2 border-sky-400/50 text-xs text-[#b4bcc8] leading-relaxed">
                         {project.funFact}
-                      </blockquote>
+                      </p>
                     </div>
                   )}
 
                   {project.tools && project.tools.length > 0 && (
                     <div className="pt-4">
-                      <h3 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
-                        Stack &amp; Tooling
-                      </h3>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tools.map((tool, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-slate-300"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
+                      <h3 className="text-xs font-mono text-[#7b8494] mb-2">Stack</h3>
+                      <p className="text-xs font-mono text-[#b4bcc8] leading-relaxed">
+                        {project.tools.join(' · ')}
+                      </p>
                     </div>
                   )}
                 </div>
               )}
 
-              {/* TAB 2: Systems Architecture & Source Code */}
               {rightTab === 'code' && (
                 <div className="space-y-5">
                   {project.architectureNodes && project.architectureNodes.length > 0 && (
-                    <div>
-                      <h3 className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold mb-2.5 flex items-center gap-1.5">
-                        <Cpu className="w-3.5 h-3.5" />
-                        <span>System Architecture Pipeline</span>
-                      </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {project.architectureNodes.map((node, nIdx) => (
-                          <div
-                            key={nIdx}
-                            className="p-2.5 rounded-xl bg-[#0b0e14] border border-white/10"
-                          >
-                            <div className="text-xs font-bold text-white leading-snug">
-                              {node.label}
-                            </div>
-                            <div className="text-[11px] font-mono text-sky-300/85 mt-0.5 leading-snug">
-                              {node.sub}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-white/[0.08]">
+                      {project.architectureNodes.map((node, nIdx) => (
+                        <div key={nIdx}>
+                          <div className="text-xs font-semibold text-white">{node.label}</div>
+                          <div className="text-[11px] font-mono text-[#7b8494] mt-0.5">{node.sub}</div>
+                        </div>
+                      ))}
                     </div>
                   )}
 
                   {activeDeepDive && (
-                    <div className="pt-4 border-t border-white/10">
-                      <h3 className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold mb-2 flex items-center gap-1.5">
-                        <Terminal className="w-3.5 h-3.5" />
-                        <span>Engineering Problem &amp; Solution</span>
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                    <div>
+                      <h3 className="text-xs font-mono text-[#7b8494] mb-2">Problem &amp; solution</h3>
+                      <p className="text-xs sm:text-sm text-[#d2d7e0] leading-relaxed whitespace-pre-line">
                         {activeDeepDive}
                       </p>
                     </div>
                   )}
 
                   {project.codeSnippet && (
-                    <div className="rounded-xl bg-[#05070c] border border-white/10 overflow-hidden">
-                      <div className="px-3.5 py-2 bg-white/[0.03] border-b border-white/10 flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">
-                          Implementation Logic / Shader Snippet
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-400">{activeEngine}</span>
+                    <div className="rounded-lg bg-[#11141b] border border-white/[0.08] overflow-hidden">
+                      <div className="px-3.5 py-2 border-b border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-[#7b8494]">
+                        <span>Code excerpt</span>
+                        <span>{activeEngine}</span>
                       </div>
                       <pre className="p-3.5 text-xs font-mono text-slate-200 overflow-x-auto max-h-[340px] leading-relaxed">
                         <code>{project.codeSnippet}</code>
@@ -762,43 +611,32 @@ export default function CaseStudyModal({ project, onClose }) {
                 </div>
               )}
 
-              {/* TAB 3: Embedded Companion Website & Literal Repo Source */}
               {rightTab === 'marketing' && project.marketingSite && (
-                <div className="rounded-xl bg-[#05070c] border border-emerald-500/35 overflow-hidden">
-                  <div className="p-3.5 bg-[#0b1210] border-b border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-lg bg-[#11141b] border border-white/[0.09] overflow-hidden">
+                  <div className="p-3.5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-xs font-bold text-white truncate">
+                      <h3 className="text-xs font-semibold text-white">
                         {project.marketingSite.title}
                       </h3>
-                      <p className="text-[11px] text-slate-300 mt-0.5 line-clamp-2">
+                      <p className="text-[11px] text-[#b4bcc8] mt-0.5">
                         {project.marketingSite.description}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-1 bg-black/50 p-1 rounded-lg border border-white/10">
+                    <div className="flex items-center gap-3 text-xs font-medium shrink-0">
                       <button
                         type="button"
                         onClick={() => setMarketingSubTab('live')}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer flex items-center gap-1 ${
-                          marketingSubTab === 'live'
-                            ? 'bg-emerald-600 text-white'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
+                        className={`cursor-pointer ${marketingSubTab === 'live' ? 'text-white underline underline-offset-4 decoration-sky-400' : 'text-[#7b8494] hover:text-slate-200'}`}
                       >
-                        <Globe className="w-3 h-3" />
-                        <span>Live Site</span>
+                        Live site
                       </button>
                       <button
                         type="button"
                         onClick={() => setMarketingSubTab('source')}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer flex items-center gap-1 ${
-                          marketingSubTab === 'source'
-                            ? 'bg-sky-600 text-white'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
+                        className={`cursor-pointer ${marketingSubTab === 'source' ? 'text-white underline underline-offset-4 decoration-sky-400' : 'text-[#7b8494] hover:text-slate-200'}`}
                       >
-                        <FileCode className="w-3 h-3" />
-                        <span>Repo Code</span>
+                        Repo code
                       </button>
                     </div>
                   </div>
@@ -809,67 +647,45 @@ export default function CaseStudyModal({ project, onClose }) {
                         src={getAssetUrl(project.marketingSite.path)}
                         title={project.marketingSite.title}
                       />
-                      <div className="px-3.5 py-2.5 bg-[#07090f] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-                        <a
-                          href={project.marketingSite.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-slate-300 hover:text-white"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>Repository</span>
+                      <div className="px-3.5 py-2.5 border-t border-white/[0.08] flex items-center justify-between gap-3 text-xs">
+                        <a href={project.marketingSite.repoUrl} target="_blank" rel="noopener noreferrer" className="text-[#b4bcc8] hover:text-white">
+                          GitHub repo
                         </a>
-                        <a
-                          href={getAssetUrl(project.marketingSite.path)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-300 hover:text-emerald-200"
-                        >
-                          <span>Fullscreen in New Tab</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
+                        <a href={getAssetUrl(project.marketingSite.path)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-medium">
+                          <span>Open fullscreen</span>
+                          <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
                     </div>
                   ) : isLoadingRepo ? (
-                    <div className="p-8 text-center text-xs font-mono text-slate-400">
+                    <div className="p-8 text-center text-xs text-[#7b8494]">
                       Loading repository source files...
                     </div>
                   ) : (
                     <div>
-                      <div className="px-3.5 py-2.5 bg-[#0b0e14] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="px-3 py-2 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {repoFiles.map((file, fIdx) => (
                             <button
                               key={file.name}
                               type="button"
                               onClick={() => setActiveRepoFileIdx(fIdx)}
-                              className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1 ${
-                                activeRepoFileIdx === fIdx
-                                  ? 'bg-sky-600/35 text-white border border-sky-400/50 font-bold'
-                                  : 'bg-white/5 text-slate-400 hover:text-white'
+                              className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer flex items-center gap-1 ${
+                                activeRepoFileIdx === fIdx ? 'bg-white/10 text-white' : 'text-[#7b8494] hover:text-slate-200'
                               }`}
                             >
-                              <FileCode className="w-3 h-3 text-sky-400" />
+                              <FileCode className="w-3 h-3" />
                               <span>{file.name}</span>
-                              <span className="text-[10px] text-emerald-300">
-                                ({file.totalLines})
-                              </span>
                             </button>
                           ))}
                         </div>
-                        <a
-                          href={project.marketingSite.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-white"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>GitHub</span>
+                        <a href={project.marketingSite.repoUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] text-sky-400 hover:text-sky-300">
+                          GitHub
                         </a>
                       </div>
 
                       {currentRepoFile && (
-                        <pre className="p-3.5 text-[11px] font-mono text-slate-200 overflow-x-auto max-h-[400px] overflow-y-auto leading-relaxed bg-[#04060b]">
+                        <pre className="p-3.5 text-[11px] font-mono text-slate-200 overflow-x-auto max-h-[380px] overflow-y-auto leading-relaxed">
                           <code>{currentRepoFile.code}</code>
                         </pre>
                       )}
@@ -882,19 +698,19 @@ export default function CaseStudyModal({ project, onClose }) {
         </div>
       </motion.div>
 
-      {/* Full-Screen Lightbox Overlay */}
+      {/* Lightbox */}
       {lightboxIndex !== null && activeGallery[lightboxIndex] && (
         <div
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4"
         >
           <button
             type="button"
             onClick={() => setLightboxIndex(null)}
-            className="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="absolute top-5 right-5 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             aria-label="Close image preview"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
 
           {activeGallery.length > 1 && (
@@ -905,10 +721,10 @@ export default function CaseStudyModal({ project, onClose }) {
                   e.stopPropagation();
                   setLightboxIndex((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
                 }}
-                className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="absolute left-4 sm:left-8 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
                 aria-label="Previous image"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 type="button"
@@ -916,34 +732,24 @@ export default function CaseStudyModal({ project, onClose }) {
                   e.stopPropagation();
                   setLightboxIndex((prev) => (prev + 1) % activeGallery.length);
                 }}
-                className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="absolute right-4 sm:right-8 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
                 aria-label="Next image"
               >
-                <ChevronRight className="w-6 h-6" />
+                <ChevronRight className="w-5 h-5" />
               </button>
             </>
           )}
 
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-5xl max-h-[85vh] flex flex-col items-center gap-3"
-          >
+          <div onClick={(e) => e.stopPropagation()} className="max-w-5xl max-h-[85vh] flex flex-col items-center gap-3">
             <img
               src={getAssetUrl(activeGallery[lightboxIndex])}
               alt={`${activeTitle} full resolution ${lightboxIndex + 1}`}
-              className="max-w-full max-h-[78vh] object-contain rounded-2xl border border-white/15 shadow-2xl"
+              className="max-w-full max-h-[78vh] object-contain rounded-lg border border-white/10"
             />
-            <div className="flex items-center gap-4 text-xs font-mono text-slate-300">
-              <span>
-                Image {lightboxIndex + 1} of {activeGallery.length}
-              </span>
-              <a
-                href={getAssetUrl(activeGallery[lightboxIndex])}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sky-400 hover:text-sky-300 underline"
-              >
-                Open Raw File ↗
+            <div className="flex items-center gap-4 text-xs font-mono text-[#b4bcc8]">
+              <span>{lightboxIndex + 1} / {activeGallery.length}</span>
+              <a href={getAssetUrl(activeGallery[lightboxIndex])} target="_blank" rel="noreferrer" className="text-sky-400 hover:text-sky-300 underline">
+                Open raw file
               </a>
             </div>
           </div>

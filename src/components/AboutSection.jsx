@@ -1,24 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import {
-  Award,
-  UserCheck,
-  ShieldCheck,
-  ArrowUpRight,
-  FileText,
-  Clapperboard,
-  Building2,
-  Cpu,
-  Radio,
-  BookOpen,
-  GraduationCap,
-  X,
-  Sparkles,
-  CheckCircle2,
-  ChevronRight,
-  Maximize2,
-  Terminal
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ChevronRight, X } from 'lucide-react';
 import {
   PERSONAL_INFO,
   ACADEMIC_MODULES,
@@ -27,355 +9,10 @@ import {
 } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assetUrl';
 
-const CREDENTIAL_ICONS = {
-  theatre: Clapperboard,
-  governance: GraduationCap,
-  studio: Radio,
-  editorial: BookOpen,
-  cyber: ShieldCheck,
-  robotics: Cpu
-};
-
-const CREDENTIAL_THEME_STYLES = {
-  theatre: {
-    cardAccent:
-      'border-rose-500/40 hover:border-rose-400 bg-gradient-to-br from-[#1b0b12] via-[#0c121e] to-[#0c121e]',
-    iconBox: 'bg-rose-950/80 text-rose-300 border-rose-500/40',
-    badgeText: 'text-rose-300 bg-rose-950/70 border-rose-500/40',
-    modalBg:
-      'bg-[radial-gradient(ellipse_at_top,#4c0519_0%,#1c060c_55%,#090406_100%)] border-amber-400/50',
-    headerAccent: 'text-amber-300',
-    whyBox: 'bg-rose-950/40 border-amber-400/60 text-amber-50',
-    replayLabel: 'Replay Curtain Call'
-  },
-  governance: {
-    cardAccent:
-      'border-amber-500/35 hover:border-amber-400 bg-gradient-to-br from-[#191309] via-[#0c121e] to-[#0c121e]',
-    iconBox: 'bg-amber-950/80 text-amber-300 border-amber-500/40',
-    badgeText: 'text-amber-300 bg-amber-950/70 border-amber-500/40',
-    modalBg:
-      'bg-[radial-gradient(ellipse_at_top,#2e1e07_0%,#151009_60%,#09080c_100%)] border-amber-400/45',
-    headerAccent: 'text-amber-300',
-    whyBox: 'bg-amber-950/35 border-amber-400/60 text-amber-50',
-    replayLabel: 'Replay Council Decree'
-  },
-  studio: {
-    cardAccent:
-      'border-cyan-500/35 hover:border-cyan-400 bg-gradient-to-br from-[#081720] via-[#0b0e14] to-[#0b0e14]',
-    iconBox: 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40',
-    badgeText: 'text-cyan-300 bg-cyan-950/70 border-cyan-500/40',
-    modalBg:
-      'bg-[#081016] border-cyan-400/45',
-    headerAccent: 'text-cyan-300',
-    whyBox: 'bg-[#0b1720] border-cyan-400/45 text-cyan-50',
-    replayLabel: 'Replay On-Air Broadcast'
-  },
-  editorial: {
-    cardAccent:
-      'border-amber-400/35 hover:border-amber-300 bg-gradient-to-br from-[#17120a] via-[#0b0e14] to-[#0b0e14]',
-    iconBox: 'bg-amber-950/80 text-amber-300 border-amber-400/40',
-    badgeText: 'text-amber-200 bg-amber-950/70 border-amber-400/40',
-    modalBg:
-      'bg-[#100d09] border-amber-400/45',
-    headerAccent: 'text-amber-300',
-    whyBox: 'bg-[#1a140c] border-amber-400/45 text-amber-50',
-    replayLabel: 'Replay Folio Flip'
-  },
-  cyber: {
-    cardAccent:
-      'border-emerald-500/35 hover:border-emerald-400 bg-gradient-to-br from-[#071914] via-[#0c121e] to-[#0c121e]',
-    iconBox: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40',
-    badgeText: 'text-emerald-300 bg-emerald-950/70 border-emerald-500/40',
-    modalBg:
-      'bg-[radial-gradient(ellipse_at_top,#063729_0%,#071512_60%,#050a09_100%)] border-emerald-400/45',
-    headerAccent: 'text-emerald-300',
-    whyBox: 'bg-emerald-950/35 border-emerald-400/60 text-emerald-50',
-    replayLabel: 'Replay Terminal Decryption'
-  },
-  robotics: {
-    cardAccent:
-      'border-sky-500/35 hover:border-sky-400 bg-gradient-to-br from-[#091826] via-[#0c121e] to-[#0c121e]',
-    iconBox: 'bg-sky-950/80 text-sky-300 border-sky-500/40',
-    badgeText: 'text-sky-300 bg-sky-950/70 border-sky-500/40',
-    modalBg:
-      'bg-[radial-gradient(ellipse_at_top,#0c2d48_0%,#081420_60%,#050911_100%)] border-sky-400/45',
-    headerAccent: 'text-sky-300',
-    whyBox: 'bg-sky-950/35 border-sky-400/60 text-sky-50',
-    replayLabel: 'Replay Mechatronic Iris'
-  }
-};
-
-/**
- * Custom Themed Entrance Animations for each credential modal
- */
-function CredentialThemeAnimation({ theme, animationKey }) {
-  const shouldReduceMotion = useReducedMotion();
-  const currentKey = `${theme}-${animationKey}`;
-  const [doneKey, setDoneKey] = useState(null);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setDoneKey(currentKey), 1800);
-    return () => window.clearTimeout(t);
-  }, [currentKey]);
-
-  if (shouldReduceMotion || doneKey === currentKey) return null;
-
-  if (theme === 'theatre') {
-    // Stage Curtains Parting
-    return (
-      <div
-        key={`curtain-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-      >
-        <div className="absolute top-0 inset-x-0 h-5 bg-gradient-to-b from-[#7f1d1d] to-[#450a0a] border-b-2 border-amber-400/80 shadow-lg" />
-        <motion.div
-          initial={{ x: '0%' }}
-          animate={{ x: '-96%' }}
-          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-          className="absolute top-0 bottom-0 left-0 w-1/2 border-r-2 border-amber-400/90 shadow-[25px_0_60px_rgba(0,0,0,0.95)]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #450a0a 0px, #7f1d1d 22px, #991b1b 36px, #450a0a 56px)'
-          }}
-        >
-          <div className="absolute inset-y-0 right-2 w-1 bg-amber-300/40" />
-        </motion.div>
-        <motion.div
-          initial={{ x: '0%' }}
-          animate={{ x: '96%' }}
-          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-          className="absolute top-0 bottom-0 right-0 w-1/2 border-l-2 border-amber-400/90 shadow-[-25px_0_60px_rgba(0,0,0,0.95)]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #450a0a 0px, #7f1d1d 22px, #991b1b 36px, #450a0a 56px)'
-          }}
-        >
-          <div className="absolute inset-y-0 left-2 w-1 bg-amber-300/40" />
-        </motion.div>
-      </div>
-    );
-  }
-
-  if (theme === 'governance') {
-    // Official Academic Council Charter Decree Unroll & Golden Wax Seal Stamp Wavefront
-    return (
-      <div
-        key={`gov-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-      >
-        <motion.div
-          initial={{ opacity: 1, scale: 1 }}
-          animate={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.85, delay: 0.65, ease: 'easeOut' }}
-          className="absolute inset-0 bg-gradient-to-b from-[#1c1308] via-[#241a0b] to-[#120c05] border-2 border-amber-500/50 shadow-2xl flex flex-col items-center justify-center p-6 text-center select-none"
-        >
-          {/* Ornamental Parchment Border Filigree */}
-          <div className="absolute inset-3 border border-amber-500/30 rounded-lg pointer-events-none" />
-          <div className="absolute inset-4 border border-amber-400/20 rounded-md pointer-events-none" />
-
-          {/* Golden Radial Shockwave Rings */}
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              initial={{ scale: 0.8, opacity: 0.85 }}
-              animate={{ scale: 3.2, opacity: 0 }}
-              transition={{ duration: 0.85, delay: 0.2 + i * 0.15, ease: 'easeOut' }}
-              className="absolute w-28 h-28 rounded-full border-2 border-amber-300 pointer-events-none"
-            />
-          ))}
-        </motion.div>
-      </div>
-    );
-  }
-
-  if (theme === 'studio') {
-    // Broadcast Studio Radio Frequency Oscilloscope Pulse (Steel-Cyan Acoustic Waveform)
-    return (
-      <div
-        key={`studio-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-      >
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ duration: 0.45, delay: 0.2, ease: 'easeOut' }}
-          className="absolute inset-0 bg-[#061016] flex flex-col items-center justify-center p-6 text-center select-none"
-        >
-          <div className="relative flex items-center justify-center mb-6">
-            <motion.div
-              initial={{ scale: 0.7, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.25 }}
-              className="w-20 h-20 rounded-full border-2 border-cyan-400 bg-cyan-950 flex items-center justify-center shadow-lg z-10"
-            >
-              <Radio className="w-8 h-8 text-cyan-200" />
-            </motion.div>
-
-            {[0, 1].map((i) => (
-              <motion.div
-                key={i}
-                initial={{ scale: 0.4, opacity: 0.9 }}
-                animate={{ scale: 2.8, opacity: 0 }}
-                transition={{ duration: 0.45, delay: i * 0.1, ease: 'easeOut' }}
-                className="absolute w-20 h-20 rounded-full border-2 border-cyan-400 pointer-events-none"
-              />
-            ))}
-          </div>
-
-          <div className="w-full max-w-md h-12 mb-4 overflow-hidden">
-            <svg viewBox="0 0 400 60" preserveAspectRatio="none" className="w-full h-full stroke-cyan-400 fill-none" strokeWidth="2.5">
-              <path d="M0,30 Q25,5 50,30 T100,30 T150,30 T200,5 T250,55 T300,30 T350,30 T400,30" />
-            </svg>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  if (theme === 'editorial') {
-    // Print Publication Cover Reveal (Warm Amber / Charcoal)
-    return (
-      <div
-        key={`edit-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden [perspective:1200px]"
-      >
-        <motion.div
-          initial={{ rotateY: 0, opacity: 1 }}
-          animate={{ rotateY: -108, opacity: 0 }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          style={{ transformOrigin: 'left center' }}
-          className="absolute inset-0 bg-[#14100b] border-r-2 border-amber-400/70 shadow-2xl flex flex-col items-center justify-center p-8 select-none"
-        >
-          <div className="w-12 h-12 border border-amber-400/50 rounded-full flex items-center justify-center text-xs font-mono text-amber-300">
-            FOLIO
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  if (theme === 'cyber') {
-    // Hexadecimal Terminal Cascade & Biometric Retinal Laser Sweep
-    return (
-      <div
-        key={`cyber-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-      >
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ duration: 0.85, delay: 0.75, ease: 'easeOut' }}
-          className="absolute inset-0 bg-[#030d08] flex flex-col items-center justify-center p-6 text-center select-none"
-        >
-          {/* Vertical Green Laser Scanning Bar */}
-          <motion.div
-            initial={{ top: '0%' }}
-            animate={{ top: '100%' }}
-            transition={{ duration: 0.85, ease: 'easeInOut' }}
-            className="absolute inset-x-0 h-1 bg-emerald-400 shadow-[0_0_20px_rgba(52,211,153,1)] z-40"
-          />
-
-          {/* Hexadecimal Memory Dump Cascade Background */}
-          <div className="absolute inset-0 opacity-20 font-mono text-[10px] text-emerald-400 leading-tight p-4 overflow-hidden text-left flex justify-between">
-            <div>
-              0x7F4A 0x88BC 0x00A1 0x91F2<br />
-              0x11C3 0xDE44 0xAA02 0x7701<br />
-              0x8922 0x55E1 0x33B9 0x22A0<br />
-              0xF001 0x4811 0xBC88 0x6641
-            </div>
-            <div className="hidden sm:block">
-              0xAA11 0xBB22 0xCC33 0xDD44<br />
-              0xEE55 0xFF66 0x0077 0x1188<br />
-              0x2299 0x33AA 0x44BB 0x55CC<br />
-              0x66DD 0x77EE 0x88FF 0x9900
-            </div>
-          </div>
-
-          {/* Central Rotating Biometric Target Lock Ring */}
-          <div className="relative flex items-center justify-center mb-5">
-            <motion.div
-              initial={{ scale: 0.6, rotate: 0, opacity: 1 }}
-              animate={{ scale: 2.8, rotate: 180, opacity: 0 }}
-              transition={{ duration: 0.85, delay: 0.15 }}
-              className="w-28 h-28 rounded-full border-2 border-dashed border-emerald-400 pointer-events-none"
-            />
-            <div className="w-20 h-20 rounded-full border-2 border-emerald-400 bg-emerald-950/90 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.8)] z-10">
-              <Terminal className="w-8 h-8 text-emerald-300" />
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  if (theme === 'robotics') {
-    // Rotating Mechatronic Camera Iris & Hydraulic Aperture Venting
-    return (
-      <div
-        key={`robotics-${animationKey}`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-      >
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ duration: 0.85, delay: 0.75, ease: 'easeOut' }}
-          className="absolute inset-0 bg-[#06101c] flex flex-col items-center justify-center p-6 text-center select-none"
-        >
-          {/* Hydraulic Corner Steam Puffs */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: [0, 0.7, 0], scale: 1.6 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="absolute top-2 left-2 w-24 h-24 rounded-full bg-sky-400/20 blur-xl pointer-events-none"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: [0, 0.7, 0], scale: 1.6 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="absolute bottom-2 right-2 w-24 h-24 rounded-full bg-sky-400/20 blur-xl pointer-events-none"
-          />
-
-          {/* Central Rotating Mechatronic Aperture Blades */}
-          <div className="relative flex items-center justify-center mb-5">
-            <motion.div
-              initial={{ rotate: 0, scale: 0.3 }}
-              animate={{ rotate: 140, scale: 3.2 }}
-              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-              className="w-32 h-32 rounded-full border-4 border-sky-400/80 pointer-events-none"
-              style={{
-                background: 'conic-gradient(from 0deg, #0284c7 0deg 45deg, #0f172a 45deg 90deg, #0284c7 90deg 135deg, #0f172a 135deg 180deg, #0284c7 180deg 225deg, #0f172a 225deg 270deg, #0284c7 270deg 315deg, #0f172a 315deg 360deg)'
-              }}
-            />
-
-            <div className="absolute w-20 h-20 rounded-full border-2 border-sky-300 bg-sky-950 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(14,165,233,0.9)] z-10 text-sky-200">
-              <Cpu className="w-8 h-8 text-sky-300" />
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  return null;
-}
-
 export default function AboutSection() {
   const [activeCredential, setActiveCredential] = useState(null);
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
-  const [animationKey, setAnimationKey] = useState(0);
   const [activeShowcaseSlide, setActiveShowcaseSlide] = useState(null);
-
-  const handleOpenCredential = (cred) => {
-    setSelectedPhotoIdx(0);
-    setAnimationKey((prev) => prev + 1);
-    setActiveCredential(cred);
-  };
 
   useEffect(() => {
     if (!activeCredential && !activeShowcaseSlide) return undefined;
@@ -389,373 +26,194 @@ export default function AboutSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeCredential, activeShowcaseSlide]);
 
-  // Duplicate showcase items for a seamless infinite marquee loop
-  const marqueeItems = [...SHOWCASE_EXHIBITIONS, ...SHOWCASE_EXHIBITIONS];
+  const handleOpenCredential = (cred) => {
+    setSelectedPhotoIdx(0);
+    setActiveCredential(cred);
+  };
 
   return (
     <section
       id="about"
-      className="relative w-full bg-dossier-grid border-t border-white/10 text-slate-100 overflow-hidden"
+      className="py-20 sm:py-24 bg-[#0c0e14] border-t border-white/[0.08]"
     >
-      {/* Top Transition from Systems Workbench (#080b0f) */}
-      <div className="h-10 w-full bg-gradient-to-b from-[#080b0f] to-transparent pointer-events-none" />
-
-      {/* Top Executive Dossier Identification Bar */}
-      <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-2">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-700/80 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">
-          <div className="flex items-center gap-2.5">
-            <Building2 className="w-3.5 h-3.5 text-sky-400" />
-            <span className="text-sky-300 font-bold">
-              STUDIO CANDIDATE DOSSIER &amp; VERIFIED CREDENTIALS
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>REF: JJ-UEL-2026</span>
-            <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="hidden sm:inline text-emerald-400">
-              STATUS: AVAILABLE FOR STUDIO ROLES
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-16">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300 text-xs font-mono uppercase tracking-wider mb-3">
-              <UserCheck className="w-3.5 h-3.5 text-sky-400" />
-              <span>Candidate Profile // Technical Game Designer</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-['Space_Grotesk',sans-serif]">
+            <p className="text-xs font-mono text-[#7b8494] mb-2">About</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-['Space_Grotesk',sans-serif]">
               Josh Johnson
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-              How I approach game development, mathematical problem-solving, and cross-disciplinary studio collaboration. Click any credential on the right to inspect the full story and custom animations.
+            <p className="text-sm sm:text-base text-[#b4bcc8] mt-2 max-w-2xl leading-relaxed">
+              London-based Technical Game Designer on a First-Class Honours track at the University of East London.
             </p>
           </div>
 
-          {/* Quick Studio Summary Pill */}
-          <div className="flex items-center gap-4 px-4 py-3 rounded-xl bg-[#0c121e] border border-slate-700/80 shrink-0">
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                Primary Base
-              </div>
-              <div className="text-xs sm:text-sm font-bold text-white">
-                London, United Kingdom
-              </div>
-            </div>
-            <div className="h-7 w-px bg-slate-700/80" />
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                Degree Standing
-              </div>
-              <div className="text-xs sm:text-sm font-bold text-emerald-400">
-                1st Class Honours Track
-              </div>
-            </div>
+          <div className="text-xs font-mono text-[#7b8494]">
+            London, UK · First-Class Honours track
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Grounded First-Person Bio & Verified 1st Class Module Record */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7 space-y-6"
-          >
-            {/* Executive Statement Card (Flat clean border — no thick side-tab) */}
-            <div className="relative p-6 rounded-xl bg-[#0b0e14] border border-sky-400/35 shadow-lg">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-sky-400 mb-1.5">
-                Core Engineering Creed
-              </div>
-              <blockquote className="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] leading-snug">
-                &ldquo;If I don&apos;t know it, I learn it; if I need it, I make it.&rdquo;
-              </blockquote>
-            </div>
+          {/* Left column: Single creed quote, humanized bio, unwrapped module ledger */}
+          <div className="lg:col-span-7 space-y-8">
+            <blockquote className="pl-5 border-l-2 border-sky-400 text-xl sm:text-2xl font-bold text-white font-['Space_Grotesk',sans-serif] leading-snug">
+              &ldquo;If I don&apos;t know it, I learn it; if I need it, I make it.&rdquo;
+            </blockquote>
 
-            {/* First-Person Bio Card */}
-            <div className="p-6 sm:p-7 rounded-xl bg-[#0b0e14] border border-white/10 space-y-4 text-slate-200 leading-relaxed font-normal text-sm sm:text-base">
+            <div className="space-y-4 text-sm sm:text-[15px] text-[#d2d7e0] leading-relaxed max-w-2xl">
               <p>
-                My approach to engineering and game design is straightforward: <strong className="text-white font-semibold">if I don&apos;t know it, I learn it; if I need it, I make it.</strong>
+                When I needed upper-body motion capture in Unreal Engine 5 without a commercial studio rig, I fused an Xbox Kinect v2 with PSVR Move gyros over Python OSC into LiveLink. When I needed full-scale campus architecture, I learned RenderDoc extraction and baked 2,377 textures in Blender with a 23.999203° transform matrix. When UE5&apos;s default CharacterMovementComponent assumed flat planar gravity, I derived cylindrical surface normals and quaternion slerp for 360° pipe racing in <span className="text-white font-medium">Rastacats (92%, First-Class)</span>.
               </p>
               <p>
-                When I needed articulated upper-body motion capture in Unreal Engine 5, I built a fused Xbox Kinect + PSVR gyro + Python OSC pipeline into LiveLink. When I needed full-scale campus architecture, I mastered RenderDoc extraction and combined 2,377 textures in Blender with a 23.999203° transform matrix. And when Unreal Engine 5&apos;s default CharacterMovementComponent assumed flat planar gravity, I derived cylindrical surface normals and quaternion slerp to drive 360° pipe racing in <strong className="text-white font-semibold">Rastacats (92% Distinction, 1st Class)</strong>.
+                As a mixed-race developer, I use games to build systems with authentic rulesets and widen who appears as playable leads. My final-year dissertation, <span className="text-white font-medium">&ldquo;Representing the Spectrum&rdquo;</span>, audits 100 commercial game characters and delivers an open-source MetaHuman protagonist pipeline with 3C/4A curl profiles and dual-heritage topology.
               </p>
               <p>
-                As a mixed-race developer, games became where I could build worlds from scratch, establish authentic rulesets, and expand who gets centered on box art. That focus drives my final-year dissertation, <strong className="text-sky-300 font-semibold">&ldquo;Representing the Spectrum&rdquo;</strong>, auditing 100 commercial game characters to challenge the &ldquo;Illusion of Parity&rdquo; and authoring an open-source MetaHuman pipeline with accurate 3C/4A curl profiles and dual-heritage topology.
-              </p>
-              <p>
-                Selected through panel interview as <strong className="text-white font-semibold">Elected School Representative (Architecture, Computing &amp; Engineering)</strong>, I represent students across computing and games cohorts, sit on the Curriculum Review Board, and mentor peers weekly in Unreal Engine fundamentals.
+                Elected <span className="text-white font-medium">School Representative for Architecture, Computing &amp; Engineering</span> at UEL, I represent students across computing and games cohorts, sit on the Curriculum Review Board, and mentor peers weekly in Unreal Engine fundamentals.
               </p>
             </div>
 
-            {/* Three Engineering Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-              <div className="p-4 rounded-xl bg-[#0b0e14] border border-white/10 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold mb-1">
-                    01 // First-Principles R&amp;D
-                  </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5 font-['Space_Grotesk',sans-serif]">
-                    Building From Scratch
-                  </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    From Kinect + PSVR sensor fusion to raw 64-byte USB HID reverse-engineering, I write custom tooling whenever default suites fall short.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0b0e14] border border-white/10 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1">
-                    02 // Design × Mathematics
-                  </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5 font-['Space_Grotesk',sans-serif]">
-                    Calculated Game Feel
-                  </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Combining polar coordinate gravity, WPO vertex shaders, and hierarchical state machines to turn maths into responsive gameplay.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0b0e14] border border-white/10 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
-                    03 // Peer Leadership
-                  </div>
-                  <h4 className="text-sm font-bold text-white mb-1.5 font-['Space_Grotesk',sans-serif]">
-                    Lifting Cohorts Together
-                  </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Running weekly Unreal mentoring sessions and documenting clean open-source pipelines for fellow developers.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Verified First-Class Honours Module Ledger */}
-            <div className="p-6 rounded-xl bg-[#0b0e14] border border-white/10 shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
-                <span className="text-xs font-mono uppercase tracking-wider text-sky-300 font-bold">
-                  Verified Academic Transcript Ledger (UEL BA (Hons) Game Design)
-                </span>
-                <span className="px-2.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/30 text-[11px] font-mono text-emerald-300 font-semibold">
-                  {ACADEMIC_MODULES.length}x 1st Class Honours Modules
+            {/* Academic Transcript Ledger (no truncation) */}
+            <div className="pt-6 border-t border-white/[0.09]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 className="text-sm font-semibold text-white">
+                  First-Class Honours modules (UEL BA Game Design)
+                </h3>
+                <span className="text-xs font-mono text-[#7b8494]">
+                  {ACADEMIC_MODULES.length} modules
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
                 {ACADEMIC_MODULES.map((mod) => (
                   <div
                     key={mod.name}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#080c14] border border-slate-800 text-xs"
+                    className="flex items-start justify-between gap-4 py-2 border-b border-white/[0.06] text-xs"
                   >
-                    <div className="truncate pr-2">
-                      <span className="text-slate-200 font-medium">{mod.name}</span>
-                    </div>
-                    <span className="font-mono font-bold text-sky-300 shrink-0">{mod.mark}</span>
+                    <span className="text-[#d2d7e0] leading-snug">{mod.name}</span>
+                    <span className="font-mono font-semibold text-sky-400 shrink-0">{mod.mark}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* CV & Profile Links */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               {PERSONAL_INFO.cv && (
                 <a
                   href={getAssetUrl(PERSONAL_INFO.cv)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs tracking-wider uppercase shadow-md transition-all"
+                  className="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-semibold text-sm transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Download Full CV (PDF)</span>
+                  Download CV (PDF)
                 </a>
               )}
-
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0c121e] hover:bg-slate-800 text-sky-300 font-semibold text-xs tracking-wider uppercase border border-slate-700 transition-all"
+                className="inline-flex items-center gap-1 text-sm text-[#b4bcc8] hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white"
               >
-                <span>LinkedIn Profile</span>
+                <span>LinkedIn</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
-
               <a
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0c121e] hover:bg-slate-800 text-slate-200 hover:text-white font-semibold text-xs tracking-wider uppercase border border-slate-700 transition-all"
+                className="inline-flex items-center gap-1 text-sm text-[#b4bcc8] hover:text-white underline underline-offset-4 decoration-white/25 hover:decoration-white"
               >
-                <span>GitHub Repositories</span>
+                <span>GitHub</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: 6 Dedicated Clickable Credential Dossiers */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-3"
-          >
-            <div className="flex items-center justify-between px-1 pb-1">
-              <span className="text-xs font-mono uppercase tracking-wider text-sky-300 font-bold">
-                Interactive Credentials // Click Any Card
-              </span>
-              <span className="text-[11px] font-mono text-slate-400">
-                {DOSSIER_CREDENTIALS.length} Verified Dossiers
-              </span>
+          {/* Right column: Clean uniform credential list */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-semibold text-white">Experience &amp; credentials</h3>
+              <span className="text-xs font-mono text-[#7b8494]">Select to inspect</span>
             </div>
 
-            {DOSSIER_CREDENTIALS.map((cred, idx) => {
-              const IconComponent = CREDENTIAL_ICONS[cred.theme] || Award;
-              const style =
-                CREDENTIAL_THEME_STYLES[cred.theme] || CREDENTIAL_THEME_STYLES.governance;
-              const previewThumb = cred.images?.[0]?.src;
-
-              return (
-                <button
-                  key={cred.id}
-                  type="button"
-                  onClick={() => handleOpenCredential(cred)}
-                  className={`w-full text-left p-4 rounded-xl border shadow-lg transition-all duration-300 group cursor-pointer hover:-translate-y-0.5 ${style.cardAccent}`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                      CREDENTIAL 0{idx + 1} // {cred.category}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-mono font-bold uppercase tracking-wider shrink-0 ${style.badgeText}`}
-                    >
-                      <span>{cred.badge}</span>
-                      <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    {previewThumb ? (
-                      <div className="w-14 h-14 rounded-lg overflow-hidden border border-white/15 shrink-0 relative">
-                        <img
-                          src={getAssetUrl(previewThumb)}
-                          alt={cred.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : (
-                      <div className={`p-2.5 rounded-lg border shrink-0 ${style.iconBox}`}>
-                        <IconComponent className="w-5 h-5" />
-                      </div>
+            <div className="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+              {DOSSIER_CREDENTIALS.map((cred) => {
+                const previewThumb = cred.images?.[0]?.src;
+                return (
+                  <button
+                    key={cred.id}
+                    type="button"
+                    onClick={() => handleOpenCredential(cred)}
+                    className="w-full text-left py-4 flex items-start gap-3.5 group cursor-pointer hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    {previewThumb && (
+                      <img
+                        src={getAssetUrl(previewThumb)}
+                        alt={cred.title}
+                        className="w-14 h-14 rounded-md object-cover border border-white/[0.09] shrink-0"
+                        loading="lazy"
+                      />
                     )}
-
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-bold text-white text-sm group-hover:text-sky-300 transition-colors leading-snug">
+                      <div className="text-[11px] font-mono text-sky-400/90 leading-snug">
+                        {cred.category}
+                      </div>
+                      <h4 className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors mt-0.5 leading-snug">
                         {cred.title}
-                      </h3>
-                      <p className="text-[11px] text-slate-300 font-medium mt-0.5 line-clamp-1">
-                        {cred.subtitle}
-                      </p>
-                      <p className="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      </h4>
+                      <p className="text-xs text-[#b4bcc8] mt-1 leading-relaxed">
                         {cred.shortSummary}
                       </p>
                     </div>
-                  </div>
-                </button>
-              );
-            })}
-          </motion.div>
+                    <ChevronRight className="w-4 h-4 text-[#7b8494] group-hover:text-white shrink-0 mt-1" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* REVOLVING LIVE EXHIBITIONS & SHOWCASES STRIP */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-16 pt-12 border-t border-slate-700/80"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold mb-1">
-                <Award className="w-4 h-4 text-amber-400" />
-                <span>Live Public Exhibitions &amp; Floor Showcases</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">
-                Showcases I&apos;ve Been a Part Of
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                Featuring the <strong className="text-white">UEL Annual ACE Showcase 2026</strong> (where <em>Rastacats</em> was the sole Level 5 project chosen to exhibit downstairs with Level 6 honours projects, and <em>Delirium VR</em> was upstairs in the dedicated VR suite) alongside the <strong className="text-white">Summer VR Demonstration Series</strong> with Patrick Quinnell. Hover to pause or click any photo to enlarge.
-              </p>
-            </div>
-            <div className="text-[11px] font-mono text-amber-300/90 uppercase tracking-wider shrink-0">
-              Revolving Gallery • Click Any Frame
-            </div>
+        {/* Clean responsive exhibition gallery (replaces clipping marquee) */}
+        <div className="mt-16 pt-12 border-t border-white/[0.09]">
+          <div className="max-w-3xl mb-8">
+            <h3 className="text-2xl font-bold text-white font-['Space_Grotesk',sans-serif]">
+              Exhibitions &amp; live showcases
+            </h3>
+            <p className="text-sm text-[#b4bcc8] mt-1.5 leading-relaxed">
+              Includes the UEL Annual ACE Showcase 2026 (where Rastacats was the sole Level 5 project exhibited downstairs with Level 6 honours work, and Delirium VR ran in the VR suite) and the Summer VR Demonstration Series with Patrick Quinnell.
+            </p>
           </div>
 
-          {/* Revolving Strip Container with Left/Right Edge Masks */}
-          <div className="relative w-full overflow-hidden rounded-2xl bg-[#090e18] border border-slate-700/80 py-5 shadow-2xl">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#090e18] to-transparent z-10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-[#090e18] to-transparent z-10"
-            />
-
-            <div className="animate-showcase-strip gap-5 px-5">
-              {marqueeItems.map((item, idx) => (
-                <button
-                  key={`${item.id}-${idx}`}
-                  type="button"
-                  onClick={() => setActiveShowcaseSlide(item)}
-                  className="w-72 sm:w-80 shrink-0 text-left rounded-xl bg-[#0c1322] border border-slate-700/80 hover:border-amber-400/70 overflow-hidden shadow-lg group transition-all cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-video w-full overflow-hidden bg-black">
-                      <img
-                        src={getAssetUrl(item.src)}
-                        alt={item.caption}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="eager"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-black/40" />
-                      <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-black/80 border border-amber-400/45 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300 backdrop-blur-sm">
-                        {item.event}
-                      </span>
-                      <span className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/75 text-white opacity-0 group-hover:opacity-100 transition-opacity border border-white/15">
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-
-                    <div className="p-4">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300 mb-1">
-                        {item.location}
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 transition-colors leading-snug mb-1.5">
-                        {item.highlight}
-                      </h4>
-                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
-                        {item.caption}
-                      </p>
-                    </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SHOWCASE_EXHIBITIONS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveShowcaseSlide(item)}
+                className="text-left rounded-lg overflow-hidden bg-[#11141b] border border-white/[0.08] hover:border-white/25 transition-colors cursor-pointer group flex flex-col"
+              >
+                <div className="aspect-video w-full overflow-hidden bg-black">
+                  <img
+                    src={getAssetUrl(item.src)}
+                    alt={item.caption}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <div className="text-[11px] font-mono text-[#7b8494] leading-snug">
+                    {item.event}
                   </div>
-                </button>
-              ))}
-            </div>
+                  <div className="text-xs font-semibold text-white group-hover:text-sky-300 transition-colors mt-1 leading-snug">
+                    {item.highlight}
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Lightbox Modal when Clicking a Revolving Showcase Frame */}
+      {/* Showcase photo lightbox */}
       <AnimatePresence>
         {activeShowcaseSlide && (
           <motion.div
@@ -766,28 +224,23 @@ export default function AboutSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveShowcaseSlide(null)}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4"
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+            <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-2xl bg-[#0c121e] border border-amber-400/45 overflow-hidden shadow-2xl"
+              className="max-w-4xl w-full rounded-xl bg-[#11141b] border border-white/[0.12] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-black/60 border-b border-white/10">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08]">
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold">
-                    {activeShowcaseSlide.event} // {activeShowcaseSlide.location}
-                  </span>
-                  <h4 className="text-base sm:text-lg font-bold text-white">
-                    {activeShowcaseSlide.highlight}
-                  </h4>
+                  <div className="text-[11px] font-mono text-[#7b8494]">
+                    {activeShowcaseSlide.event} · {activeShowcaseSlide.location}
+                  </div>
+                  <h4 className="text-base font-bold text-white">{activeShowcaseSlide.highlight}</h4>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveShowcaseSlide(null)}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                  className="p-2 rounded-lg text-white hover:bg-white/10 cursor-pointer"
                   aria-label="Close showcase photo"
                 >
                   <X className="w-5 h-5" />
@@ -800,15 +253,15 @@ export default function AboutSection() {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="px-5 py-3.5 bg-[#090e18] border-t border-white/10 text-xs sm:text-sm text-slate-200">
+              <div className="px-5 py-3.5 text-xs sm:text-sm text-[#d2d7e0] border-t border-white/[0.08]">
                 {activeShowcaseSlide.caption}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Interactive Credential Modal with Custom Themed Animation per Credential */}
+      {/* Clean credential detail modal (no 1.8s curtain gimmick) */}
       <AnimatePresence>
         {activeCredential && (
           <motion.div
@@ -819,129 +272,82 @@ export default function AboutSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             onClick={() => setActiveCredential(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           >
             {(() => {
-              const style =
-                CREDENTIAL_THEME_STYLES[activeCredential.theme] ||
-                CREDENTIAL_THEME_STYLES.governance;
               const photos = activeCredential.images || [];
-              const hasPhotos = photos.length > 0;
-              const currentPhoto = hasPhotos ? (photos[selectedPhotoIdx] || photos[0]) : null;
+              const currentPhoto = photos.length > 0 ? photos[selectedPhotoIdx] || photos[0] : null;
               const isGovernance = activeCredential.theme === 'governance';
 
               return (
                 <motion.div
-                  initial={{ scale: 0.94, opacity: 0, y: 20 }}
+                  initial={{ scale: 0.98, opacity: 0, y: 10 }}
                   animate={{ scale: 1, opacity: 1, y: 0 }}
-                  exit={{ scale: 0.95, opacity: 0, y: 20 }}
-                  transition={{ duration: 0.35 }}
+                  exit={{ scale: 0.98, opacity: 0, y: 10 }}
+                  transition={{ duration: 0.18 }}
                   onClick={(e) => e.stopPropagation()}
-                  className={`relative w-full max-w-5xl rounded-2xl border-2 shadow-[0_25px_90px_rgba(0,0,0,0.95)] overflow-hidden my-auto ${style.modalBg}`}
+                  className="w-full max-w-5xl rounded-xl bg-[#11141b] border border-white/[0.12] overflow-hidden my-auto shadow-2xl"
                 >
-                  {/* BESPOKE THEMED ENTRANCE ANIMATION */}
-                  <CredentialThemeAnimation
-                    theme={activeCredential.theme}
-                    animationKey={animationKey}
-                  />
-
-                  {/* Modal Header */}
-                  <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-6 sm:px-10 pt-7 pb-5 border-b border-white/15 bg-black/40">
+                  <div className="flex items-start justify-between gap-4 px-6 sm:px-8 py-5 border-b border-white/[0.08]">
                     <div>
-                      <div
-                        className={`text-xs font-mono uppercase tracking-[0.2em] font-bold ${style.headerAccent}`}
-                      >
+                      <div className="text-xs font-mono text-sky-400/90">
                         {activeCredential.category}
                       </div>
                       <h3
                         id="credential-modal-title"
-                        className="text-xl sm:text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mt-1"
+                        className="text-xl sm:text-2xl font-bold text-white font-['Space_Grotesk',sans-serif] mt-1"
                       >
                         {activeCredential.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                      <p className="text-xs sm:text-sm text-[#b4bcc8] mt-0.5">
                         {activeCredential.subtitle}
                       </p>
                     </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setActiveCredential(null)}
-                        className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer"
-                        aria-label="Close credential dossier"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCredential(null)}
+                      className="p-2 rounded-lg text-[#b4bcc8] hover:text-white hover:bg-white/10 cursor-pointer"
+                      aria-label="Close credential dossier"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
                   </div>
 
-                  {/* Modal Body */}
-                  <div className="relative z-20 p-6 sm:p-10 max-h-[80vh] overflow-y-auto">
-                    {/* SPECIAL IN-DEPTH TEXT LAYOUT FOR SCHOOL REPRESENTATIVE & GOVERNANCE */}
+                  <div className="p-6 sm:p-8 max-h-[80vh] overflow-y-auto bg-[#0a0c10]">
                     {isGovernance ? (
                       <div className="space-y-6">
-                        {/* Executive Summary */}
-                        <div className="p-5 rounded-xl bg-black/50 border border-amber-500/30">
-                          <h4 className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold mb-2">
-                            Executive Mandate &amp; Cohort Leadership
-                          </h4>
-                          <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
-                            {activeCredential.story}
-                          </p>
-                        </div>
+                        <p className="text-sm sm:text-[15px] text-[#d2d7e0] leading-relaxed max-w-3xl">
+                          {activeCredential.story}
+                        </p>
 
-                        {/* 5 Deep-Dive Governance Pillars Grid */}
-                        <div>
-                          <h4 className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-3">
-                            Core Representation Responsibilities &amp; Actions
-                          </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                            {activeCredential.governancePillars?.map((pillar, pIdx) => (
-                              <div
-                                key={pIdx}
-                                className="p-4 rounded-xl bg-black/40 border border-amber-500/25 flex flex-col justify-between"
-                              >
-                                <div>
-                                  <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider block mb-1">
-                                    PILLAR 0{pIdx + 1}
-                                  </span>
-                                  <h5 className="text-sm font-bold text-white font-['Space_Grotesk',sans-serif] mb-2 leading-snug">
-                                    {pillar.title}
-                                  </h5>
-                                  <p className="text-xs text-slate-300 leading-relaxed">
-                                    {pillar.detail}
-                                  </p>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Why It Matters for Game Studios & Highlights */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                          <div className={`p-4 rounded-xl border ${style.whyBox}`}>
-                            <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold mb-1.5">
-                              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                              <span>How This Shapes My Game Development</span>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-white/[0.08]">
+                          {activeCredential.governancePillars?.map((pillar) => (
+                            <div key={pillar.title} className="p-4 rounded-lg bg-[#11141b] border border-white/[0.08]">
+                              <h4 className="text-sm font-semibold text-white mb-1.5 leading-snug">
+                                {pillar.title}
+                              </h4>
+                              <p className="text-xs text-[#b4bcc8] leading-relaxed">
+                                {pillar.detail}
+                              </p>
                             </div>
-                            <p className="text-xs sm:text-sm leading-relaxed">
+                          ))}
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/[0.08]">
+                          <div>
+                            <h4 className="text-xs font-mono text-[#7b8494] mb-1.5">Relevance to game dev</h4>
+                            <p className="text-sm text-[#d2d7e0] leading-relaxed">
                               {activeCredential.whyItMattersForGames}
                             </p>
                           </div>
-
-                          <div className="p-4 rounded-xl bg-black/40 border border-slate-700/80">
-                            <h4 className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2">
-                              Key Highlights
-                            </h4>
-                            <ul className="space-y-1.5">
+                          <div>
+                            <h4 className="text-xs font-mono text-[#7b8494] mb-2">Highlights</h4>
+                            <ul className="space-y-1.5 text-xs sm:text-sm text-[#b4bcc8]">
                               {activeCredential.highlights.map((item) => (
-                                <li
-                                  key={item}
-                                  className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed"
-                                >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                                <li key={item} className="flex items-start gap-2">
+                                  <span className="w-1 h-1 rounded-full bg-sky-400 mt-2 shrink-0" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -950,24 +356,20 @@ export default function AboutSection() {
                         </div>
                       </div>
                     ) : (
-                      /* STANDARD MEDIA + TEXT LAYOUT FOR OTHER 5 CREDENTIALS */
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        {/* Left 7 Columns: Archival Photo Stage + Thumbnails */}
-                        <div className="lg:col-span-7 space-y-3.5">
+                        <div className="lg:col-span-7 space-y-3">
                           {currentPhoto && (
-                            <div className="rounded-xl overflow-hidden bg-black/90 border border-white/20 shadow-2xl">
-                              <div className="aspect-video w-full relative flex items-center justify-center bg-black">
+                            <div className="rounded-lg overflow-hidden bg-black border border-white/[0.09]">
+                              <div className="aspect-video w-full flex items-center justify-center bg-black">
                                 <img
                                   src={getAssetUrl(currentPhoto.src)}
                                   alt={currentPhoto.caption}
                                   className="w-full h-full object-contain"
                                 />
                               </div>
-                              <div className="px-4 py-3 bg-black/80 border-t border-white/10 flex items-center justify-between gap-3">
-                                <span className="text-xs sm:text-sm text-slate-200 font-medium">
-                                  {currentPhoto.caption}
-                                </span>
-                                <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                              <div className="px-4 py-2.5 bg-[#11141b] border-t border-white/[0.08] flex items-center justify-between gap-3 text-xs text-[#d2d7e0]">
+                                <span>{currentPhoto.caption}</span>
+                                <span className="font-mono text-[#7b8494] shrink-0">
                                   {selectedPhotoIdx + 1} / {photos.length}
                                 </span>
                               </div>
@@ -975,61 +377,44 @@ export default function AboutSection() {
                           )}
 
                           {photos.length > 1 && (
-                            <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                            <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                               {photos.map((img, i) => (
                                 <button
                                   key={img.src}
                                   type="button"
                                   onClick={() => setSelectedPhotoIdx(i)}
-                                  className={`rounded-lg overflow-hidden aspect-video border-2 transition-all cursor-pointer ${
-                                    i === selectedPhotoIdx
-                                      ? 'border-amber-400 scale-[1.02] opacity-100 shadow-md'
-                                      : 'border-white/15 opacity-60 hover:opacity-95'
+                                  className={`rounded-md overflow-hidden aspect-video border cursor-pointer ${
+                                    i === selectedPhotoIdx ? 'border-sky-400 opacity-100' : 'border-white/10 opacity-55 hover:opacity-90'
                                   }`}
                                 >
-                                  <img
-                                    src={getAssetUrl(img.src)}
-                                    alt={img.caption}
-                                    className="w-full h-full object-cover"
-                                  />
+                                  <img src={getAssetUrl(img.src)} alt={img.caption} className="w-full h-full object-cover" />
                                 </button>
                               ))}
                             </div>
                           )}
                         </div>
 
-                        {/* Right 5 Columns: Full Story, Game Dev Connection & Proof Points */}
                         <div className="lg:col-span-5 space-y-5">
                           <div>
-                            <h4 className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2">
-                              Behind the Scenes
-                            </h4>
-                            <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
+                            <h4 className="text-xs font-mono text-[#7b8494] mb-2">Context</h4>
+                            <p className="text-sm text-[#d2d7e0] leading-relaxed">
                               {activeCredential.story}
                             </p>
                           </div>
 
-                          <div className={`p-4 rounded-xl border ${style.whyBox}`}>
-                            <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold mb-1">
-                              <Sparkles className="w-3.5 h-3.5" />
-                              <span>How This Shapes My Game Development</span>
-                            </div>
-                            <p className="text-xs sm:text-sm leading-relaxed">
+                          <div className="pt-4 border-t border-white/[0.08]">
+                            <h4 className="text-xs font-mono text-[#7b8494] mb-1.5">Relevance to game dev</h4>
+                            <p className="text-sm text-[#d2d7e0] leading-relaxed">
                               {activeCredential.whyItMattersForGames}
                             </p>
                           </div>
 
-                          <div>
-                            <h4 className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2.5">
-                              Key Highlights
-                            </h4>
-                            <ul className="space-y-2">
+                          <div className="pt-4 border-t border-white/[0.08]">
+                            <h4 className="text-xs font-mono text-[#7b8494] mb-2">Highlights</h4>
+                            <ul className="space-y-1.5 text-xs sm:text-sm text-[#b4bcc8]">
                               {activeCredential.highlights.map((item) => (
-                                <li
-                                  key={item}
-                                  className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed"
-                                >
-                                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                                <li key={item} className="flex items-start gap-2">
+                                  <span className="w-1 h-1 rounded-full bg-sky-400 mt-2 shrink-0" />
                                   <span>{item}</span>
                                 </li>
                               ))}

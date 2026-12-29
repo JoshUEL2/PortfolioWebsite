@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Copy, Check, Send, MapPin, Gamepad2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Check, Copy, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export default function ContactSection() {
@@ -39,142 +37,80 @@ export default function ContactSection() {
 
     setStatus({
       type: 'success',
-      message: 'Opening your default email client to send message...'
+      message: 'Opening your email client with this draft.'
     });
   };
 
   return (
     <section
       id="contact"
-      className="relative w-full bg-dossier-grid border-t border-white/10 text-slate-100 py-20"
+      className="py-20 sm:py-24 bg-[#0c0e14] border-t border-white/[0.08]"
     >
-      <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-950/60 border border-sky-400/30 text-sky-300 text-xs font-mono uppercase tracking-wider mb-4">
-            <Mail className="w-3.5 h-3.5 text-sky-400" />
-            <span>Studio Inquiries &amp; Recruitment</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 font-['Space_Grotesk',sans-serif]">
-            Direct Studio Contact
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-mono text-[#7b8494] mb-2">Contact</p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-['Space_Grotesk',sans-serif]">
+            Get in touch
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg">
-            Currently open to Technical Game Design, Systems Engineering, and Technical Artist roles across AAA and independent studios.
+          <p className="text-[#b4bcc8] text-sm sm:text-base mt-2 leading-relaxed">
+            Open to Technical Game Design, Systems Engineering, and Technical Artist roles across AAA and independent studios.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Info & Quick Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-5 space-y-4"
-          >
-            {/* Quick Copy Email Card */}
-            <div className="p-6 rounded-xl bg-[#0b0e14] border border-white/10 shadow-xl">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">
-                Primary Correspondence
-              </h3>
-              <p className="text-sm text-slate-300 mb-4">
-                Click below to copy my direct email address to your clipboard:
-              </p>
-
+          <div className="lg:col-span-5 space-y-6">
+            <div className="p-6 rounded-xl bg-[#11141b] border border-white/[0.09]">
+              <div className="text-xs font-mono text-[#7b8494] mb-2">Email</div>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between p-3.5 rounded-lg bg-[#07090f] hover:bg-[#121620] border border-white/10 text-white font-mono text-xs sm:text-sm transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0a0c10] hover:bg-[#171b24] border border-white/[0.1] text-white font-mono text-xs sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
-                <div className="flex items-center gap-2.5 truncate">
-                  <Mail className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span className="truncate">{PERSONAL_INFO.email}</span>
-                </div>
-                <div className="shrink-0 p-1.5 rounded bg-sky-500/20 text-sky-300 group-hover:bg-sky-500/30 transition-colors">
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                </div>
+                <span className="truncate">{PERSONAL_INFO.email}</span>
+                {copied ? (
+                  <Check className="w-4 h-4 text-sky-400 shrink-0" />
+                ) : (
+                  <Copy className="w-4 h-4 text-[#b4bcc8] shrink-0" />
+                )}
               </button>
-
-              <div aria-live="polite" className="min-h-[24px]">
+              <div aria-live="polite" className="min-h-[20px]">
                 {copied && (
-                  <p className="text-xs text-emerald-400 font-medium mt-2 flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Email copied to clipboard!
-                  </p>
+                  <p className="text-xs text-sky-400 mt-2">Copied to clipboard.</p>
                 )}
               </div>
             </div>
 
-            {/* Location & Status Card */}
-            <div className="p-6 rounded-xl bg-[#0b0e14] border border-white/10 shadow-lg">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
-                <MapPin className="w-4 h-4 text-sky-400" />
-                <span>Location &amp; Availability</span>
+            <div className="p-6 rounded-xl bg-[#11141b] border border-white/[0.09] space-y-3">
+              <div>
+                <div className="text-xs font-mono text-[#7b8494] mb-1">Location</div>
+                <div className="text-sm font-semibold text-white">
+                  London, UK (GMT / BST)
+                </div>
+                <p className="text-xs text-[#b4bcc8] mt-1 leading-relaxed">
+                  Available for hybrid or on-site roles in London and remote work worldwide.
+                </p>
               </div>
-              <div className="text-base font-bold text-white mb-1">
-                London, England, UK (GMT / BST)
+
+              <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-5 text-xs font-medium text-[#b4bcc8]">
+                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+                  LinkedIn
+                </a>
+                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+                  GitHub
+                </a>
+                <a href={PERSONAL_INFO.itch} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+                  Itch.io
+                </a>
               </div>
-              <p className="text-xs text-slate-300">
-                Available for hybrid or on-site studio roles in London and remote opportunities worldwide.
-              </p>
             </div>
+          </div>
 
-            {/* Social Links Bar */}
-            <div className="grid grid-cols-3 gap-3">
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3.5 rounded-xl bg-[#0b0e14] hover:bg-[#121620] border border-white/10 hover:border-sky-500/50 text-slate-300 hover:text-white transition-all text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <LinkedinIcon className="w-5 h-5 text-sky-400 mb-1" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3.5 rounded-xl bg-[#0b0e14] hover:bg-[#121620] border border-white/10 hover:border-slate-500 text-slate-300 hover:text-white transition-all text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <GithubIcon className="w-5 h-5 text-slate-200 mb-1" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={PERSONAL_INFO.itch}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3.5 rounded-xl bg-[#0b0e14] hover:bg-[#121620] border border-white/10 hover:border-rose-500/50 text-slate-300 hover:text-white transition-all text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <Gamepad2 className="w-5 h-5 text-rose-400 mb-1" />
-                <span>Itch.io</span>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Direct Message Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-[#0b0e14] border border-white/10 shadow-xl"
-          >
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
-              <h3 className="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">
-                Send a Direct Studio Inquiry
-              </h3>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                FORM // DIRECT-MAILTO
-              </span>
-            </div>
-
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-[#11141b] border border-white/[0.09]">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5"
-                  >
-                    Your Name *
+                  <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Name *
                   </label>
                   <input
                     id="contact-name"
@@ -184,17 +120,14 @@ export default function ContactSection() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Alex Smith"
-                    className="w-full px-4 py-3 rounded-lg bg-[#07090f] border border-white/15 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 text-white text-sm transition-colors"
+                    placeholder="Alex Smith"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5"
-                  >
-                    Your Email *
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Email *
                   </label>
                   <input
                     id="contact-email"
@@ -205,24 +138,21 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@studio.com"
-                    className="w-full px-4 py-3 rounded-lg bg-[#07090f] border border-white/15 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 text-white text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5"
-                >
-                  Inquiry Topic
+                <label htmlFor="contact-subject" className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Topic
                 </label>
                 <select
                   id="contact-subject"
                   name="subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-[#07090f] border border-white/15 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 text-white text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                 >
                   <option value="Game Design Role">Technical Game Designer Role</option>
                   <option value="Systems / Shader Engineering">Systems / Shader Engineering</option>
@@ -233,10 +163,7 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5"
-                >
+                <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Message *
                 </label>
                 <textarea
@@ -246,34 +173,28 @@ export default function ContactSection() {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell me about the role, project, or technical challenge..."
-                  className="w-full px-4 py-3 rounded-lg bg-[#07090f] border border-white/15 focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 text-white text-sm transition-colors resize-none"
+                  placeholder="Tell me about the role or project..."
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors resize-none"
                 />
               </div>
 
               <div aria-live="polite">
                 {status.message && (
-                  <div
-                    className={`p-3 rounded-lg text-xs font-medium ${
-                      status.type === 'success'
-                        ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-rose-950/60 text-rose-300 border border-rose-500/30'
-                    }`}
-                  >
+                  <p className={`text-xs ${status.type === 'success' ? 'text-sky-400' : 'text-rose-400'}`}>
                     {status.message}
-                  </div>
+                  </p>
                 )}
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm uppercase tracking-wider border border-sky-400/45 shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <Send className="w-4 h-4" />
-                <span>Launch Email Draft</span>
+                <span>Open email draft</span>
               </button>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

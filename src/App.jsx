@@ -10,10 +10,9 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import { PROJECTS } from './data/portfolioData';
 
-// Code-split heavy interactive overlays & secondary route pages
+// Code-split secondary archive view & case-study modal
 const AllProjectsPage = lazy(() => import('./components/AllProjectsPage'));
 const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
-const ShowstopperIntro = lazy(() => import('./components/ShowstopperIntro'));
 
 const SECTION_HASHES = {
   '#projects': 'portfolio',
@@ -27,17 +26,6 @@ const SECTION_HASHES = {
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentView, setCurrentView] = useState('featured');
-  const [showIntro, setShowIntro] = useState(() => {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('intro') === '1' || urlParams.get('replay') === '1') {
-        return true;
-      }
-      return !sessionStorage.getItem('hasSeenJoshIntro');
-    } catch {
-      return false;
-    }
-  });
 
   const findProjectByKey = useCallback((key) => {
     if (!key) return null;
@@ -128,7 +116,7 @@ export default function App() {
   const handleExploreClick = () => {
     const el = document.getElementById('portfolio');
     if (el) {
-      const yOffset = -80;
+      const yOffset = -72;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
@@ -136,14 +124,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#07090f] text-slate-50 overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif]">
-        {/* Subtle Obsidian Grid & Vignette */}
-        <div className="fixed inset-0 bg-grid-pattern opacity-40 pointer-events-none z-0" />
-        <div className="fixed inset-0 bg-radial-vignette pointer-events-none z-0" />
-
-        {/* Main Content Container */}
-        <div className="relative z-10 flex flex-col">
-          {/* Floating Squircle Capsule Header */}
+      <div className="relative min-h-screen bg-[#0a0c10] text-[#f4f5f7] overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif]">
+        <div className="relative flex flex-col min-h-screen">
           <Navbar
             currentView={currentView}
             onViewChange={handleViewChange}
@@ -151,7 +133,13 @@ export default function App() {
 
           {currentView === 'all-projects' ? (
             <main className="flex-1">
-              <Suspense fallback={<div className="min-h-screen pt-36 text-center text-slate-400 font-mono text-xs">INITIALIZING ARCHIVE VAULT...</div>}>
+              <Suspense
+                fallback={
+                  <div className="min-h-screen pt-32 text-center text-slate-400 text-sm">
+                    Loading projects...
+                  </div>
+                }
+              >
                 <AllProjectsPage
                   onSelectProject={handleSelectProject}
                   onBackToHome={() => handleViewChange('featured')}
@@ -160,7 +148,6 @@ export default function App() {
             </main>
           ) : (
             <main className="flex-1">
-              {/* LAYER 01 // Game Engine Viewport: Hero & Featured Showcase + Vault Portal */}
               <Hero
                 onExploreClick={handleExploreClick}
                 onSelectProject={handleSelectProject}
@@ -171,13 +158,10 @@ export default function App() {
                 onViewAllProjects={() => handleViewChange('all-projects')}
               />
 
-              {/* LAYER 02 // Monograph Section: BA (Hons) Game Design Dissertation */}
               <ResearchSection />
 
-              {/* LAYER 03 // Systems & Hardware Workbench: Engines, Shaders & Hardware Lab */}
               <Competencies />
 
-              {/* LAYER 04 // Candidate Record & Studio Contact */}
               <AboutSection />
 
               <ContactSection />
@@ -187,7 +171,6 @@ export default function App() {
           <Footer />
         </div>
 
-        {/* Full-screen Engine Inspector Modal */}
         <AnimatePresence>
           {selectedProject && (
             <Suspense fallback={null}>
@@ -196,15 +179,6 @@ export default function App() {
                 project={selectedProject}
                 onClose={() => handleSelectProject(null)}
               />
-            </Suspense>
-          )}
-        </AnimatePresence>
-
-        {/* Intro Experience (bypassed under reduced motion) */}
-        <AnimatePresence>
-          {showIntro && (
-            <Suspense fallback={null}>
-              <ShowstopperIntro onComplete={() => setShowIntro(false)} />
             </Suspense>
           )}
         </AnimatePresence>

@@ -1,7 +1,7 @@
 export const PERSONAL_INFO = {
   name: "Joshua Johnson",
   title: "Technical Game Designer & Unreal Engine Systems Builder",
-  headline: "If I don't know it, I learn it; if I need it, I make it. I build high-velocity gameplay physics, custom shaders, and interactive systems in Unreal Engine 5.",
+  headline: "Technical Game Designer building gameplay physics, custom shaders, and engine tools in Unreal Engine 5.",
   location: "London, UK",
   email: "joshua06johnson@gmail.com",
   github: "https://github.com/JoshUEL2",
@@ -9,14 +9,14 @@ export const PERSONAL_INFO = {
   itch: "https://joshej.itch.io/",
   cv: "/docs/Joshua_Johnson_CV.pdf",
   institution: "University of East London (UEL)",
-  role: "BA (Hons) Game Design • Media School Representative",
+  role: "BA (Hons) Game Design · Media School Representative",
   motto: "If I don't know it, I learn it; if I need it, I make it.",
-  bio: "When commercial tools or stock engine setups do not fit the design, I engineer custom alternatives: fusing an Xbox Kinect v2 and PSVR Move gyros over Python OSC into UE5 MetaHuman LiveLink, rebuilding an entire school campus across 2,377 RenderDoc textures in Blender, and overriding Unreal Engine 5 planar gravity for 360-degree pipe racing at 200 km/h. As elected School Representative for the Media School at UEL, I bridge design and mathematics across both code and cohort leadership.",
+  bio: "When stock engine tools do not fit a design, I write my own. I built a Python OSC bridge fusing an Xbox Kinect v2 and PSVR Move gyros into UE5 MetaHuman LiveLink, reconstructed an entire school campus from 2,377 RenderDoc textures in Blender, and overrode UE5 planar gravity for 360-degree pipe racing at 200 km/h. I also serve as elected School Representative for the Media School at UEL.",
   stats: [
-    { label: "Gameplay Prototyping", value: "92%", sub: "1st Class Honours Top Mark" },
-    { label: "CPU Tick Reduction", value: "-65%", sub: "ISM Actor Pooling & Shaders" },
-    { label: "Student Leadership", value: "School Rep", sub: "Elected • Media & Computing" },
-    { label: "Verified Builds & Specs", value: "18", sub: "UE5, Unity C++, Twine & Python" }
+    { label: "Gameplay Prototyping", value: "92%", sub: "First-Class top mark" },
+    { label: "CPU Tick Reduction", value: "-65%", sub: "HISM pooling & shaders" },
+    { label: "Student Leadership", value: "School Rep", sub: "Elected, UEL Media & ACE" },
+    { label: "Shipped Projects", value: "18", sub: "UE5, Unity, C++, Python" }
   ]
 };
 
@@ -25,64 +25,64 @@ export const HERO_REELS = [
     id: "fetch-decode-execute",
     projectId: "fetch-decode-execute",
     phaseIndex: 0,
-    code: "REEL 01 // UE 5.8 FPS",
+    code: "UE 5.8 · FPS",
     title: "FETCH DECODE EXECUTE",
     subtitle: "C++ HISM Non-Euclidean Maze, Shaders, VFX & Boss Rig",
     video: "/media/fde_preview.mp4",
     poster: "/images/fde_01.jpg",
     itch: "https://joshej.itch.io/fetch-decode-execute",
     telemetry: [
-      { label: "GIT IMPACT", value: "57 / 148 Commits • 1,078 Files" },
-      { label: "C++ & LEVELS", value: "ANonEuclideanMaze + L1–L3" },
-      { label: "SHADERS / UI", value: "Pixel-Sort, 4 WPO & 27 HUD Clips" }
+      { label: "Git impact", value: "57 / 148 commits · 1,078 files" },
+      { label: "C++ & levels", value: "ANonEuclideanMaze + L1–L3" },
+      { label: "Shaders & UI", value: "Pixel-Sort, 4 WPO, 27 HUD clips" }
     ]
   },
   {
     id: "blended",
     projectId: "blended",
     phaseIndex: 0,
-    code: "REEL 02 // UE 5.9",
+    code: "UE 5.9 · Shader",
     title: "Blended",
     subtitle: "Curved Globe WPO Shader & Procedural Rhetoric",
     video: "/media/blended_preview.mp4",
     poster: "/images/blended_hero.jpg",
     itch: "https://joshej.itch.io/blended",
     telemetry: [
-      { label: "WORLD SHADER", value: "MPC_GlobeWorld Day/Night Seam" },
-      { label: "PERSPECTIVES", value: "Protagonist / Proxy / Witness" },
-      { label: "PURPOSE", value: "MS6004 Serious-Game Anthology" }
+      { label: "World shader", value: "MPC_GlobeWorld Day/Night Seam" },
+      { label: "Perspectives", value: "Protagonist / Proxy / Witness" },
+      { label: "Module", value: "MS6004 Serious-Game Anthology" }
     ]
   },
   {
     id: "rastacats-remaster",
     projectId: "rastacats",
     phaseIndex: 0,
-    code: "REEL 03 // UE 5.7",
+    code: "UE 5.7 · Gameplay",
     title: "Rastacats Remastered",
     subtitle: "Curved-World WPO Shader & Decal Tangent Maths",
     video: "/media/rastacats_remaster_preview.mp4",
     poster: "/images/rasta_remaster_01.jpg",
     itch: "https://joshej.itch.io/rastacats",
     telemetry: [
-      { label: "VERTEX SHADER", value: "P' = P - Up × (dist / R)²" },
-      { label: "OPTIMISATION", value: "-65% CPU Tick (ISM Pooling)" },
-      { label: "ANIMATION", value: "Velocity-Driven Bone Sway" }
+      { label: "Vertex shader", value: "P' = P - Up × (dist / R)²" },
+      { label: "Optimisation", value: "-65% CPU Tick (ISM Pooling)" },
+      { label: "Animation", value: "Velocity-Driven Bone Sway" }
     ]
   },
   {
     id: "delirium-vr",
     projectId: "delirium",
     phaseIndex: 0,
-    code: "REEL 04 // UE 5.6 OPENXR",
+    code: "UE 5.6 · OpenXR",
     title: "Delirium VR",
     subtitle: "Seated Wheelchair Tank Physics & Frustum-Locked AI",
     video: "/media/delirium_preview.mp4",
     poster: "/images/delirium_cover.png",
     itch: "https://joshej.itch.io/delirium",
     telemetry: [
-      { label: "LOCOMOTION", value: "3-Mode Seated Wheelchair Inertia" },
-      { label: "THREAT AI", value: "Camera-Frustum Quantum Freeze" },
-      { label: "LEVEL TECH", value: "Behind-Back Geometry Shifts" }
+      { label: "Locomotion", value: "3-Mode Seated Wheelchair Inertia" },
+      { label: "Threat AI", value: "Camera-Frustum Quantum Freeze" },
+      { label: "Level tech", value: "Behind-Back Geometry Shifts" }
     ]
   }
 ];
@@ -127,7 +127,7 @@ export const PROJECTS = [
       gdd: "/docs/FDE_Design_Statement.docx",
       linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
     },
-    shortDesc: "Fast-paced hybrid 1st/3rd-person shooter built in UE 5.8 where pure data infiltrates a physical PC — featuring my C++ HISM non-Euclidean maze, pixel-sort transitions, WPO world-bend shaders, Blender boss rigging, and animated WinXP HUD.",
+    shortDesc: "Hybrid 1st/3rd-person shooter built in UE 5.8 where data infiltrates a physical PC. Features my C++ HISM non-Euclidean maze, pixel-sort transitions, WPO world-bend shaders, Blender boss rigging, and an animated WinXP HUD.",
     summary: "Developed by Consonant Studios for MS6000 Game Studio 3 (CW1 Concept Pitch + CW2 Playable Vertical Slice). Across 57 of 148 team commits (1,078 unique project files, #2 contributor alongside Dhrumil Hirapara's core C++/GAS movement & enemy bases), I served as Technical Designer, Lead Level & Procedural Systems Architect, Shader/VFX Artist, Enemy Animator, UI/HUD & Audio Integrator. Shrinking health (3 HP → 2 HP → 1 HP) reinforces descending into microscopic silicon, backed by an 18-slide business pitch (£12.99 pricing, 1,109-unit break-even, SteamDB benchmarks).",
     highlights: [
       "Authored ANonEuclideanMaze (NonEuclideanMaze.cpp, 622 lines) in C++ using UHierarchicalInstancedStaticMeshComponent, turn-biased recursive backtracking, loop bridging, protected Entry/Exit sanctuaries, and frustum-safe corridor shifting (IsCellInView), plus BP_NonEuclideanMaze and MazeGenerator plugin integration.",
@@ -138,7 +138,7 @@ export const PROJECTS = [
       "Resolved multi-branch UE5 Blueprint merge conflicts across team branches (main, Josh, Josh-2, josh-3) with 0 compile errors, wired IMC_WeaponsInput & pickups, and co-authored the CW1 Design Statement, 18-slide Business Pitch, and Sprint 1–8 roadmap."
     ],
     technicalDeepDive: "In ANonEuclideanMaze (NonEuclideanMaze.cpp), I replaced heavy per-wall actors with UHierarchicalInstancedStaticMeshComponent batches ticking at 0.05s intervals. A turn-biased recursive backtracker carves orthogonal corridors and bridges 25% of dead ends into loops while protecting permanent 3×3 Entry and 2×3 Exit sanctuaries. Each shift validates candidate cells through IsCellInView() using camera-forward dot-product frustum checks (plus a 5,000-unit visibility cap) so corridors never pop inside the player's view. Later multi-branch integration merged my levels, UI, shaders, and AnimBPs with Dhrumil's GAS/C++ systems at 0 Blueprint compile errors.",
-    codeSnippet: `// Source/Lev6_Project/NonEuclideanMaze.cpp — Actual Shipped Frustum-Safe Shift Check
+    codeSnippet: `// Source/Lev6_Project/NonEuclideanMaze.cpp: Frustum-Safe Shift Check
 bool ANonEuclideanMaze::IsCellInView(int32 X, int32 Y) const
 {
 \tFVector CamLoc;
@@ -208,7 +208,7 @@ bool ANonEuclideanMaze::IsCellInView(int32 X, int32 Y) const
     shortDesc: "High-speed arcade bobsled runner built around a custom 360-degree cylindrical gravity controller, polar-to-cartesian obstacle spawning, and an object-pooled track generator.",
     summary: "Built across two development phases: Phase 1 established the core 360-degree pipe physics and procedural obstacle spawning (earning 92%, MS5027 Gameplay Prototyping), while Phase 2 overhauled rendering with an Animal-Crossing-style curved horizon WPO shader, Blueprint decal counter-projection, zero-tick pooled coins, and procedural skeletal bone head sway.",
     highlights: [
-      "Wrote polar-to-cartesian spawning maths (Y = r * cos(theta), Z = r * sin(theta)) so obstacles lock cleanly onto any angle inside and outside the pipe.",
+      "Wrote polar-to-cartesian spawning maths (Y = r * cos(theta), Z = r * sin(theta)) so obstacles lock accurately onto any angle inside and outside the pipe.",
       "Solved GPU World Position Offset decal clipping by calculating exponential curve height deltas on Blueprint Event Tick to align shadow decals mathematically.",
       "Eliminated CPU spikes by disabling 'Start with Tick Enabled' on hundreds of pooled coins and delegating cleanup to native Initial Life Span.",
       "Layered acceleration-driven head sway over base idle poses using Animation Blueprint Transform (Modify) Bone nodes."
@@ -397,7 +397,7 @@ void ATurretController::EvaluateStateTransition(float DistanceToTarget, bool bHa
       "Completed the level integration pass: rebuilding mesh collision hulls, tuning post-process lighting, and scattering procedural foliage.",
       "Paired the UE5 vertical slice and GDD with an interactive companion site and engineering log."
     ],
-    technicalDeepDive: "When imported environment static meshes arrived without collision hulls or hazard triggers late in the sprint, I ran a systematic collision-generation and socket-attachment pass in UE5—decoupling pickup/dropoff overlap actors from level dressing so rescuable NPCs navigated terrain reliably.",
+    technicalDeepDive: "When imported environment static meshes arrived without collision hulls or hazard triggers late in the sprint, I ran a systematic collision-generation and socket-attachment pass in UE5. Decoupling pickup and dropoff overlap actors from level dressing let rescuable NPCs navigate terrain reliably.",
     codeSnippet: `// UE5 Sheep Rescue Pickup & Safe-Zone Dropoff State Logic
 bool ASheepRescueCharacter::TryAttachToProtector(USceneComponent* CarrySocket)
 {
@@ -567,7 +567,7 @@ void AWheelchairPawn::UpdateWheelPhysics(UVRControllerComponent* Hand, UPrimitiv
       linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
     },
     shortDesc: "A 2D rigid-body physics arcade simulation written from scratch in Python without external physics libraries, handling circle-to-circle and AABB collision maths alongside viewport entity culling.",
-    summary: "Built to implement collision maths from first principles rather than wrapping Box2D. Handles WASD boundary-confined player movement, elastic bounce vectors, spawning waves, and a viewport culling pass that skips physics math for off-screen actors.",
+    summary: "Built to write collision maths directly instead of wrapping Box2D. Handles WASD boundary-confined player movement, elastic bounce vectors, spawning waves, and a viewport culling pass that skips physics math for off-screen actors.",
     highlights: [
       "Wrote custom Circle-to-Circle and Circle-to-AABB manifold tests with exact penetration depth resolution.",
       "Solved elastic momentum transfer using vector dot products along the collision normal.",
@@ -643,7 +643,7 @@ def resolve_circle_aabb(ball, box, viewport_bounds):
       "Authored all 3D geometry in Blender and hand-painted PBR maps in Substance Painter.",
       "Built the Myndwell Corporation ARG portal with live breach sequence and downloadable REM Technical Art GDD."
     ],
-    technicalDeepDive: "Standard box blurs destroy edge boundaries and look muddy. An anisotropic Kuwahara filter samples four overlapping quadrants around each pixel, evaluates RGB colour variance per quadrant, and outputs the mean of whichever quadrant has lowest variance—flattening flat interior noise into expressive brushstrokes while preserving sharp silhouettes.",
+    technicalDeepDive: "Standard box blurs destroy edge boundaries and look muddy. An anisotropic Kuwahara filter samples four overlapping quadrants around each pixel, evaluates RGB colour variance per quadrant, and outputs the mean of the lowest-variance quadrant. Flat interior regions soften into brushstrokes while silhouettes stay sharp.",
     codeSnippet: `// Anisotropic 4-Quadrant Kuwahara Post-Process Filter (HLSL Custom Node)
 float3 KuwaharaFilter(float2 UV, float2 TexelSize, int Radius)
 {
@@ -707,8 +707,8 @@ float3 KuwaharaFilter(float2 UV, float2 TexelSize, int Radius)
     summary: "Begun as my very first Unreal Engine 5 environment project tracing Ousedale School via RenderDoc photogrammetry extraction, UV atlas baking in Blender, and calculating a 23.999203° alignment correction matrix. Revisited in 2025 with reactive focus/blur shaders, colour-coded NPC perception, manual Q/W/E walking, [SPACE] breathing prompts, and 15 original BandLab tracks.",
     highlights: [
       "Extracted real 3D spatial geometry of Ousedale School via RenderDoc and consolidated 2,377 separate texture files into unified Blender UV atlases upscaled with Gigapixel AI.",
-      "Rebuilt architectural walls cleanly in cube geometry, calculating a 23.999203° grid rotation correction and writing custom UV tiling material nodes.",
-      "Built Phase 2's ADHD hyperfocus shader: out-of-focus targets pulse stark red until approached cleanly into white clarity, paired with blue/pink/red social aura coding.",
+      "Rebuilt architectural walls in cube geometry, calculating a 23.999203° grid rotation correction and writing custom UV tiling material nodes.",
+      "Built Phase 2's ADHD hyperfocus shader: out-of-focus targets pulse stark red until approached into white clarity, paired with blue, pink, and red social aura coding.",
       "Composed 15+ adaptive BandLab tracks alongside manual step and breathing mechanics and published the playable Windows build on itch.io."
     ],
     technicalDeepDive: "Raw RenderDoc map captures come fractured across thousands of draw calls (2,377 textures) with oblique world-grid orientation. Baking unified UV atlases in Blender, calculating an exact 23.999203° alignment offset, and replacing thin one-sided planes with solid architectural cubes gave Lumen stable enclosure bounce while keeping memory budgets lean.",
@@ -743,7 +743,7 @@ void ADaydreamFocusActor::UpdateFocusClarity(const FVector& PlayerLocation)
           "/images/daydream_00_01_15.jpg",
           "/images/daydream_00_01_30.jpg"
         ],
-        summary: "Revisited the Ousedale reconstruction as a hyperbolic exploration of ADHD during a school day—translating research with real participants into reactive red/white hyperfocus cues, manual Q/W/E stepping, timed [SPACE] breathing prompts, colour-coded crowds, and 15+ BandLab tracks.",
+        summary: "Revisited the Ousedale reconstruction as a hyperbolic exploration of ADHD during a school day. It translates research with real participants into reactive red/white hyperfocus cues, manual Q/W/E stepping, timed [SPACE] breathing prompts, colour-coded crowds, and 15+ BandLab tracks.",
         highlights: [
           "Translated lived research into tactile mechanics: red-to-white focus transitions, distant toon distortion, and deliberate step-by-step inputs.",
           "Implemented colour-coded social perception: Authority (blue teachers), Interest (pink friends), and shifting white/red strangers.",
@@ -771,7 +771,7 @@ void ADaydreamFocusActor::UpdateFocusClarity(const FVector& PlayerLocation)
           "Wrote custom material world-scaling shaders to stop brick/wall textures stretching across modular spans.",
           "Calibrated UE5 Nanite LODs and software Lumen indirect bounce lighting."
         ],
-        technicalDeepDive: "Early white-plane wall blockouts suffered back-face visibility holes and severe UV stretching under playtesting; rebuilding the entire campus hull with solid cube primitives and procedural UV scaling nodes fixed collision and Lumen bounce cleanly."
+        technicalDeepDive: "Early white-plane wall blockouts suffered back-face visibility holes and severe UV stretching under playtesting; rebuilding the entire campus hull with solid cube primitives and procedural UV scaling nodes fixed collision and Lumen bounce.",
       }
     ]
   },
@@ -913,7 +913,7 @@ bool ALabRouteGate::CanClassTraverse(ELabCharacterClass PlayerClass, float Capsu
       description: "Interactive design archive for Chanceway featuring live probability distribution visualisers, 180-degree corridor turn-around simulation, and Causal Institute breach intro."
     },
     shortDesc: "A first-person psychological maze survival concept where turning 180 degrees erases prior corridors behind the camera frustum and extraction odds scale dynamically via player rituals.",
-    summary: "Designed around spatial disorientation and dynamic P-value exit spawning. Starting from a 0.001% extraction chance, players manipulate probability weights through rituals, observation, and Trivia Phantom chases while unseen frustum sockets swap geometry cleanly behind their back.",
+    summary: "Designed around spatial disorientation and dynamic P-value exit spawning. Starting from a 0.001% extraction chance, players shift probability weights through rituals, observation, and Trivia Phantom chases while unseen frustum sockets swap geometry behind their back.",
     highlights: [
       "Designed a non-Euclidean turn-around corridor system using dot-product frustum checks and occlusion raycasts before swapping geometry.",
       "Built the live Chart.js Exit Probability Curve & interactive 180-degree corridor simulator in the Chanceway companion archive.",
@@ -1138,7 +1138,7 @@ float3 CurvedWorldOffset(float3 WorldPos, float3 CameraPos, float PlanetRadius, 
       "Implemented the interactive Evasive 'SAVE GAME' mechanic demo (MECHANIC_DEMO: 004) displaying PERMISSION DENIED when hovered.",
       "Structured the four-stage descent (Arrival -> The Glitch -> Erosion -> The Void) alongside the complete GDD."
     ],
-    technicalDeepDive: "Conventional horror UI empowers players with predictable inventories and safe checkpoints. By turning UI affordances against expectations—crumbling key items on inspect and evading cursor clicks on Save prompts—disorientation is felt kinesthetically rather than explained in dialogue.",
+    technicalDeepDive: "Conventional horror UI empowers players with predictable inventories and safe checkpoints. Turning UI affordances against expectations (crumbling key items on inspect and evading cursor clicks on Save prompts) lets the player feel disorientation kinesthetically rather than reading about it in dialogue.",
     codeSnippet: `// WAIWWAI Mechanic Demo 004 - Evasive 'SAVE GAME' Cursor Avoidance
 const evasiveBtn = document.getElementById('evasive-btn');
 const saveStatus = document.getElementById('save-status');
@@ -1179,10 +1179,10 @@ evasiveBtn.addEventListener('mouseenter', () => {
       linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
     },
     shortDesc: "Portrait mobile corporate life-simulator built in Unity 6 UI Toolkit with an extensible IWeeklySystem economy, Visio decision flowcharts, and 20+ tactile Painter2D minigames.",
-    summary: "Developed alongside its Microsoft Visio branching GDD and satirical screenplay. Tracks cascading rent inflation, burnout thresholds, dynamic career gates, and 81+ task nodes across portrait UI Toolkit layouts—shipping automated Android APK releases to GitHub Releases and Itch.io.",
+    summary: "Developed alongside its Microsoft Visio branching GDD and satirical screenplay. Tracks cascading rent inflation, burnout thresholds, dynamic career gates, and 81+ task nodes across portrait UI Toolkit layouts, shipping automated Android APK releases to GitHub Releases and Itch.io.",
     highlights: [
       "Architected 81+ procedural task configurations and 20+ interactive minigames (Timing Rings, Agile Scrums, Code Reviews, Grid Steer).",
-      "Engineered the extensible IWeeklySystem turn-pass coordinating Financial, Job, Education, and Burnout systems cleanly.",
+      "Engineered the extensible IWeeklySystem turn-pass coordinating Financial, Job, Education, and Burnout systems.",
       "Built responsive Unity UI Toolkit portrait screens using safe-area insets and Obsidian-Crimson theme tokens.",
       "Automated batchmode Unity APK builds published directly to GitHub Releases and itch.io."
     ],
@@ -1235,7 +1235,7 @@ public void AdvanceWeek()
       linkedin: "https://www.linkedin.com/in/joshgamedev/details/projects/"
     },
     shortDesc: "AAA prequel screenplay and beat treatment exploring how runaway Rachel Jessop was systematically indoctrinated by Joseph Seed into 'Faith Seed', tailored for motion-capture performance volumes.",
-    summary: "Developed for Level 5 Narrative Design at UEL (78% First-Class). Replaces exposition-heavy villain monologues with Jon Ingold subtext, vocal rhythm, and indexical staging—contrasting freezing torrential rain and mud against Joseph's umbrella shield.",
+    summary: "Developed for Level 5 Narrative Design at UEL (78% First-Class). Replaces exposition-heavy villain monologues with Jon Ingold subtext, vocal rhythm, and indexical staging, contrasting freezing torrential rain and mud against Joseph's umbrella shield.",
     highlights: [
       "Authored a five-page mocap-ready screenplay complete with parenthetical direction, beat sheets, and profile Bibles.",
       "Excised unfilmable prose directions after iterative table reads to keep dialogue grounded in performable spatial blocking.",
@@ -1260,10 +1260,10 @@ void ACutsceneRainDirector::UpdateUmbrellaShelterState(float SeedToRachelDist)
 ];
 
 export const DISSERTATION_RESEARCH = {
-  badge: "02 // Academic Research & BA (Hons) Game Design Dissertation",
+  badge: "Academic Research & BA (Hons) Game Design Dissertation",
   title: "Representing the Spectrum: An Empirical Audit and Design Framework for Mixed-Race Characters in Commercial Video Games",
   subtitle: "A Practice-as-Research Audit, UE5 MetaHuman Protagonist Dossier, and Controlled Player Identification Study",
-  status: "MS6033 Final Major Project (Route B) • Term 1 Completed • Term 2 Data Collection Next",
+  status: "MS6033 Final Major Project (Route B) · Term 1 Completed · Term 2 Data Collection Next",
   abstract: "Published game audits report that biracial characters rose from 1.39% in 2005 to 3.15% in 2017 (Williams et al., 2009; Jones et al., 2025), nominally matching the 2.9% UK all-age mixed-race population (ONS, 2022). However, three structural deficits hide beneath that headline: (1) existing audits judge characters visually from the opening fifteen minutes rather than requiring explicit canon confirmation, inflating counts with ambiguous figures that players tend to read as normative whiteness (Dietrich, 2013); (2) all-age averages obscure younger gaming demographics, where mixed-race populations reach 6.0% of UK under-25s (ONS, 2023) and 15.1% of US under-18s (US Census Bureau, 2021); and (3) games-native playable leads remain almost nonexistent, with flagship examples like Miles Morales adapted from comics rather than authored in game pipelines. Completed in Term 1, this Route B Practice-as-Research project delivers a 20-game empirical audit (n = 100 characters, 91 human), a production-ready UE5 MetaHuman protagonist dossier (Leo Bennett), and a pilot-verified 32-item anonymous A/B survey ready for Term 2 ethics approval and recruitment.",
   researchQuestion: "Across top-selling commercial video games, does the number of mixed-race characters in playable lead roles reflect contemporary UK and US demographics, and when given a visually authentic mixed-race protagonist, does explicitly naming the character's dual heritage in the backstory enhance relatability amongst mixed-race players beyond what the visuals alone provide?",
   downloads: [
@@ -1276,18 +1276,18 @@ export const DISSERTATION_RESEARCH = {
   ],
   frameworkSlides: [
     { src: "/images/dissertation_framework_slide_1.png", caption: "Slide 1/7: Central Research Question & Four Testable Hypotheses (H1–H4)" },
-    { src: "/images/dissertation_framework_slide_2.png", caption: "Slide 2/7: Literature Review — Four Core Themes & The Research Gap" },
+    { src: "/images/dissertation_framework_slide_2.png", caption: "Slide 2/7: Literature Review: Four Core Themes & The Research Gap" },
     { src: "/images/dissertation_framework_slide_3.png", caption: "Slide 3/7: Three-Phase Practice-as-Research Methodology" },
-    { src: "/images/dissertation_framework_slide_4.png", caption: "Slide 4/7: Phase 1 Audit Results — 2.20% Canonically Mixed, 0/42 Games-Native Leads" },
-    { src: "/images/dissertation_framework_slide_5.png", caption: "Slide 5/7: Phase 2 Deliverable — UE5 MetaHuman Studio Pipeline & Narrative Design" },
-    { src: "/images/dissertation_framework_slide_6.png", caption: "Slide 6/7: Phase 3 Player Survey — Visual Baseline vs. Split Backstory A/B Test" },
+    { src: "/images/dissertation_framework_slide_4.png", caption: "Slide 4/7: Phase 1 Audit Results: 2.20% Canonically Mixed, 0/42 Games-Native Leads" },
+    { src: "/images/dissertation_framework_slide_5.png", caption: "Slide 5/7: Phase 2 Deliverable: UE5 MetaHuman Studio Pipeline & Narrative Design" },
+    { src: "/images/dissertation_framework_slide_6.png", caption: "Slide 6/7: Phase 3 Player Survey: Visual Baseline vs. Split Backstory A/B Test" },
     { src: "/images/dissertation_framework_slide_7.png", caption: "Slide 7/7: Term 2 Production Plan, UK GDPR Safeguards & Limitations" }
   ],
   proposalSlides: [
     { src: "/images/dissertation_slide_1.png", caption: "Proposal Slide 1/6: Research Title & Problem Space" },
-    { src: "/images/dissertation_slide_2.png", caption: "Proposal Slide 2/6: Core Element 1 — Three Initial Hypotheses" },
-    { src: "/images/dissertation_slide_3.png", caption: "Proposal Slide 3/6: Core Element 2 — Closed-Loop 3-Phase Methodology" },
-    { src: "/images/dissertation_slide_4.png", caption: "Proposal Slide 4/6: Core Element 3 — Studio Pipelines & Societal Impact" },
+    { src: "/images/dissertation_slide_2.png", caption: "Proposal Slide 2/6: Core Element 1: Three Initial Hypotheses" },
+    { src: "/images/dissertation_slide_3.png", caption: "Proposal Slide 3/6: Core Element 2: Closed-Loop 3-Phase Methodology" },
+    { src: "/images/dissertation_slide_4.png", caption: "Proposal Slide 4/6: Core Element 3: Studio Pipelines & Societal Impact" },
     { src: "/images/dissertation_slide_5.png", caption: "Proposal Slide 5/6: Demographic Benchmarks (Virtual vs. UK/US Youth Census)" },
     { src: "/images/dissertation_slide_6.png", caption: "Proposal Slide 6/6: Peer-Reviewed Literature Foundation" }
   ],
@@ -1326,7 +1326,7 @@ export const DISSERTATION_RESEARCH = {
     { label: "UK All-Age Mixed (ONS 2022)", value: 2.9, decimals: 1, note: "(England & Wales)", color: "#78716c" },
     { label: "UK Under-25 Mixed (ONS 2023)", value: 6.0, decimals: 1, note: "(Youth benchmark)", color: "#c89d66" },
     { label: "US All-Age Multiracial (Census 2021)", value: 10.2, decimals: 1, note: "(National baseline)", color: "#64748b" },
-    { label: "Visually Ambiguous Unspecified (Audit)", value: 14.29, decimals: 2, note: "(13 / 91 — 6.5× C1)", color: "#f59e0b" },
+    { label: "Visually Ambiguous Unspecified (Audit)", value: 14.29, decimals: 2, note: "(13 / 91, 6.5× C1)", color: "#f59e0b" },
     { label: "US Under-18 Multiracial (Census 2021)", value: 15.1, decimals: 1, note: "(Youth benchmark)", color: "#38bdf8" }
   ],
   auditStats: [
@@ -1336,7 +1336,7 @@ export const DISSERTATION_RESEARCH = {
   ],
   protagonist: {
     name: "Leo Bennett",
-    headline: "Leo Bennett, 24 — Freelance Sound Technician (Portsmouth, UK)",
+    headline: "Leo Bennett, 24: Freelance Sound Technician (Portsmouth, UK)",
     renders: [
       { src: "/images/dissertation_leo_front.png", label: "Front Neutral Portrait", spec: "85mm f/4 • 5600K • #505050" },
       { src: "/images/dissertation_leo_threequarter.png", label: "Three-Quarter Profile", spec: "Structural Blend Check" },
@@ -1423,8 +1423,8 @@ export const HARDWARE_BENCH_PROJECTS = [
   {
     id: "project-kinetic",
     visualType: "mocap",
-    tag: "BENCH LOG 01 // DIY MOTION CAPTURE",
-    title: "Project K.I.N.E.T.I.C. — Under-£100 MetaHuman Mocap Rig",
+    tag: "Motion Capture",
+    title: "Project K.I.N.E.T.I.C.: Under-£100 MetaHuman Mocap Rig",
     subtitle: "Xbox One Kinect v2 IR Depth + PSVR Move Gyroscopes + Python OSC + UE5 LiveLink",
     problem: "Commercial optical or inertial motion-capture suits start between £2,500 and £10,000+, while single-camera depth sensors lose wrist orientation and suffer 180-degree skeletal flips.",
     tinkeringSolution: "Fused raw 25-point skeletal tracking from a Kinect v2 infrared sensor (via Brekel Body) with two PlayStation Move controllers strapped for continuous 6DoF IMU gyroscope quaternions, bridging both streams in Python over UDP/OSC into UE5 LiveLink at 30 FPS.",
@@ -1441,7 +1441,7 @@ export const HARDWARE_BENCH_PROJECTS = [
   {
     id: "signalrgb-hid",
     visualType: "hid",
-    tag: "BENCH LOG 02 // USB HID PACKET SNIFFING",
+    tag: "USB HID Reverse Engineering",
     title: "Wireshark USB Reverse-Engineering & SignalRGB Driver",
     subtitle: "Wireshark USBPcap + Raw 64-Byte Hex Decoding + JavaScript HID Plugin",
     problem: "My Gigabyte Aorus P1200W PSU LCD and controllers relied on conflicting proprietary vendor apps with zero native SignalRGB support.",
@@ -1459,14 +1459,14 @@ export const HARDWARE_BENCH_PROJECTS = [
   {
     id: "hydroscreen-xc7",
     visualType: "waterblock",
-    tag: "BENCH LOG 03 // CUSTOM C# HARDWARE DAEMON",
-    title: "HydroScreen XC7 — Custom Waterblock LCD Driver",
+    tag: "C# Hardware Daemon",
+    title: "HydroScreen XC7: Custom Waterblock LCD Driver",
     subtitle: "C# / .NET + Direct USB HID Telemetry + Custom Cooling Loop Control",
     problem: "Vendor cooling suites consumed continuous background memory and CPU interrupts just to render liquid temperatures on the Corsair XC7 RGB ELITE waterblock LCD.",
     tinkeringSolution: "Wrote a standalone C# / .NET daemon (HydroScreen-XC7) writing telemetry directly to the block's USB HID display endpoint with minimal overhead, tuned alongside a custom shared Ryzen 9 5950X + RTX 4070 watercooling loop.",
     proofPoints: [
       "Replaced heavy vendor suites with a lean C#/.NET direct-HID renderer for the XC7 circular LCD display.",
-      "Polled inline loop coolant and CPU package sensors cleanly across custom C# frame buffers.",
+      "Polled inline loop coolant and CPU package sensors inside custom C# frame buffers.",
       "Calibrated radiator curves against steady inline thermistor readings rather than spiky die temps."
     ],
     pipeline: ["Inline Thermistor Poll", "C# Frame Buffer", "Direct USB HID Write", "XC7 Waterblock LCD"],
@@ -1477,10 +1477,10 @@ export const HARDWARE_BENCH_PROJECTS = [
   {
     id: "tfl-and-realspeak",
     visualType: "gis",
-    tag: "BENCH LOG 04 // ALGORITHMIC TOOLS & AI PIPELINES",
+    tag: "Tools & AI Pipelines",
     title: "TfL Underground Graph Router & Project Realspeak",
     subtitle: "Dijkstra Tube Pathfinding + Client-Side CSV Parser + Early-2023 UE5 AI NPCs",
-    problem: "Off-the-shelf tools rarely bridge personal engineering questions—from reconstructing missing London transit interchanges to running real-time voice-to-MetaHuman NPC conversations in UE5 in early 2023.",
+    problem: "Off-the-shelf tools rarely handled specific questions I wanted to solve, like reconstructing missing London transit interchanges or running real-time voice-to-MetaHuman NPC conversations in UE5 in early 2023.",
     tinkeringSolution: "Modelled the London Underground network as a weighted graph with interchange walking penalties over Leaflet.js (`TFL-Planner`), and earlier wired OpenAI GPT-3, STT/TTS, and ConvAI into UE5 MetaHuman lip-sync (`Project Realspeak`).",
     proofPoints: [
       "Implemented weighted Dijkstra / A* graph routing across London Underground lines with live CSV heatmap parsing.",
@@ -1527,7 +1527,7 @@ export const DOSSIER_CREDENTIALS = [
     badge: "Inspect Governance Role",
     shortSummary: "Unanimously elected Course & School Representative at UEL across two academic cycles, stabilising communication during a departmental course merger and serving on the Sextennial School Review.",
     whyItMattersForGames: "Game studios depend on cross-disciplinary arbitration between engineering, art, and production: representing cohorts at faculty board level proves structured issue tracking and leadership under pressure.",
-    story: "As elected School Representative for the School of Architecture, Computing & Engineering at UEL, I served as primary liaison between students, cluster leads, and faculty deans during an unprecedented games course merger—establishing direct factual briefings and co-evaluating curriculum standards on the April 2025 Sextennial School Review panel.",
+    story: "As elected School Representative for the School of Architecture, Computing & Engineering at UEL, I served as primary liaison between students, cluster leads, and faculty deans during an unprecedented games course merger. I set up direct factual briefings and co-evaluated curriculum standards on the April 2025 Sextennial School Review panel.",
     governancePillars: [
       {
         title: "Elected Representative 2 Years Running",
@@ -1567,7 +1567,7 @@ export const DOSSIER_CREDENTIALS = [
     badge: "Tour Audio Studio",
     shortSummary: "Selected by Head of Media Production to convert an empty sixth form storage room into a weekly acoustic broadcast studio as Director, Host, Technician, and Editor.",
     whyItMattersForGames: "Engineering a recording space from scratch built practical mastery in gain staging, acoustic treatment, multi-track mixing, and dialogue direction for games.",
-    story: "Entrusted with establishing Ousedale Sixth Form's first official weekly podcast, I specified acoustic foam treatment, dynamic microphones, boom mounts, and audio interfaces—wiring the studio end-to-end and producing weekly broadcasts for year-group distribution.",
+    story: "Entrusted with establishing Ousedale Sixth Form's first official weekly podcast, I specified acoustic foam treatment, dynamic microphones, boom mounts, and audio interfaces. I wired the studio end-to-end and produced weekly broadcasts for year-group distribution.",
     highlights: [
       "Wired and acoustically treated a multi-microphone broadcast studio from an unused room.",
       "Managed procurement budgets, microphone gain staging, and weekly post-production mastering.",
@@ -1587,7 +1587,7 @@ export const DOSSIER_CREDENTIALS = [
     title: "Yearbook Sole Editor & Lead Graphic Designer",
     subtitle: "150+ Cover Iterations • 200-Portrait Mosaic • Full Print Grid Layouts",
     badge: "View Print Spreads",
-    shortSummary: "Took sole ownership of my school's print yearbook, crafting custom backgrounds, standardised typographic grids, 150+ front-cover prototypes, and a 200+ portrait composite mosaic.",
+    shortSummary: "Took sole ownership of my school's print yearbook, building custom backgrounds, standardised typographic grids, 150+ front-cover prototypes, and a 200+ portrait composite mosaic.",
     whyItMattersForGames: "Directly sharpened UI layout discipline, typographic hierarchy, colour grading, and clean batch management across hundreds of source images.",
     story: "Working independently as Sole Editor, I authored all page backgrounds from scratch, standardised portrait masking and colour balance across every spread, and iterated through 150+ front cover variations before locking a precision 200+ portrait mosaic cover.",
     highlights: [
@@ -1612,7 +1612,7 @@ export const DOSSIER_CREDENTIALS = [
     badge: "Open Security Log",
     shortSummary: "Placed in the Top 60 nationwide in the UK CyberCenturion competition while earning Harvard CS50x and Python Institute PCAP certifications.",
     whyItMattersForGames: "Builds disciplined engineering fundamentals: C memory safety, Python algorithmic structure, and hardened networked system architecture.",
-    story: "Competing in national timed CyberCenturion defense rounds (2022–2024), I hardened vulnerable Linux and Windows virtual machines under simulated threat scoring—auditing permissions, stripping backdoors, and securing services to finish in the UK Top 60 alongside CS50x and PCAP credentials.",
+    story: "Competing in national timed CyberCenturion defense rounds (2022–2024), I hardened vulnerable Linux and Windows virtual machines under simulated threat scoring. I audited permissions, stripped backdoors, and secured services to finish in the UK Top 60 alongside CS50x and PCAP credentials.",
     highlights: [
       "Top 60 UK National Finalist in CyberCenturion defensive cybersecurity (Linux & Windows hardening).",
       "Harvard University CS50x verified (C pointers, memory allocation, data structures, SQL).",

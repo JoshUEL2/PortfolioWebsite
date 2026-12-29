@@ -5,11 +5,11 @@
   --font-body: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-hud-bg: #07090f;
-  --color-hud-panel: #0b0e14;
-  --color-hud-surface: #121620;
-  --color-hud-border: rgba(255, 255, 255, 0.08);
-  --color-hud-accent: #38bdf8;
+  --color-canvas: #0a0c10;
+  --color-surface: #11141b;
+  --color-surface-elevated: #171b24;
+  --color-border-hairline: rgba(255, 255, 255, 0.09);
+  --color-accent: #38bdf8;
 }
 
 @layer base {
@@ -19,15 +19,15 @@
   }
 
   body {
-    background-color: #07090f;
-    color: #f1f5f9;
+    background-color: #0a0c10;
+    color: #f4f5f7;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #0284c7;
-    color: #ffffff;
+    background-color: #38bdf8;
+    color: #0a0c10;
   }
 }
 
@@ -37,9 +37,6 @@
   }
 
   .animate-showcase-strip,
-  .animate-pulse,
-  .animate-ping,
-  .animate-bounce,
   .animate-spin {
     animation: none !important;
   }
@@ -51,87 +48,28 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #07090f;
+  background: #0a0c10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #232833;
   border-radius: 9999px;
-  border: 2px solid #07090f;
+  border: 2px solid #0a0c10;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #475569;
 }
 
-.text-glow {
-  text-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
-}
-
-.card-glow {
-  box-shadow: 0 18px 42px -18px rgba(2, 6, 23, 0.85);
-}
-
-.card-glow:hover {
-  box-shadow: 0 22px 48px -16px rgba(14, 165, 233, 0.14);
-}
-
-/* Layer 01: Obsidian Engine Viewport Grid */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-}
-
-.bg-radial-vignette {
-  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0) 0%, rgba(7, 9, 15, 0.72) 72%, #07090f 100%);
-}
-
-/* Layer 02: Editorial Monograph Surface (subtle warm hairline over Obsidian) */
+/* Subtle matte tonal section shifts */
 .bg-editorial-paper {
-  background-color: #090b10;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.04) 0%, transparent 55%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 36px;
+  background-color: #0d0e12;
 }
 
-/* Layer 03: Systems & Hardware Workbench Surface (minimal orthogonal trace over Obsidian) */
 .bg-circuit-pattern {
-  background-color: #080b0f;
-  background-image:
-    radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 45%),
-    linear-gradient(to right, rgba(56, 189, 248, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-color: #0a0c10;
 }
 
-/* Layer 04: Executive Dossier Blueprint Surface */
 .bg-dossier-grid {
-  background-color: #070a10;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.045) 0%, transparent 55%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 64px 64px, 64px 64px;
-}
-
-@keyframes showcase-strip {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-showcase-strip {
-  display: flex;
-  width: max-content;
-  animation: showcase-strip 36s linear infinite;
-}
-
-.animate-showcase-strip:hover {
-  animation-play-state: paused;
+  background-color: #0c0e14;
 }

@@ -1,13 +1,21 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, ZoomIn, Plus, Minus } from 'lucide-react';
 import { DISSERTATION_RESEARCH } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assetUrl';
 import { audioEngine } from '../utils/audioEngine';
+import {
+  ArcSwap,
+  MorphText,
+  TactileTabPill,
+  OdometerNumber,
+  BlurIconSwap
+} from './MotionPrimitives';
 
 export default function ResearchSection() {
   const [deckMode, setDeckMode] = useState('framework');
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [slideDir, setSlideDir] = useState(1);
   const [backstoryGroup, setBackstoryGroup] = useState('groupA');
   const [showRefs, setShowRefs] = useState(false);
   const [renderLightboxIdx, setRenderLightboxIdx] = useState(null);
@@ -38,33 +46,34 @@ export default function ResearchSection() {
 
   const handleSwitchDeck = (mode) => {
     audioEngine.playTick(680, 220);
+    setSlideDir(mode === 'proposal' ? 1 : -1);
     setDeckMode(mode);
     setActiveSlideIdx(0);
   };
 
   const handlePrevSlide = () => {
     audioEngine.playTick(700, 300);
+    setSlideDir(-1);
     setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const handleNextSlide = () => {
     audioEngine.playTick(700, 300);
+    setSlideDir(1);
     setActiveSlideIdx((prev) => (prev + 1) % slides.length);
   };
 
   return (
     <section
       id="research"
-      className="bg-[#0d0e12] border-t border-[#c89d66]/25 py-20 sm:py-24"
+      className="bg-editorial-paper border-t border-[#c89d66]/30 py-20 sm:py-24"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Masthead */}
         <div className="border-t border-b border-[#c89d66]/35 py-3 mb-10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[#c89d66]">
           <span>BA (Hons) Game Design Dissertation</span>
           <span className="text-[#a8a29e]">MS6033 · University of East London · Route B</span>
         </div>
 
-        {/* Title & downloads */}
         <div className="pb-12 mb-12 border-b border-white/[0.1] space-y-6">
           <div className="max-w-4xl">
             <p className="text-xs font-mono text-[#c89d66] mb-3">
@@ -87,8 +96,8 @@ export default function ResearchSection() {
                 onClick={() => audioEngine.playPop()}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c89d66] ${
                   dl.primary
-                    ? 'bg-[#c89d66] hover:bg-[#d6ad77] text-[#111110]'
-                    : 'bg-transparent hover:bg-white/[0.06] text-[#e7e2d8] border border-white/15 hover:border-[#c89d66]/50'
+                    ? 'bg-[#c89d66] hover:bg-[#d6ad77] text-[#111110] shadow-md shadow-amber-950/30'
+                    : 'bg-[#1a1815] hover:bg-[#24211c] text-[#e7e2d8] border border-[#c89d66]/30 hover:border-[#c89d66]/60'
                 }`}
               >
                 {dl.label}
@@ -126,36 +135,50 @@ export default function ResearchSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-xl bg-[#141311] border border-[#c89d66]/30 overflow-hidden">
+            <div className="rounded-xl bg-[#141311] border border-[#c89d66]/35 overflow-hidden shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.08]">
-                <span className="text-xs font-mono text-[#c89d66]">
-                  {deckMode === 'framework' ? 'Term 1 Framework deck' : 'Initial Proposal deck'} · {activeSlideIdx + 1} / {slides.length}
+                <span className="text-xs font-mono text-[#c89d66] flex items-center gap-1.5">
+                  <MorphText textKey={deckMode}>
+                    {deckMode === 'framework' ? 'Term 1 Framework deck' : 'Initial Proposal deck'}
+                  </MorphText>
+                  <span>·</span>
+                  <OdometerNumber value={activeSlideIdx + 1} className="text-[#f5f2eb]" />
+                  <span>/ {slides.length}</span>
                 </span>
-                <div className="inline-flex items-center gap-3 text-xs">
+
+                <div className="inline-flex items-center p-0.5 rounded-lg bg-black/40 border border-white/10 gap-1 text-xs">
                   <button
                     type="button"
                     onClick={() => handleSwitchDeck('framework')}
-                    className={`cursor-pointer ${deckMode === 'framework' ? 'text-[#f5f2eb] underline underline-offset-4 decoration-[#c89d66]' : 'text-[#a8a29e] hover:text-white'}`}
+                    className={`relative px-2.5 py-1 rounded-md cursor-pointer ${
+                      deckMode === 'framework' ? 'text-[#f5f2eb]' : 'text-[#a8a29e] hover:text-white'
+                    }`}
                   >
-                    Framework (7)
+                    {deckMode === 'framework' && <TactileTabPill layoutId="researchDeckPill" accentColor="#c89d66" />}
+                    <span className="relative z-10">Framework (7)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSwitchDeck('proposal')}
-                    className={`cursor-pointer ${deckMode === 'proposal' ? 'text-[#f5f2eb] underline underline-offset-4 decoration-[#c89d66]' : 'text-[#a8a29e] hover:text-white'}`}
+                    className={`relative px-2.5 py-1 rounded-md cursor-pointer ${
+                      deckMode === 'proposal' ? 'text-[#f5f2eb]' : 'text-[#a8a29e] hover:text-white'
+                    }`}
                   >
-                    Proposal (6)
+                    {deckMode === 'proposal' && <TactileTabPill layoutId="researchDeckPill" accentColor="#c89d66" />}
+                    <span className="relative z-10">Proposal (6)</span>
                   </button>
                 </div>
               </div>
 
-              <div className="relative aspect-[16/9] bg-black flex items-center justify-center">
+              <div className="relative aspect-[16/9] bg-black flex items-center justify-center overflow-hidden">
                 {currentSlide && (
-                  <img
-                    src={getAssetUrl(currentSlide.src)}
-                    alt={currentSlide.caption}
-                    className="w-full h-full object-contain"
-                  />
+                  <ArcSwap itemKey={currentSlide.src} direction={slideDir} className="w-full h-full">
+                    <img
+                      src={getAssetUrl(currentSlide.src)}
+                      alt={currentSlide.caption}
+                      className="w-full h-full object-contain"
+                    />
+                  </ArcSwap>
                 )}
                 <button
                   type="button"
@@ -176,7 +199,7 @@ export default function ResearchSection() {
               </div>
 
               <div className="px-4 py-3 border-t border-white/[0.08] text-xs font-['Newsreader',Georgia,serif] italic text-[#d6cec2]">
-                {currentSlide?.caption}
+                <MorphText textKey={currentSlide?.src || 'none'}>{currentSlide?.caption}</MorphText>
               </div>
 
               <div className={`grid gap-2 p-3 border-t border-white/[0.08] ${slides.length === 7 ? 'grid-cols-7' : 'grid-cols-6'}`}>
@@ -186,6 +209,7 @@ export default function ResearchSection() {
                     type="button"
                     onClick={() => {
                       audioEngine.playTick(600 + idx * 50, 180);
+                      setSlideDir(idx > activeSlideIdx ? 1 : -1);
                       setActiveSlideIdx(idx);
                     }}
                     className={`rounded overflow-hidden aspect-[16/9] border cursor-pointer transition-opacity ${
@@ -209,10 +233,12 @@ export default function ResearchSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
             {DISSERTATION_RESEARCH.hypotheses.map((hyp) => (
-              <div key={hyp.number} className="p-5 rounded-xl bg-[#141311] border border-white/[0.09] space-y-2">
+              <div key={hyp.number} className="p-5 rounded-xl bg-[#141311] border border-[#c89d66]/25 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs font-mono">
                   <span className="text-[#c89d66] font-bold">{hyp.number}</span>
-                  <span className="text-[#a8a29e]">{hyp.status}</span>
+                  <span className={hyp.status === 'Testing Term 2' ? 'text-sky-300' : 'text-emerald-300'}>
+                    {hyp.status}
+                  </span>
                 </div>
                 <div className="text-xs font-mono text-[#e5c18d]">{hyp.stat}</div>
                 <h4 className="text-lg font-bold text-[#f5f2eb] font-['Newsreader',Georgia,serif]">
@@ -225,7 +251,7 @@ export default function ResearchSection() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-6 sm:p-8 rounded-xl bg-[#141311] border border-white/[0.09]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-6 sm:p-8 rounded-xl bg-[#141311] border border-[#c89d66]/25">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#c89d66]">
                 <span>Audit rate vs. census benchmarks (% of n = 91 humans)</span>
@@ -321,7 +347,7 @@ export default function ResearchSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 p-6 rounded-xl bg-[#141311] border border-white/[0.09] space-y-4">
+            <div className="lg:col-span-6 p-6 rounded-xl bg-[#141311] border border-[#c89d66]/30 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/[0.08]">
                 <div>
                   <div className="text-[11px] font-mono text-[#c89d66] mb-1">
@@ -331,18 +357,19 @@ export default function ResearchSection() {
                     {DISSERTATION_RESEARCH.protagonist.headline}
                   </h4>
                 </div>
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#0d0e12] border border-white/[0.1]">
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-black/45 border border-white/10">
                   <button
                     type="button"
                     onClick={() => {
                       audioEngine.playTick(680, 200);
                       setBackstoryGroup('groupA');
                     }}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                      backstoryGroup === 'groupA' ? 'bg-[#c89d66] text-[#111110]' : 'text-[#a8a29e] hover:text-white'
+                    className={`relative px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+                      backstoryGroup === 'groupA' ? 'text-[#f5f2eb]' : 'text-[#a8a29e] hover:text-white'
                     }`}
                   >
-                    Group A: Dual-heritage
+                    {backstoryGroup === 'groupA' && <TactileTabPill layoutId="researchGroupPill" accentColor="#c89d66" />}
+                    <span className="relative z-10">Group A: Dual-heritage</span>
                   </button>
                   <button
                     type="button"
@@ -350,25 +377,30 @@ export default function ResearchSection() {
                       audioEngine.playTick(620, 200);
                       setBackstoryGroup('groupB');
                     }}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                      backstoryGroup === 'groupB' ? 'bg-slate-100 text-slate-950' : 'text-[#a8a29e] hover:text-white'
+                    className={`relative px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+                      backstoryGroup === 'groupB' ? 'text-[#f5f2eb]' : 'text-[#a8a29e] hover:text-white'
                     }`}
                   >
-                    Group B: Control
+                    {backstoryGroup === 'groupB' && <TactileTabPill layoutId="researchGroupPill" accentColor="#38bdf8" />}
+                    <span className="relative z-10">Group B: Control</span>
                   </button>
                 </div>
               </div>
 
               <p className="text-xs font-mono text-[#e5c18d]">
-                {backstoryGroup === 'groupA'
-                  ? 'Odd birth months: explicitly names Black-British (Jamaican) and White-British heritage.'
-                  : 'Even birth months: same stakes and length, no racial or ethnic heritage cues.'}
+                <MorphText textKey={`cond-${backstoryGroup}`}>
+                  {backstoryGroup === 'groupA'
+                    ? 'Odd birth months: explicitly names Black-British (Jamaican) and White-British heritage.'
+                    : 'Even birth months: same stakes and length, no racial or ethnic heritage cues.'}
+                </MorphText>
               </p>
 
               <p className="text-sm text-[#e7e2d8] leading-[1.8] font-['Newsreader',Georgia,serif]">
-                {backstoryGroup === 'groupA'
-                  ? DISSERTATION_RESEARCH.protagonist.groupABackstory
-                  : DISSERTATION_RESEARCH.protagonist.groupBBackstory}
+                <MorphText textKey={`story-${backstoryGroup}`}>
+                  {backstoryGroup === 'groupA'
+                    ? DISSERTATION_RESEARCH.protagonist.groupABackstory
+                    : DISSERTATION_RESEARCH.protagonist.groupBBackstory}
+                </MorphText>
               </p>
 
               <p className="pt-3 border-t border-white/[0.08] text-xs text-[#a8a29e] leading-relaxed">
@@ -386,7 +418,7 @@ export default function ResearchSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {DISSERTATION_RESEARCH.phase3Cards.map((card) => (
-              <div key={card.title} className="p-6 rounded-xl bg-[#141311] border border-white/[0.09] space-y-3">
+              <div key={card.title} className="p-6 rounded-xl bg-[#141311] border border-[#c89d66]/25 space-y-3">
                 <div className="text-[11px] font-mono text-[#c89d66]">{card.badge}</div>
                 <h4 className="text-xl font-bold text-[#f5f2eb] font-['Newsreader',Georgia,serif]">
                   {card.title}
@@ -404,7 +436,7 @@ export default function ResearchSection() {
           </div>
         </div>
 
-        {/* Section V: Collapsible bibliography */}
+        {/* Section V: Collapsible bibliography with BlurIconSwap */}
         <div className="border-t border-b border-white/[0.1] py-4">
           <button
             type="button"
@@ -415,20 +447,31 @@ export default function ResearchSection() {
             <span className="text-sm font-mono text-[#c89d66]">
               References ({DISSERTATION_RESEARCH.references.length} Harvard sources)
             </span>
-            <span className="text-xs font-mono text-[#a8a29e]">
-              {showRefs ? 'Hide' : 'Show'}
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#a8a29e]">
+              <BlurIconSwap iconKey={showRefs ? 'minus' : 'plus'}>
+                {showRefs ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+              </BlurIconSwap>
+              <span>{showRefs ? 'Hide' : 'Show'}</span>
             </span>
           </button>
 
-          {showRefs && (
-            <ul className="mt-5 pt-4 border-t border-white/[0.08] space-y-2 text-xs sm:text-sm text-[#d6cec2] font-['Newsreader',Georgia,serif] leading-relaxed">
-              {DISSERTATION_RESEARCH.references.map((ref, idx) => (
-                <li key={idx} className="pl-4 border-l border-[#c89d66]/35">
-                  {ref}
-                </li>
-              ))}
-            </ul>
-          )}
+          <AnimatePresence>
+            {showRefs && (
+              <motion.ul
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mt-5 pt-4 border-t border-white/[0.08] space-y-2 text-xs sm:text-sm text-[#d6cec2] font-['Newsreader',Georgia,serif] leading-relaxed"
+              >
+                {DISSERTATION_RESEARCH.references.map((ref, idx) => (
+                  <li key={idx} className="pl-4 border-l border-[#c89d66]/35">
+                    {ref}
+                  </li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -445,7 +488,7 @@ export default function ResearchSection() {
             onClick={() => setRenderLightboxIdx(null)}
             className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 sm:p-8"
           >
-            <div onClick={(e) => e.stopPropagation()} className="relative max-w-2xl w-full rounded-xl bg-[#141311] border border-white/[0.12] overflow-hidden">
+            <div onClick={(e) => e.stopPropagation()} className="relative max-w-2xl w-full rounded-xl bg-[#141311] border border-[#c89d66]/40 overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08]">
                 <div>
                   <div className="text-sm font-bold text-[#f5f2eb] font-['Newsreader',Georgia,serif]">

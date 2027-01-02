@@ -1,14 +1,40 @@
 import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { Search, ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ALL_PROJECTS, GAME_FILTER_DISCIPLINES } from '../data/allProjectsData';
 import { getAssetUrl, isSpecificRepo } from '../utils/assetUrl';
+import { getProjectTheme } from '../utils/projectThemes';
 import { audioEngine } from '../utils/audioEngine';
 import SafeVideoPlayer from './SafeVideoPlayer';
+import {
+  EdgeGlowFrame,
+  MorphSearchBar,
+  OdometerNumber,
+  TactileTabPill,
+  StaggerGroup,
+  StaggerItem
+} from './MotionPrimitives';
+import { EASE_OUT } from '../utils/motionConstants';
 
-export default function AllProjectsPage({ onBackToHome, onSelectProject }) {
-  const [searchQuery, setSearchQuery] = useState('');
+const FILTER_ACCENTS = {
+  all: '#38bdf8',
+  gameplay: '#22d3ee',
+  'vr-physics': '#f43f5e',
+  'shaders-art': '#38bdf8',
+  'level-design': '#10b981',
+  narrative: '#f59e0b',
+  marketing: '#10b981',
+  playable: '#e11d48'
+};
+
+export default function AllProjectsPage({
+  searchQuery = '',
+  onSearchChange,
+  onBackToHome,
+  onSelectProject
+}) {
   const [activeFilter, setActiveFilter] = useState('all');
+  const shouldReduceMotion = useReducedMotion();
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -53,8 +79,8 @@ export default function AllProjectsPage({ onBackToHome, onSelectProject }) {
           <span>Back to portfolio</span>
         </button>
 
-        <span className="text-xs font-mono text-[#7b8494]">
-          Showing {filteredProjects.length} of {ALL_PROJECTS.length} projects
+        <span className="text-xs font-mono text-[#848e9f] flex items-center gap-1.5">
+          Showing <OdometerNumber value={filteredProjects.length} className="text-white font-semibold" /> of {ALL_PROJECTS.length} projects
         </span>
       </div>
 
@@ -68,175 +94,174 @@ export default function AllProjectsPage({ onBackToHome, onSelectProject }) {
           </p>
         </div>
 
-        <div className="relative w-full lg:w-80 shrink-0">
-          <Search className="w-4 h-4 text-[#7b8494] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            aria-label="Search projects by title, engine, shader, or mechanic"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search projects..."
-            className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-[#11141b] border border-white/[0.12] focus:border-sky-400 text-sm text-white placeholder:text-[#7b8494] focus:outline-none focus:ring-2 focus:ring-sky-400/30 transition-colors"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              aria-label="Clear search query"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7b8494] hover:text-white cursor-pointer p-1"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+        <MorphSearchBar
+          value={searchQuery}
+          onChange={(val) => onSearchChange?.(val)}
+          defaultExpanded={true}
+          expandedWidth="w-full lg:w-80"
+          placeholder="Search title, engine, shader..."
+        />
       </div>
 
-      {/* Filter tabs */}
+      {/* Filter tabs with shared-layout spring pill */}
       <div className="flex flex-wrap items-center gap-2 pb-6 mb-8 border-b border-white/[0.08]">
         {GAME_FILTER_DISCIPLINES.map((filter) => {
           const isActive = activeFilter === filter.id;
+          const accent = FILTER_ACCENTS[filter.id] || '#38bdf8';
           return (
-            <button
+            <motion.button
               key={filter.id}
               type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              transition={{ duration: 0.12, ease: EASE_OUT }}
               onClick={() => {
                 audioEngine.playTick(600, 250);
                 setActiveFilter(filter.id);
               }}
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+              className={`relative px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 isActive
-                  ? 'bg-slate-100 text-slate-950 font-semibold'
-                  : 'bg-[#11141b] text-[#b4bcc8] hover:text-white border border-white/[0.09] hover:border-white/25'
+                  ? 'text-white border-transparent'
+                  : 'bg-[#10141d] text-[#b4bcc8] hover:text-white border-white/[0.09] hover:border-white/25'
               }`}
             >
-              <span>{filter.label}</span>
-              <span className={`font-mono text-[11px] ${isActive ? 'text-slate-600' : 'text-[#7b8494]'}`}>
+              {isActive && <TactileTabPill layoutId="archiveFilterPill" accentColor={accent} />}
+              <span className="relative z-10">{filter.label}</span>
+              <span
+                className="relative z-10 font-mono text-[11px]"
+                style={{ color: isActive ? accent : '#848e9f' }}
+              >
                 {filter.count}
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
       {filteredProjects.length === 0 ? (
-        <div className="text-center py-20 bg-[#11141b] border border-white/[0.08] rounded-xl p-8">
+        <div className="text-center py-20 bg-[#10141d] border border-white/[0.08] rounded-xl p-8">
           <p className="text-[#b4bcc8] text-sm mb-4">No projects matched your search.</p>
           <button
             type="button"
             onClick={() => {
-              setSearchQuery('');
+              onSearchChange?.('');
               setActiveFilter('all');
             }}
-            className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer"
           >
             Reset filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => {
+        <StaggerGroup
+          groupKey={`${activeFilter}-${searchQuery}`}
+          staggerDelay={0.03}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filteredProjects.map((project) => {
             const videoSrc = project.videoPreview || project.video;
             const isLiveDemo =
               Boolean(project.links?.demo) && project.links.demo.startsWith('/games/');
+            const theme = getProjectTheme(project.id);
+            const accentHex = theme.accentHex || '#38bdf8';
 
             return (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0.9, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, delay: Math.min(index * 0.015, 0.1) }}
-                className="group rounded-xl bg-[#11141b] border border-white/[0.09] hover:border-white/[0.22] overflow-hidden flex flex-col justify-between transition-colors"
-              >
-                <div>
-                  {/* Unobstructed 16:10 thumbnail — zero overlay badges */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onSelectProject({
-                        ...project,
-                        initialLightboxIndex: videoSrc ? null : 0
-                      })
-                    }
-                    aria-label={`Inspect ${project.title}`}
-                    className="w-full block aspect-[16/10] bg-black overflow-hidden cursor-pointer border-b border-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
-                  >
-                    {videoSrc ? (
-                      <SafeVideoPlayer
-                        src={videoSrc}
-                        poster={project.image}
-                        title={project.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                      />
-                    ) : (
-                      <img
-                        src={getAssetUrl(project.image)}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    )}
-                  </button>
+              <StaggerItem key={project.id} className="h-full">
+                <EdgeGlowFrame
+                  accentColor={accentHex}
+                  className={`group h-full rounded-xl border overflow-hidden transition-all hover:-translate-y-0.5 ${theme.compactContainerClass}`}
+                >
+                  <article className="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSelectProject({
+                            ...project,
+                            initialLightboxIndex: videoSrc ? null : 0
+                          })
+                        }
+                        aria-label={`Inspect ${project.title}`}
+                        className="w-full block aspect-[16/10] bg-black overflow-hidden cursor-pointer border-b border-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                      >
+                        {videoSrc ? (
+                          <SafeVideoPlayer
+                            src={videoSrc}
+                            poster={project.image}
+                            title={project.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                          />
+                        ) : (
+                          <img
+                            src={getAssetUrl(project.image)}
+                            alt={project.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                            loading="lazy"
+                          />
+                        )}
+                      </button>
 
-                  <div className="p-5">
-                    <p className="text-[11px] font-mono text-[#7b8494] mb-1.5 leading-snug">
-                      <span className="text-sky-400/90">{project.categoryLabel}</span>
-                      <span className="mx-1.5">·</span>
-                      <span>{project.dates}</span>
-                    </p>
+                      <div className="p-5">
+                        <p className="text-[11px] font-mono text-[#848e9f] mb-1.5 leading-snug">
+                          <span style={{ color: accentHex }}>{project.categoryLabel}</span>
+                          <span className="mx-1.5">·</span>
+                          <span>{project.dates}</span>
+                        </p>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-sm"
-                    >
-                      <h2 className="text-lg font-bold text-white tracking-tight group-hover:text-sky-300 transition-colors font-['Space_Grotesk',sans-serif] leading-snug">
-                        {project.title}
-                      </h2>
-                    </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="text-left w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-sm"
+                        >
+                          <h2 className="text-lg font-bold text-white tracking-tight group-hover:text-sky-200 transition-colors font-['Space_Grotesk',sans-serif] leading-snug">
+                            {project.title}
+                          </h2>
+                        </button>
 
-                    <p className="text-xs font-mono text-[#7b8494] mt-1 mb-2.5 leading-snug">
-                      {project.engine}
-                    </p>
+                        <p className="text-xs font-mono text-[#848e9f] mt-1 mb-2.5 leading-snug">
+                          {project.engine}
+                        </p>
 
-                    <p className="text-xs sm:text-sm text-[#b4bcc8] leading-relaxed">
-                      {project.shortDesc}
-                    </p>
-                  </div>
-                </div>
+                        <p className="text-xs sm:text-sm text-[#b4bcc8] leading-relaxed">
+                          {project.shortDesc}
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="px-5 py-3.5 border-t border-white/[0.07] flex items-center justify-between gap-3 text-xs">
-                  <div className="flex flex-wrap items-center gap-3 text-[#b4bcc8]">
-                    {project.links?.itch && (
-                      <a href={project.links.itch} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                        Itch.io
-                      </a>
-                    )}
-                    {isLiveDemo && (
-                      <a href={getAssetUrl(project.links.demo)} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                        Play
-                      </a>
-                    )}
-                    {isSpecificRepo(project.links?.github) && (
-                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                        Source
-                      </a>
-                    )}
-                  </div>
+                    <div className="px-5 py-3.5 border-t border-white/[0.08] flex items-center justify-between gap-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-3">
+                        {project.links?.itch && (
+                          <a href={project.links.itch} target="_blank" rel="noopener noreferrer" className="text-rose-300 hover:text-rose-200 font-medium transition-colors">
+                            Itch.io
+                          </a>
+                        )}
+                        {isLiveDemo && (
+                          <a href={getAssetUrl(project.links.demo)} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:text-sky-200 font-medium transition-colors">
+                            Play
+                          </a>
+                        )}
+                        {isSpecificRepo(project.links?.github) && (
+                          <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="text-[#b4bcc8] hover:text-white transition-colors">
+                            Source
+                          </a>
+                        )}
+                      </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-1 font-medium text-sky-400 hover:text-sky-300 cursor-pointer shrink-0"
-                  >
-                    <span>Breakdown</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </motion.article>
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="inline-flex items-center gap-1 font-semibold cursor-pointer shrink-0 transition-transform group-hover:translate-x-0.5"
+                        style={{ color: accentHex }}
+                      >
+                        <span>Breakdown</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </article>
+                </EdgeGlowFrame>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       )}
     </div>
   );

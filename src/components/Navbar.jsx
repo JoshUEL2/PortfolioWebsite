@@ -5,12 +5,27 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { ALL_PROJECTS } from '../data/allProjectsData';
 import { getAssetUrl } from '../utils/assetUrl';
 import { audioEngine } from '../utils/audioEngine';
+import {
+  SquashToggle,
+  MorphSearchBar,
+  BlurIconSwap,
+  TactileTabPill
+} from './MotionPrimitives';
+import { EASE_OUT } from '../utils/motionConstants';
 
-export default function Navbar({ currentView = 'featured', onViewChange }) {
+export default function Navbar({
+  currentView = 'featured',
+  onViewChange,
+  searchQuery = '',
+  onSearchSubmit
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isMuted, setIsMuted] = useState(() => audioEngine.isMuted());
+  const [draftSearch, setDraftSearch] = useState('');
+
+  const displayedSearch = currentView === 'all-projects' ? searchQuery : draftSearch;
 
   useEffect(() => {
     const handleMuteChange = (e) => {
@@ -112,16 +127,28 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
     }
   };
 
+  const handleSearchChange = (val) => {
+    setDraftSearch(val);
+    if (currentView === 'all-projects') {
+      onSearchSubmit?.(val);
+    }
+  };
+
+  const handleSearchFormSubmit = (val) => {
+    audioEngine.playSweep();
+    onSearchSubmit?.(val);
+  };
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#0a0c10]/95 backdrop-blur-md border-white/[0.1]'
-            : 'bg-[#0a0c10]/85 border-white/[0.06]'
+            ? 'bg-[#090b10]/92 backdrop-blur-md border-white/[0.12]'
+            : 'bg-[#090b10]/80 backdrop-blur-sm border-white/[0.06]'
         }`}
       >
-        <nav className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+        <nav className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={handleBrandClick}
@@ -130,7 +157,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
             Josh Johnson
           </button>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
             {navLinks.map((link) => {
               const isActive = currentView === 'featured' && activeSection === link.id;
               return (
@@ -138,13 +165,12 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
                   key={link.id}
                   type="button"
                   onClick={() => scrollTo(link.id)}
-                  className={`text-sm font-medium transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xs ${
-                    isActive
-                      ? 'text-white border-sky-400'
-                      : 'text-[#b4bcc8] hover:text-white border-transparent'
+                  className={`relative px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg ${
+                    isActive ? 'text-white' : 'text-[#b4bcc8] hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  {isActive && <TactileTabPill layoutId="navActivePill" accentColor="#38bdf8" />}
+                  <span className="relative z-10">{link.label}</span>
                 </button>
               );
             })}
@@ -152,23 +178,34 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
             <button
               type="button"
               onClick={handleOpenAllProjects}
-              className={`text-sm font-medium transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xs ${
-                currentView === 'all-projects'
-                  ? 'text-white border-sky-400'
-                  : 'text-[#b4bcc8] hover:text-white border-transparent'
+              className={`relative px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg ${
+                currentView === 'all-projects' ? 'text-white' : 'text-[#b4bcc8] hover:text-white'
               }`}
             >
-              Archive ({ALL_PROJECTS.length})
+              {currentView === 'all-projects' && (
+                <TactileTabPill layoutId="navActivePill" accentColor="#38bdf8" />
+              )}
+              <span className="relative z-10">Archive ({ALL_PROJECTS.length})</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2.5 lg:gap-3.5 shrink-0">
+            <div className="hidden sm:block">
+              <MorphSearchBar
+                value={displayedSearch}
+                onChange={handleSearchChange}
+                onSubmit={handleSearchFormSubmit}
+                placeholder="Search games..."
+                expandedWidth="w-40 lg:w-52"
+              />
+            </div>
+
             {PERSONAL_INFO.cv && (
               <a
                 href={getAssetUrl(PERSONAL_INFO.cv)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden xl:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
+                className="hidden xl:inline text-xs font-medium text-amber-200/85 hover:text-amber-200 transition-colors"
               >
                 CV
               </a>
@@ -177,7 +214,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
+              className="hidden xl:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
             >
               GitHub
             </a>
@@ -185,7 +222,7 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               href={PERSONAL_INFO.itch}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
+              className="hidden lg:inline text-xs font-medium text-rose-300 hover:text-rose-200 transition-colors"
             >
               Itch.io
             </a>
@@ -193,20 +230,20 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline text-xs font-medium text-[#b4bcc8] hover:text-white transition-colors"
+              className="hidden lg:inline text-xs font-medium text-sky-300 hover:text-sky-200 transition-colors"
             >
               LinkedIn
             </a>
 
-            <button
-              type="button"
-              onClick={handleToggleAudio}
-              className="p-2 text-[#b4bcc8] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
+            <SquashToggle
+              checked={!isMuted}
+              onChange={handleToggleAudio}
+              ariaLabel="Toggle interface audio effects"
               title={isMuted ? 'Enable interface audio' : 'Mute interface audio'}
-              aria-label="Toggle interface audio"
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+              accentColor="#10b981"
+              checkedIcon={<Volume2 className="w-3 h-3" />}
+              uncheckedIcon={<VolumeX className="w-3 h-3" />}
+            />
 
             <button
               type="button"
@@ -215,7 +252,9 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <BlurIconSwap iconKey={mobileMenuOpen ? 'close' : 'menu'}>
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </BlurIconSwap>
             </button>
           </div>
         </nav>
@@ -224,12 +263,26 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-x-0 top-16 z-40 bg-[#0a0c10] border-b border-white/[0.1] px-4 py-4 md:hidden"
+            initial={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+            transition={{ duration: 0.18, ease: EASE_OUT }}
+            className="fixed inset-x-0 top-16 z-40 bg-[#090b10]/98 backdrop-blur-md border-b border-white/[0.12] px-4 py-4 md:hidden"
           >
+            <div className="mb-3 sm:hidden">
+              <MorphSearchBar
+                value={displayedSearch}
+                onChange={handleSearchChange}
+                onSubmit={(val) => {
+                  setMobileMenuOpen(false);
+                  handleSearchFormSubmit(val);
+                }}
+                defaultExpanded={true}
+                expandedWidth="w-full"
+                placeholder="Search games, shaders, engines..."
+              />
+            </div>
+
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <button
@@ -245,24 +298,24 @@ export default function Navbar({ currentView = 'featured', onViewChange }) {
               <button
                 type="button"
                 onClick={handleOpenAllProjects}
-                className="w-full text-left py-2.5 px-2 text-sm font-semibold text-white border-b border-white/[0.06] cursor-pointer"
+                className="w-full text-left py-2.5 px-2 text-sm font-semibold text-sky-300 border-b border-white/[0.06] cursor-pointer"
               >
                 Archive ({ALL_PROJECTS.length})
               </button>
 
-              <div className="pt-3 flex flex-wrap items-center gap-4 px-2 text-xs font-medium text-[#b4bcc8]">
+              <div className="pt-3 flex flex-wrap items-center gap-4 px-2 text-xs font-medium">
                 {PERSONAL_INFO.cv && (
-                  <a href={getAssetUrl(PERSONAL_INFO.cv)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  <a href={getAssetUrl(PERSONAL_INFO.cv)} target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">
                     CV (PDF)
                   </a>
                 )}
-                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="text-[#b4bcc8] hover:text-white">
                   GitHub
                 </a>
-                <a href={PERSONAL_INFO.itch} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={PERSONAL_INFO.itch} target="_blank" rel="noopener noreferrer" className="text-rose-300 hover:text-rose-200">
                   Itch.io
                 </a>
-                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:text-sky-200">
                   LinkedIn
                 </a>
               </div>

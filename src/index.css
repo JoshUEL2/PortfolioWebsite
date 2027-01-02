@@ -5,11 +5,47 @@
   --font-body: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-canvas: #0a0c10;
-  --color-surface: #11141b;
-  --color-surface-elevated: #171b24;
+  --color-canvas: #090b10;
+  --color-surface: #10141d;
+  --color-surface-elevated: #161b26;
   --color-border-hairline: rgba(255, 255, 255, 0.09);
   --color-accent: #38bdf8;
+}
+
+/* Registered custom property for smooth GPU-composited conic edge glow */
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes edge-glow-spin {
+  to {
+    --edge-angle: 360deg;
+  }
+}
+
+.edge-glow-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 235deg,
+    var(--edge-color, #38bdf8) 295deg,
+    rgba(255, 255, 255, 0.85) 325deg,
+    var(--edge-color, #38bdf8) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: edge-glow-spin 1.8s linear infinite;
+  pointer-events: none;
 }
 
 @layer base {
@@ -19,7 +55,7 @@
   }
 
   body {
-    background-color: #0a0c10;
+    background-color: #090b10;
     color: #f4f5f7;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
@@ -27,7 +63,7 @@
 
   ::selection {
     background-color: #38bdf8;
-    color: #0a0c10;
+    color: #090b10;
   }
 }
 
@@ -36,6 +72,7 @@
     scroll-behavior: auto !important;
   }
 
+  .edge-glow-ring,
   .animate-showcase-strip,
   .animate-spin {
     animation: none !important;
@@ -48,28 +85,45 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0c10;
+  background: #090b10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232833;
+  background: #242b3a;
   border-radius: 9999px;
-  border: 2px solid #0a0c10;
+  border: 2px solid #090b10;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
 
-/* Subtle matte tonal section shifts */
+/* Distinct, restrained per-section studio grounds */
+.bg-studio-hero {
+  background-color: #090b10;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 .bg-editorial-paper {
-  background-color: #0d0e12;
+  background-color: #0e0d0b;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(200, 157, 102, 0.08) 0%, transparent 70%),
+    linear-gradient(to bottom, rgba(231, 226, 216, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 40px;
 }
 
-.bg-circuit-pattern {
-  background-color: #0a0c10;
+.bg-workbench-surface {
+  background-color: #080c11;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 10%, rgba(56, 189, 248, 0.05) 0%, transparent 65%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.024) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
 }
 
-.bg-dossier-grid {
-  background-color: #0c0e14;
+.bg-about-surface {
+  background-color: #0a0d15;
+  background-image: radial-gradient(ellipse 65% 40% at 50% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 68%);
 }

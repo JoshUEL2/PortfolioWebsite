@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Check, Copy, Send } from 'lucide-react';
+import { Copy, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { RingToCheckButton, EdgeGlowFrame } from './MotionPrimitives';
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,8 +16,6 @@ export default function ContactSection() {
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(PERSONAL_INFO.email).catch(() => {});
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
   };
 
   const handleSubmit = (e) => {
@@ -44,11 +42,11 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 bg-[#0c0e14] border-t border-white/[0.08]"
+      className="py-20 sm:py-24 bg-about-surface border-t border-white/[0.08]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono text-[#7b8494] mb-2">Contact</p>
+          <p className="text-xs font-mono text-sky-400 mb-2">Contact</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-['Space_Grotesk',sans-serif]">
             Get in touch
           </h2>
@@ -59,30 +57,29 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-xl bg-[#11141b] border border-white/[0.09]">
-              <div className="text-xs font-mono text-[#7b8494] mb-2">Email</div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#0a0c10] hover:bg-[#171b24] border border-white/[0.1] text-white font-mono text-xs sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <span className="truncate">{PERSONAL_INFO.email}</span>
-                {copied ? (
-                  <Check className="w-4 h-4 text-sky-400 shrink-0" />
-                ) : (
-                  <Copy className="w-4 h-4 text-[#b4bcc8] shrink-0" />
-                )}
-              </button>
-              <div aria-live="polite" className="min-h-[20px]">
-                {copied && (
-                  <p className="text-xs text-sky-400 mt-2">Copied to clipboard.</p>
-                )}
+            <EdgeGlowFrame
+              accentColor="#38bdf8"
+              className="p-6 rounded-xl bg-[#10141d] border border-white/[0.09]"
+            >
+              <div className="relative z-10 space-y-3">
+                <div className="text-xs font-mono text-sky-400">Direct email</div>
+                <div className="font-mono text-xs sm:text-sm text-white break-all">
+                  {PERSONAL_INFO.email}
+                </div>
+                <RingToCheckButton
+                  onClick={handleCopyEmail}
+                  doneLabel="Copied to clipboard"
+                  icon={<Copy className="w-3.5 h-3.5" />}
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#090b10] hover:bg-[#171d29] border border-white/[0.12] text-slate-100 text-xs sm:text-sm font-medium transition-colors"
+                >
+                  Copy email address
+                </RingToCheckButton>
               </div>
-            </div>
+            </EdgeGlowFrame>
 
-            <div className="p-6 rounded-xl bg-[#11141b] border border-white/[0.09] space-y-3">
+            <div className="p-6 rounded-xl bg-[#10141d] border border-white/[0.09] space-y-3">
               <div>
-                <div className="text-xs font-mono text-[#7b8494] mb-1">Location</div>
+                <div className="text-xs font-mono text-[#848e9f] mb-1">Location</div>
                 <div className="text-sm font-semibold text-white">
                   London, UK (GMT / BST)
                 </div>
@@ -91,22 +88,40 @@ export default function ContactSection() {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-5 text-xs font-medium text-[#b4bcc8]">
-                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+              <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-3 text-xs font-medium">
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-md bg-sky-950/50 hover:bg-sky-900/60 text-sky-200 border border-sky-500/35 transition-colors"
+                >
                   LinkedIn
                 </a>
-                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 border border-white/15 transition-colors"
+                >
                   GitHub
                 </a>
-                <a href={PERSONAL_INFO.itch} target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white">
+                <a
+                  href={PERSONAL_INFO.itch}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-md bg-rose-950/50 hover:bg-rose-900/60 text-rose-200 border border-rose-500/35 transition-colors"
+                >
                   Itch.io
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-[#11141b] border border-white/[0.09]">
-            <form onSubmit={handleSubmit} className="space-y-4">
+          <EdgeGlowFrame
+            accentColor="#38bdf8"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-[#10141d] border border-white/[0.09]"
+          >
+            <form onSubmit={handleSubmit} className="relative z-10 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-1.5">
@@ -121,7 +136,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Alex Smith"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090b10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                   />
                 </div>
 
@@ -138,7 +153,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@studio.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090b10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                   />
                 </div>
               </div>
@@ -152,7 +167,7 @@ export default function ContactSection() {
                   name="subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#090b10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors"
                 >
                   <option value="Game Design Role">Technical Game Designer Role</option>
                   <option value="Systems / Shader Engineering">Systems / Shader Engineering</option>
@@ -174,27 +189,28 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell me about the role or project..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0c10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#090b10] border border-white/[0.12] focus:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/30 text-white text-sm transition-colors resize-none"
                 />
               </div>
 
               <div aria-live="polite">
                 {status.message && (
-                  <p className={`text-xs ${status.type === 'success' ? 'text-sky-400' : 'text-rose-400'}`}>
+                  <p className={`text-xs ${status.type === 'success' ? 'text-emerald-300' : 'text-rose-400'}`}>
                     {status.message}
                   </p>
                 )}
               </div>
 
-              <button
+              <RingToCheckButton
                 type="submit"
-                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                doneLabel="Draft opened"
+                icon={<Send className="w-4 h-4" />}
+                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-sky-950/50"
               >
-                <Send className="w-4 h-4" />
-                <span>Open email draft</span>
-              </button>
+                Open email draft
+              </RingToCheckButton>
             </form>
-          </div>
+          </EdgeGlowFrame>
         </div>
       </div>
     </section>

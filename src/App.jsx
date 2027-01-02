@@ -10,7 +10,6 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import { PROJECTS } from './data/portfolioData';
 
-// Code-split secondary archive view & case-study modal
 const AllProjectsPage = lazy(() => import('./components/AllProjectsPage'));
 const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
 
@@ -26,6 +25,7 @@ const SECTION_HASHES = {
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentView, setCurrentView] = useState('featured');
+  const [globalSearchQuery, setGlobalSearchQuery] = useState('');
 
   const findProjectByKey = useCallback((key) => {
     if (!key) return null;
@@ -53,16 +53,12 @@ export default function App() {
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
           const el = document.getElementById(targetId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 80);
       } else if (hash.startsWith('#project=')) {
         const key = decodeURIComponent(hash.replace('#project=', ''));
         const found = findProjectByKey(key);
-        if (found) {
-          setSelectedProject(found);
-        }
+        if (found) setSelectedProject(found);
       } else if (hash === '') {
         setSelectedProject(null);
       }
@@ -113,26 +109,34 @@ export default function App() {
     }
   };
 
+  const handleGlobalSearch = (query) => {
+    setGlobalSearchQuery(query);
+    if (currentView !== 'all-projects') {
+      handleViewChange('all-projects');
+    }
+  };
+
   const handleExploreClick = () => {
     const el = document.getElementById('portfolio');
     if (el) {
-      const yOffset = -72;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#0a0c10] text-[#f4f5f7] overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif]">
+      <div className="relative min-h-screen bg-[#090b10] text-[#f4f5f7] overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif]">
         <div className="relative flex flex-col min-h-screen">
           <Navbar
             currentView={currentView}
             onViewChange={handleViewChange}
+            searchQuery={globalSearchQuery}
+            onSearchSubmit={handleGlobalSearch}
           />
 
           {currentView === 'all-projects' ? (
-            <main className="flex-1">
+            <main className="flex-1 bg-studio-hero">
               <Suspense
                 fallback={
                   <div className="min-h-screen pt-32 text-center text-slate-400 text-sm">
@@ -141,8 +145,13 @@ export default function App() {
                 }
               >
                 <AllProjectsPage
+                  searchQuery={globalSearchQuery}
+                  onSearchChange={setGlobalSearchQuery}
                   onSelectProject={handleSelectProject}
-                  onBackToHome={() => handleViewChange('featured')}
+                  onBackToHome={() => {
+                    setGlobalSearchQuery('');
+                    handleViewChange('featured');
+                  }}
                 />
               </Suspense>
             </main>
